@@ -3,7 +3,7 @@ title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 seo_title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 description: Is een thuisbatterij van 5 kWh genoeg? Voor wie die capaciteit past, wat hij kost, stekker of vast aangesloten en wat hij na het einde van salderen doet.
 date: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-30
 checked: 2026-11-16
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/
 sources:
@@ -33,7 +33,7 @@ Ter vergelijking: een kleine thuisbatterij slaat 2 kWh op, een grote ongeveer 20
 Twee merken koppelen hun advies aan je jaarverbruik:
 
 - **Sessy:** één Sessy van 5 kWh per 3.000 tot 4.000 kWh verbruik per jaar. Vanaf 5.000 kWh adviseert Sessy de 10 kWh.
-- **HomeWizard:** twee stekkerbatterijen samen (5,4 kWh) zijn de beste keuze bij een jaarlijks verbruik en teruglevering boven 2.000 kWh. Drie batterijen boven 3.000 kWh, vier boven 4.000 kWh.
+- **HomeWizard:** twee stekkerbatterijen (5,4 kWh) noemt HomeWizard de beste keuze bij een jaarlijks verbruik en teruglevering boven 2.000 kWh. Drie batterijen boven 3.000 kWh, vier boven 4.000 kWh.
 
 Verbruik je flink meer, bijvoorbeeld door een warmtepomp of een elektrische auto, kijk dan bij [thuisbatterij 10 kWh](/blog/thuisbatterij-10-kwh/). Veel batterijen zijn modulair, dus je kunt later uitbreiden. Reken je eigen maat uit met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/).
 
