@@ -41,6 +41,8 @@ export const STIJLFIX_PADEN = new Set(['/vergelijken/', '/gidsen/']);
 // 5 kWh en /vergelijken/ staan al op STIJLFIX_DATUM; de 10 kWh-post volgt frontmatter updated.
 export const TRAFFIC_DATUM = '2026-11-30';
 export const TRAFFIC_PADEN = new Set(['/thuisaccu-kosten/']);
+// Pictogrammen in de tweekolomssecties (30-11-2026). Alleen de homepage gebruikt .split-txt.
+export const PICTO_DATUM = '2026-11-30';
 
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
 const RANG = ranglijst();
@@ -108,8 +110,11 @@ export const home = {
 <p>In het rekenvoorbeeld van 10 zonnepanelen (${EX.opwek.toLocaleString('nl-NL')} kWh per jaar) leveren je panelen vanaf 2027 ongeveer ${eur(SAL.verschil)} per jaar minder op. Een thuisaccu van 5 kWh voor € 3.550 wint daarvan ongeveer ${eur(T5.besparing)} per jaar terug: terugverdiend in ${jr(T5)}. Met je eigen verbruik en accu <a href="/terugverdientijd-thuisaccu-berekenen/">bereken je de terugverdientijd van je thuisaccu</a>. <a href="/einde-salderen-berekenen/">Of reken uit wat het einde van salderen jouw dak kost →</a></p>
 </div></section>
 <section class="sec"><div class="wrap">
-<h2>Rekentools</h2><p>Controleer de onderbouwing: <a href="${ONDERZOEK_PAD}">291 dagen uurprijzen en de arbitrageberekening</a>, met CSV en methode. Dit zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
+<div class="split-txt">
+<h2>Rekentools</h2>
+<p>Controleer de onderbouwing: <a href="${ONDERZOEK_PAD}">291 dagen uurprijzen en de arbitrageberekening</a>, met CSV en methode. Dit zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
 <p class="sub">Vul je eigen cijfers in. Uitleg en aannames per tool staan op <a href="/rekentools/">alle rekentools voor je thuisaccu</a>. De terugverdientijdtool vult geen leveranciersprijs in; overige standaardwaarden komen, waar dat zo is, van Milieu Centraal, het CBS of de merken en staan bij de tool.</p>
+</div>
 ${toolCards()}
 </div></section>
 <section class="sec tint"><div class="wrap">

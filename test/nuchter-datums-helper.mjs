@@ -46,8 +46,11 @@ export const STIJLFIX_PADEN = new Set(['/vergelijken/', '/gidsen/', '/blog/thuis
 // Interne links naar onderzoek en rekentools (push 30-11). 5 kWh en /vergelijken/ vallen al onder STIJLFIX.
 export const TRAFFIC_DATUM = '2026-11-30';
 export const TRAFFIC_PADEN = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']);
+// Pictogrammen in de tweekolomssecties (push 30-11): alleen de homepage.
+export const PICTO_DATUM = '2026-11-30';
+export const PICTO_PADEN = new Set(['/']);
 const vijfKwhInBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= VIJF_KWH_DATUM;
-export const revisieDatum = (pad, vorige) => STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+export const revisieDatum = (pad, vorige) => PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([
