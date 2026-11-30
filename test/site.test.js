@@ -31,6 +31,15 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
   assert.ok(read(join('dist', 'index.html')).includes("<meta name='impact-site-verification' value='bcdec9e7-96e8-449e-b059-a1ed69bdb69c'>"), 'tweede Impact-meta op /');
   assert.ok(read('dist/index.html').includes(impact), 'Impact-verificatie op /');
   for (const f of html) if (f !== join('dist', 'index.html')) assert.ok(!read(f).includes('impact-site-verification'), `${f}: Impact-meta hoort alleen op /`);
+  const NETFOOT = [
+    ['https://boekhoudmatch.nl/', 'Boekhoudprogramma kiezen'],
+    ['https://verduurzaammatch.nl/', 'Huis verduurzamen'],
+    ['https://shopmatch.nl/', 'Webshopplatform kiezen'],
+    ['https://warmtepompenmatch.nl/', 'Warmtepomp kiezen'],
+    ['https://kassamatch.nl/', 'Kassasysteem kiezen'],
+    ['https://toolmatch.nl/', 'AI-tools kiezen'],
+    ['https://simracingmatch.com/', 'Simrace-setup kiezen'],
+  ];
   for (const f of html) {
     const s = read(f);
     for (const r of [...VERBODEN, ...NEP]) assert.ok(!r.test(s), `${f} bevat ${r}`);
@@ -38,7 +47,8 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     const title = s.match(/<title>(.*?)<\/title>/)[1]; assert.ok(title.length <= 60, `${f}: titel te lang (${title.length})`);
     assert.match(s, /Ook van ons/);
     const net = s.slice(s.indexOf('<div class="net">'), s.indexOf('<p class="fine">'));
-    assert.deepEqual([...net.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['https://boekhoudmatch.nl/', 'https://verduurzaammatch.nl/', 'https://shopmatch.nl/', 'https://warmtepompenmatch.nl/', 'https://kassamatch.nl/'], `${f}: netwerkfooter`);
+    assert.deepEqual([...net.matchAll(/<li><a href="([^"]+)">[^<]*<b>Match<\/b>[^<]*<\/a><span> · ([^<]*)<\/span><\/li>/g)].map((m) => [m[1], m[2]]), NETFOOT, `${f}: netwerkfooter`);
+    assert.doesNotMatch(net, /rel=|goodfellas|vanlangenart|thuisaccumatch/i, `${f}: netwerkfooter zonder rel of uitgesloten site`);
     for (const m of s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
     for (const m of s.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const p = m[1]; const t = p.endsWith('/') ? join('dist', p, 'index.html') : join('dist', p);
