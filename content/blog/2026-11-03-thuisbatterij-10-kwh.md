@@ -3,9 +3,9 @@ title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
 seo_title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
 description: Wat kost een thuisbatterij van 10 kWh en past die maat bij jou? Prijzen per merk, 1-fase of 3-fase, met stekker of vast, en de terugverdientijd.
 date: 2026-11-03
-updated: 2026-11-24
+updated: 2026-11-30
 checked: 2026-11-03
-tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/
+tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
 - BYD: Battery-Box Premium HVS datasheet | https://bydbatterybox.com/uploads/downloads/BCU2.0_BBOX_HVS_Datasheet_EN_V1.0_250328-67ee42d4ced21.pdf
@@ -82,4 +82,4 @@ Wat de verschillen verder zijn, lees je bij [stekkerbatterij of vaste thuisaccu]
 
 Hoe snel een batterij van 10 kWh zich terugbetaalt, hangt af van je verbruik, je zonnepanelen, je energiecontract en de prijs die je betaalt. Milieu Centraal is voorzichtig: een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient met de besparing op je stroomrekening. Dat geldt ook voor grotere batterijen waarmee je op de energiemarkt handelt.
 
-Reken het voor je eigen situatie uit met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Vul daar de prijs in van de batterij die je overweegt.
+Reken het voor je eigen situatie uit met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Vul daar de prijs in van de batterij die je overweegt. Wat je panelen vanaf 2027 minder opleveren, reken je met de [rekentool einde salderen](/einde-salderen-berekenen/). Handel op uurprijzen is een andere som. De [berekening over 291 dagen uurprijzen](/onderzoek/thuisbatterij-dynamisch-contract-2026/) staat openbaar, met CSV en methode. Tel die historische modeluitkomsten niet bij de terugverdientijd op.
