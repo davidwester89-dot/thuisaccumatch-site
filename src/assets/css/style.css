@@ -163,7 +163,11 @@ footer.site .fine{margin-top:22px;font-size:1rem;color:var(--muted)}
 html.consent-needed #pagina{filter:blur(8px);pointer-events:none;user-select:none}
 html.consent-needed,html.consent-needed body{overflow:hidden}
 .consent-in{width:min(34rem,100%);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(15,36,64,.28);padding:28px 24px}
-.consent h2{margin:0 0 8px;font-size:1.5rem}
+.consent-brand{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0 0 10px;min-width:0;max-width:100%}
+.consent-brand svg{width:34px;height:34px;flex:none}
+.consent-sitename{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 1.2rem/1.15 var(--head);color:var(--ink);letter-spacing:-.01em}
+.consent-sitename b{color:var(--brand)}
+.consent h2{margin:0 0 8px;font-size:1rem;font-weight:700;letter-spacing:0;color:var(--muted)}
 .consent p{margin:0 0 18px;font-size:1.05rem;line-height:1.5;color:var(--ink)}
 .consent a{color:var(--brand-d);font-weight:600}
 .consent-btns{display:grid;grid-template-columns:1fr;gap:10px}

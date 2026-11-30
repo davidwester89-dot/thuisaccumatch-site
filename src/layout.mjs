@@ -22,7 +22,7 @@ const CONSENT_BOOT = GA_ID ? consentBoot() : '';
 const CONSENT_CSP = CONSENT_BOOT ? ` 'sha256-${createHash('sha256').update(CONSENT_BOOT).digest('base64')}'` : '';
 function consentDialog() {
   if (!GA_ID) return '';
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn consent-essential" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-sitename consent-title" aria-describedby="consent-text"><div class="consent-in"><div class="consent-brand logo">${LOGO}<span id="consent-sitename">${BRAND}</span></div><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn consent-essential" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
 }
 
 export const SITE = {

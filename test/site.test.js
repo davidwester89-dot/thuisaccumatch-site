@@ -131,6 +131,11 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   assert.match(h, /We gebruiken cookies om bezoeken te meten en de site te verbeteren/);
   assert.match(h, /role="dialog"/);
   assert.match(h, /aria-modal="true"/);
+  const dialog = h.slice(h.indexOf('id="consent"'), h.indexOf('consent-status'));
+  const headerLogo = (h.match(/<a class="logo"[^>]*>(<svg[\s\S]*?<\/svg>)/) || [])[1];
+  assert.ok(headerLogo && dialog.includes(headerLogo), 'cookievenster gebruikt het headerlogo');
+  assert.match(dialog, /id="consent-sitename">Thuisaccu<b>Match<\/b><\/span>/);
+  assert.match(dialog, /aria-labelledby="consent-sitename consent-title"/);
   assert.match(h, />Accepteren</);
   assert.match(h, />Alleen essentieel</);
   assert.match(h, /analytics_storage:"denied"/);
