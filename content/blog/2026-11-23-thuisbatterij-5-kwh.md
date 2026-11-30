@@ -5,7 +5,7 @@ description: Is een thuisbatterij van 5 kWh genoeg? Voor wie die capaciteit past
 date: 2026-11-25
 updated: 2026-11-30
 checked: 2026-11-16
-tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/
+tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
 - Rijksoverheid: salderingsregeling stopt in 2027 | https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling
@@ -71,7 +71,7 @@ Daarmee wordt stroom die je zelf gebruikt meer waard dan stroom die je terugleve
 - Op een gemiddelde zomerdag wekken 10 zonnepanelen ongeveer 15 kWh op. Een batterij van 5 kWh is dan snel vol.
 - Op een gemiddelde decemberdag wekken dezelfde panelen 2,5 kWh op. Dan raakt hij niet vol.
 
-Milieu Centraal is voorzichtig: een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient met de besparing op je stroomrekening. Wat het einde van salderen voor jou betekent, lees je bij [salderingsregeling stopt in 2027](/salderingsregeling-stopt-2027/). Reken je eigen situatie door met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/).
+Milieu Centraal is voorzichtig: een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient met de besparing op je stroomrekening. Wat het einde van salderen voor jou betekent, lees je bij [salderingsregeling stopt in 2027](/salderingsregeling-stopt-2027/). Reken je eigen situatie door met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Wat je panelen vanaf 2027 minder opleveren, reken je met de [rekentool einde salderen](/einde-salderen-berekenen/). Handel op uurprijzen is een andere som dan zonnestroom verschuiven. De [berekening over 291 dagen uurprijzen](/onderzoek/thuisbatterij-dynamisch-contract-2026/) staat openbaar, met CSV en methode. Dat zijn historische modeluitkomsten, geen opbrengst van een batterij van 5 kWh.
 
 ## Welke modellen passen
 

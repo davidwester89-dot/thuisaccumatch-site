@@ -37,6 +37,10 @@ export const HW_PARTNER_PADEN = new Set(['/merken/', '/merken/homewizard/']);
 // L7 30-11: nuchtere titel en lead (checkrapport). Alleen pagina's met eigen bodywijziging. De 5 kWh-post volgt frontmatter updated.
 export const STIJLFIX_DATUM = '2026-11-30';
 export const STIJLFIX_PADEN = new Set(['/vergelijken/', '/gidsen/']);
+// L7 30-11: links naar het uurprijsonderzoek en de rekentools. Alleen pagina's met eigen bodywijziging.
+// 5 kWh en /vergelijken/ staan al op STIJLFIX_DATUM; de 10 kWh-post volgt frontmatter updated.
+export const TRAFFIC_DATUM = '2026-11-30';
+export const TRAFFIC_PADEN = new Set(['/thuisaccu-kosten/']);
 
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
 const RANG = ranglijst();
@@ -262,6 +266,7 @@ ${matrix(RANG)}
 <p class="empty" id="f-empty" hidden>Geen merk voldoet aan alles. Zet een filter uit of <a href="/thuisaccu-keuzehulp/">start de keuzehulp</a>.</p>
 <p class="src">De bron van elk punt staat op de pagina van elk merk.</p>
 <section class="prose"><h2>Waar let je op bij het vergelijken?</h2><ul><li><strong>Bruikbare capaciteit.</strong> Niet alle opgeslagen energie is bruikbaar. Reken met de bruikbare kWh uit het datasheet.</li><li><strong>Prijs per kWh.</strong> Deel de totaalprijs (inclusief installatie en btw) door de bruikbare capaciteit. Zo vergelijk je een kleine stekkerbatterij eerlijk met een grote vaste accu.</li><li><strong>Vermogen.</strong> Een stekkerbatterij op een stopcontact levert maar een paar honderd watt; een vaste accu meestal meer. Voor een wasmachine of kookplaat heb je vermogen nodig.</li><li><strong>Garantie.</strong> Kijk naar het aantal jaren én de voorwaarden, zoals een minimum aan capaciteit na tien jaar of een maximum aantal cycli.</li><li><strong>Plaatsing.</strong> De Brandweer raadt een koele, geventileerde plek aan, buiten je vluchtroute en met een rookmelder. Zie <a href="/thuisaccu-veiligheid/">veilig plaatsen</a>.</li></ul></section>
+<p>De tabel volgt checklistpunten, niet wat een accu jou oplevert. Dat reken je met <a href="/capaciteit-thuisaccu-berekenen/">de capaciteit</a>, <a href="/terugverdientijd-thuisaccu-berekenen/">de terugverdientijd</a> en <a href="/einde-salderen-berekenen/">het einde van salderen</a>. Handel op uurprijzen staat apart in de <a href="${ONDERZOEK_PAD}">berekening over 291 dagen uurprijzen</a>, met CSV en methode. Dat zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
 ${methodBox()}${matchCta()}`,
 };
 
@@ -308,6 +313,7 @@ export const kostenGids = g('/thuisaccu-kosten/', 'Thuisaccu kosten 2026: prijze
 <h2>Reken met de prijs per kWh</h2><p>Een grote accu kost meer, maar vaak minder per kWh. Deel de totaalprijs inclusief installatie en btw door de bruikbare capaciteit. Zo vergelijk je offertes eerlijk. Vraag de installateur daarom altijd naar de bruikbare capaciteit, niet alleen naar de nominale capaciteit.</p>
 <h2>Wat komt er nog bij?</h2><ul><li><strong>Installatie.</strong> Zonneplan noemt voor de installatie van een thuisaccu € 850 tot € 1.450 (bij Zonneplan zit die in de prijs). Een stekkerbatterij sluit je zelf aan.</li><li><strong>Meterkast.</strong> Een eigen groep, een hoofdschakelaar (Zonneplan noemt circa € 250) of een nieuwe groepenkast voor 3-fase (circa € 600 tot € 900).</li><li><strong>Noodstroom.</strong> Zit niet standaard op een thuisaccu. Zonneplan noemt vanaf ongeveer € 200 voor één stopcontact tot circa € 3.000 voor de hele woning.</li><li><strong>Btw.</strong> 21%. Het 0%-tarief voor zonnepanelen geldt niet voor een thuisaccu (Belastingdienst).</li></ul>
 <h2>Geen subsidie</h2><p>Er is geen rijkssubsidie op een thuisbatterij (Milieu Centraal). Milieu Centraal verwacht wel dat de aanschafkosten de komende jaren dalen. Kijk ook naar je gemeente of provincie, maar reken er niet op.</p>
+<p>De aanschafprijs is niet de opbrengst. Wat een accu per jaar doet, reken je met je eigen cijfers: <a href="/capaciteit-thuisaccu-berekenen/">hoeveel kWh je nodig hebt</a>, <a href="/terugverdientijd-thuisaccu-berekenen/">de terugverdientijd</a> en <a href="/einde-salderen-berekenen/">wat het einde van salderen kost</a>. Handel op uurprijzen is een aparte som. De <a href="${ONDERZOEK_PAD}">berekening over 291 dagen uurprijzen</a> staat openbaar, met CSV en methode. Dat zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
 <p><a class="btn" href="/terugverdientijd-thuisaccu-berekenen/" data-tool="terugverdientijd">Bereken je terugverdientijd</a></p>
 ${leadCta('vast', 'gids_kosten')}${end('Welke thuisaccu past bij jouw budget?', B('mcAccu', 'bdZon'), M.homewizard.bronnen, M.sessy.bronnen, M.zonneplan.bronnen)}`);
 

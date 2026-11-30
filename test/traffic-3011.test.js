@@ -1,0 +1,55 @@
+// Checkrapport 30-11: onderzoek (291 dagen) en rekentools aanhalen vanaf kosten, 5 kWh, 10 kWh en vergelijken.
+// Geen nieuwe cijfers. Keuzehulp blijft op 24-11 (geen bodywijziging; hercrawl via IndexNow, niet via een datumlift).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { dateFields, readSitemap } from '../scripts/l7check.mjs';
+import { wordCount } from '../src/markdown.mjs';
+
+const ONDERZOEK = '/onderzoek/thuisbatterij-dynamisch-contract-2026/';
+const TOOLS = ['/capaciteit-thuisaccu-berekenen/', '/terugverdientijd-thuisaccu-berekenen/', '/einde-salderen-berekenen/'];
+const PADEN = ['/thuisaccu-kosten/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/'];
+const DATUM = '2026-11-30';
+
+test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
+  const sm = readSitemap('dist');
+  for (const pad of PADEN) {
+    const h = readFileSync('dist' + pad + 'index.html', 'utf8');
+    const main = h.split('<main')[1].split('</main>')[0];
+    assert.ok(main.includes(`href="${ONDERZOEK}"`), pad + ': onderzoek');
+    assert.match(main, /berekening over 291 dagen uurprijzen/, pad);
+    for (const tool of TOOLS) assert.ok(main.includes(`href="${tool}"`), pad + ': ' + tool);
+    for (const a of main.matchAll(/<a\s[^>]*>/g)) {
+      const href = (a[0].match(/href="([^"]+)"/) || [])[1] || '';
+      if (href === ONDERZOEK || TOOLS.includes(href)) assert.doesNotMatch(a[0], /\bsponsored\b/, pad + ': ' + href);
+    }
+    const d = dateFields(h);
+    assert.equal(d.visible, DATUM, pad + ': zichtbaar');
+    assert.equal(sm.get(pad), DATUM, pad + ': lastmod');
+    for (const v of d.ld) assert.equal(v, DATUM, pad + ': dateModified');
+    for (const v of d.og) assert.equal(v, DATUM, pad + ': modified_time');
+  }
+  const vs = readFileSync('dist/vergelijken/index.html', 'utf8');
+  assert.match(vs, /"@type":"WebPage"/);
+  assert.doesNotMatch(vs, /"@type":"Article"|"@type":"FAQPage"/);
+  assert.match(vs, /data-cta="match"/);
+  assert.match(vs, /Thuisaccu’s vergelijken: 7 merken op checklist en prijs/);
+  const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
+  assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-11-24');
+  assert.equal(keuze.ld.join(','), '2026-11-24');
+  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), DATUM);
+  assert.equal(sm.get('/'), '2026-11-25', 'home niet meegelift');
+  assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
+  assert.equal(sm.get('/gidsen/'), DATUM, 'gidsen bleef op de stijlfix van vandaag');
+});
+
+test('traffic 30-11: leestijd van 5 en 10 kWh blijft 5 minuten', () => {
+  for (const [file, max] of [['content/blog/2026-11-23-thuisbatterij-5-kwh.md', 1099], ['content/blog/2026-11-03-thuisbatterij-10-kwh.md', 1099]]) {
+    const body = readFileSync(file, 'utf8').split('---').slice(2).join('---');
+    const n = wordCount(body);
+    assert.equal(Math.max(1, Math.round(n / 200)), 5, file + ': ' + n);
+    assert.ok(n <= max, file + ': ' + n);
+  }
+});
