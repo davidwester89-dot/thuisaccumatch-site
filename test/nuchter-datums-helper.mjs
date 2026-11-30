@@ -32,8 +32,8 @@ export const NEXTENERGY_PADEN = new Set([
   '/blog/thuisbatterij-dynamisch-contract/',
   '/privacy/',
 ]);
-// Daisycon 27-11: HomeWizard-partnerknop plus Frank Energie en energiedirect op de dynamische-contractpagina's. /privacy/ blijft 26-11 (netwerkzin ongewijzigd).
-export const DAISYCON_DATUM = '2026-11-27';
+// Daisycon HomeWizard, Frank Energie en energiedirect. Inhaal-pushdag 30-11 (body 27-11, merge 30-11). /privacy/ blijft 26-11 (netwerkzin ongewijzigd).
+export const DAISYCON_DATUM = '2026-11-30';
 export const DAISYCON_PADEN = new Set([
   '/merken/',
   '/merken/homewizard/',
