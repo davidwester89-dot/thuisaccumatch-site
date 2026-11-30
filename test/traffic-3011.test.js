@@ -40,7 +40,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-11-24');
   assert.equal(keuze.ld.join(','), '2026-11-24');
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), DATUM);
-  assert.equal(sm.get('/'), '2026-11-25', 'home niet meegelift');
+  assert.equal(sm.get('/'), '2026-11-30', 'home meegelift door de pictogrammen');
   assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), DATUM, 'gidsen bleef op de stijlfix van vandaag');
 });

@@ -5,6 +5,7 @@ import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { CONSENT_KEY, CONSENT_VERSION, GA_ID_RE, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
+import { metSplitIcoon } from './sectie-iconen.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
 if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`);
@@ -150,11 +151,11 @@ ${PREVIEW ? '<p class="preview">Testversie van ThuisaccuMatch.nl, nog niet live<
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(navPath)}</nav></details>
 </div></header>
 ${p.full ? `<main id="inhoud" class="full">
-${a11yTabellen(p.body)}
+${a11yTabellen(metSplitIcoon(p.body))}
 <div class="wrap">${foutGezien(url)}</div>
 </main>` : `<main id="inhoud"><div class="wrap">
 ${crumbs}
-${a11yTabellen(withStamp(p.body, p.stamp))}
+${a11yTabellen(metSplitIcoon(withStamp(p.body, p.stamp)))}
 ${foutGezien(url)}
 </div></main>`}
 <footer class="site"><div class="wrap">
