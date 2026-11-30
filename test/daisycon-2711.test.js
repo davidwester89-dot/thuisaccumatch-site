@@ -1,4 +1,4 @@
-// Daisycon 27-11: HomeWizard-partnerknop plus redactionele Frank Energie en energiedirect.
+// Daisycon: HomeWizard-partnerknop plus redactionele Frank Energie en energiedirect. L7-datum is de pushdag 30-11.
 // Zelfde patroon als NextEnergy: voorbeeldzin, geen merkenvergelijking, geen E-TAM-1, geen tariefbron omzetten.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ const VERBODEN = ['/thuisaccu-terugverdientijd/', '/onderzoek/thuisbatterij-dyna
 const read = (p) => readFileSync(p, 'utf8');
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
-test('Daisycon 27-11: exacte links, redactionele plaatsing, HomeWizard-knop, privacyhosts', () => {
+test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, privacyhosts', () => {
   assert.equal(PARTNERLINKS.homewizard, HW);
   assert.equal(PARTNERLINKS.frankenergie, FRANK);
   assert.equal(PARTNERLINKS.energiedirect, ED);
@@ -35,7 +35,7 @@ test('Daisycon 27-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
   assert.ok(!IDS.includes('frankenergie') && !IDS.includes('energiedirect'));
   assert.deepEqual(netwerkenVan({ homewizard: HW, frankenergie: FRANK, energiedirect: ED }).map((n) => n.naam), ['Daisycon']);
 
-  execSync('node build.mjs', { env: { ...process.env, BUILD_DATE: '2026-11-27', PUSH_DATE: '2026-11-27', BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
+  execSync('node build.mjs', { env: { ...process.env, BUILD_DATE: '2026-11-30', PUSH_DATE: '2026-11-30', BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
 
   for (const pad of PADEN) {
     const h = read('dist' + pad + 'index.html');
@@ -56,7 +56,7 @@ test('Daisycon 27-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
       assert.doesNotMatch(h, new RegExp(`<p class="src">[^<]*${tekst}`), pad + ': niet in bronregel');
     }
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-11-27">/i);
+    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-11-30">/i);
   }
 
   for (const pad of VERBODEN) {
@@ -71,7 +71,7 @@ test('Daisycon 27-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
   assert.equal((hw.match(new RegExp(HW.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length, 2);
   assert.ok(hw.includes(PARTNER_NOOT));
   assert.doesNotMatch(hw, /jf79\.net|lt45\.net|Frank Energie|energiedirect|NextEnergy/);
-  assert.match(hw, /bijgewerkt[^<]*<time datetime="2026-11-27">/i);
+  assert.match(hw, /bijgewerkt[^<]*<time datetime="2026-11-30">/i);
 
   const hosts = [
     ['partner.homewizard.com', new Set(['dist/merken/index.html', 'dist/merken/homewizard/index.html'])],

@@ -31,8 +31,8 @@ export const bijgewerkt = (pg, upd) => ({ ...pg, lastmod: upd, stamp: { ...pg.st
 // L7 19-11: onbetaalde merken-CTA's (Sessy, HomeWizard, Zonneplan, SolarEdge, BYD, Huawei) → bronlink. Alleen pagina's met echte bodywijziging.
 export const NEUTRAAL_DATUM = '2026-11-24';
 export const NEUTRAAL_PADEN = new Set(['/merken/', '/merken/sessy/', '/merken/homewizard/', '/merken/zonneplan/', '/merken/solaredge/', '/merken/byd/', '/merken/huawei/']);
-// L7 27-11: HomeWizard-partnerlink. Alleen de pagina's waar knop() in de body van bronlink naar partnerknop gaat.
-export const HW_PARTNER_DATUM = '2026-11-27';
+// L7 30-11: HomeWizard-partnerlink (inhaal-pushdag; body stond op 27-11). Alleen de pagina's waar knop() in de body van bronlink naar partnerknop gaat.
+export const HW_PARTNER_DATUM = '2026-11-30';
 export const HW_PARTNER_PADEN = new Set(['/merken/', '/merken/homewizard/']);
 
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
@@ -403,7 +403,7 @@ const LEES = {
 };
 const NAMEN = Object.fromEntries([...GIDSLINKS, ...TOOLS.map(([h, t]) => [h, t]), ['/vergelijken/', 'Alle thuisaccu’s vergelijken'], ['/blog/thuisbatterij-rendabel-2027/', 'Blog: is een thuisbatterij rendabel in 2027?'], ['/blog/thuisbatterij-dynamisch-contract/', 'Blog: welke thuisbatterij past bij een dynamisch contract?'], ['/blog/thuisbatterij-terugleverkosten-2027/', 'Blog: thuisbatterij en terugleverkosten 2027'], ...IDS.map((id) => [`/merken/${M[id].slug}/`, `${M[id].naam}-thuisaccu`])]);
 export const leesOok = (path) => (LEES[path] ? `<h2>Lees ook</h2><ul class="gidslijst">${LEES[path].map((h) => `<li><a href="${h}">${esc(NAMEN[h])}</a></li>`).join('')}</ul>` : '');
-const BIJGEWERKT = { '/thuisaccu-veiligheid/': '2026-10-26', '/salderingsregeling-stopt-2027/': '2026-10-19', '/thuisaccu-terugverdientijd/': '2026-10-19', '/thuisaccu-dynamisch-energiecontract/': '2026-11-27' };
+const BIJGEWERKT = { '/thuisaccu-veiligheid/': '2026-10-26', '/salderingsregeling-stopt-2027/': '2026-10-19', '/thuisaccu-terugverdientijd/': '2026-10-19', '/thuisaccu-dynamisch-energiecontract/': '2026-11-30' };
 export const guides = [salderingGids, kostenGids, tvtGids, soortGids, dynGids, tlkGids, btwGids, veiligGids].map((x) => (BIJGEWERKT[x.path] ? { ...x, lastmod: BIJGEWERKT[x.path], article: { ...x.article, updated: BIJGEWERKT[x.path] }, schema: x.schema.map((o) => (o['@type'] === 'Article' ? { ...o, dateModified: BIJGEWERKT[x.path] } : o)) } : x)).map((x) => ({ ...x, body: x.body.replace('<p class="src">Bronnen:', () => `${leesOok(x.path)}<p class="src">Bronnen:`) }));
 
 // ---- Rekentools ----
