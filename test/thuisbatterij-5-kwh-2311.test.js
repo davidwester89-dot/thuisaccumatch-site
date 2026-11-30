@@ -23,5 +23,6 @@ test('thuisbatterij 5 kWh: title/meta, interne links, alleen Anker-knop, datum 2
   assert.doesNotMatch(h, /Marstek|Enphase|\$|USD|Black Friday|korting|actieprijs/i);
   assert.doesNotMatch(h.replace(/<[^>]+>/g, ' '), /\b(volgens|aldus)\b/i);
   assert.match(h, /"datePublished": ?"2026-11-25"/);
-  assert.match(h, /"dateModified": ?"2026-11-25"/);
+  assert.match(h, /"dateModified": ?"2026-11-30"/);
+  assert.match(h, /twee stekkerbatterijen \(5,4 kWh\) noemt HomeWizard de beste keuze/);
 });

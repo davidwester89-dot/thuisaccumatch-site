@@ -40,8 +40,11 @@ export const DAISYCON_PADEN = new Set([
   '/thuisaccu-dynamisch-energiecontract/',
   '/blog/thuisbatterij-dynamisch-contract/',
 ]);
+// Stijl en titel/meta 30-11: /vergelijken/, /gidsen/ en de toeschrijving op /blog/thuisbatterij-5-kwh/.
+export const STIJLFIX_DATUM = '2026-11-30';
+export const STIJLFIX_PADEN = new Set(['/vergelijken/', '/gidsen/', '/blog/thuisbatterij-5-kwh/']);
 const vijfKwhInBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= VIJF_KWH_DATUM;
-export const revisieDatum = (pad, vorige) => DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+export const revisieDatum = (pad, vorige) => STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([

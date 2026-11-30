@@ -39,7 +39,7 @@ test('L7 3-11: lastmod, zichtbare bijgewerkt-regel en dateModified', () => {
 
 test('L7-hubregel D: /gidsen/ met zichtbare bijgewerkt-regel en lastmod op 2026-10-30 (deploy nieuwste kind)', () => {
   const h = read('dist/gidsen/index.html');
-  const g = TVT_DATUM; // hubregel D: kind /thuisaccu-keuzehulp/ gewijzigd 6-11
+  const g = revisieDatum('/gidsen/', TVT_DATUM); // eigen lead 30-11; daarvoor hubregel D (kind /thuisaccu-keuzehulp/)
   assert.match(h, new RegExp(`bijgewerkt <time datetime="${g}">`));
   assert.ok(read('dist/sitemap.xml').includes(`<loc>https://thuisaccumatch.nl/gidsen/</loc><lastmod>${g}</lastmod>`));
 });

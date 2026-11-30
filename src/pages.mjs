@@ -34,6 +34,9 @@ export const NEUTRAAL_PADEN = new Set(['/merken/', '/merken/sessy/', '/merken/ho
 // L7 30-11: HomeWizard-partnerlink (inhaal-pushdag; body stond op 27-11). Alleen de pagina's waar knop() in de body van bronlink naar partnerknop gaat.
 export const HW_PARTNER_DATUM = '2026-11-30';
 export const HW_PARTNER_PADEN = new Set(['/merken/', '/merken/homewizard/']);
+// L7 30-11: nuchtere titel en lead (checkrapport). Alleen pagina's met eigen bodywijziging. De 5 kWh-post volgt frontmatter updated.
+export const STIJLFIX_DATUM = '2026-11-30';
+export const STIJLFIX_PADEN = new Set(['/vergelijken/', '/gidsen/']);
 
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
 const RANG = ranglijst();
@@ -238,11 +241,15 @@ ${methodBox()}`,
 // ---- Vergelijken ----
 const FILTERS = ['stekker', 'bestaand', 'noodstroom', 'lfp', 'modulair', 'groot', 'app', 'dynamisch', 'garantie', 'prijs'];
 const sel = (id, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}">${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
+const VS_TITLE = 'Thuisaccu’s vergelijken: 7 merken op checklist en prijs';
+const VS_DESC = 'Zeven thuisaccumerken in één tabel op checklist en prijs: stekker of vast, noodstroom, LFP en garantie. Filter op wat je nodig hebt.';
 export const vsHub = {
-  path: '/vergelijken/', title: 'Beste thuisaccu 2026? 7 merken vergeleken | ThuisaccuMatch', h1: 'Thuisaccu’s vergelijken: welke past het best?', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
+  path: '/vergelijken/', title: VS_TITLE, h1: VS_TITLE, crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
   scripts: ['/js/vergelijk.js'],
-  description: 'Welke thuisaccu is de beste voor jou? Zeven merken in één tabel: stekker of vast, noodstroom, LFP, garantie en prijs. Filter op wat je nodig hebt.',
-  body: `<h1>Thuisaccu’s vergelijken: welke past het best?</h1><p class="lead">Zeven merken op 10 vaste punten. Filter op wat jij zoekt.</p>
+  description: VS_DESC,
+  // WebPage met dateModified (elke lastmod-lift). Geen Article- of FAQ-schema: dit is een vergelijkingstabel, geen artikel.
+  schema: [pageSchema('WebPage', '/vergelijken/', VS_TITLE, VS_DESC, SCORE_WEG)],
+  body: `<h1>${esc(VS_TITLE)}</h1><p class="lead">Zeven merken op 10 vaste punten. Filter op wat jij zoekt.</p>
 <p>Zoek je de beste thuisaccu? Die bestaat niet voor iedereen. Een stekkerbatterij is de beste keus als je hem zelf wilt aansluiten en weinig wilt uitgeven; een grote vaste thuisaccu als je veel zonnepanelen hebt of noodstroom wilt. De volgorde volgt hoeveel van de 10 checklistpunten een merk zelf noemt. Het is geen beoordeling. Wat bij jou past, hangt af van je zonnepanelen, je verbruik en je contract: de <a href="/thuisaccu-keuzehulp/">keuzehulp</a> rekent het uit, en in <a href="/stekkerbatterij-of-vaste-thuisaccu/">stekkerbatterij of vaste thuisaccu</a> lees je de verschillen.</p>
 <div class="actions"><a class="btn" href="/thuisaccu-keuzehulp/">Liever advies op maat? Start de keuzehulp</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de merken</h2>
@@ -522,7 +529,7 @@ export const gidsHub = {
   stamp: { updated: GIDSEN_UPD }, lastmod: GIDSEN_UPD,
   description: 'Gidsen over het einde van salderen in 2027, kosten en terugverdientijd van een thuisaccu, dynamische contracten, terugleverkosten, btw en veiligheid.',
   schema: [pageSchema('CollectionPage', '/gidsen/', 'Thuisaccu kiezen: alle gidsen', 'Gidsen over het einde van salderen in 2027, kosten en terugverdientijd van een thuisaccu, dynamische contracten, terugleverkosten, btw en veiligheid.', GIDSEN_UPD)],
-  body: `<h1>Thuisaccu kiezen: alle gidsen</h1><p>Zelf de cijfers controleren? Bekijk het <a href="${ONDERZOEK_PAD}">onderzoek met 291 dagen uurprijzen, CSV en methode</a>; historische bovengrenzen zijn geen praktijkopbrengst.</p><p class="lead">Alles wat je wilt weten voordat je een thuisaccu koopt, met bronnen van Milieu Centraal, de Rijksoverheid, de ACM, de Belastingdienst en de Brandweer.</p><div class="grid cards two">${guides.map((x) => `<a class="card" href="${x.path}"><h2 class="h3">${esc(x.h1)}</h2><p>${esc(x.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}${TOOLS.map(([h, t, d]) => `<a class="card" href="${h}"><h2 class="h3">${esc(t)}</h2><p>${esc(d)}</p><span class="more">Naar de rekentool →</span></a>`).join('')}</div>${matchCta()}`,
+  body: `<h1>Thuisaccu kiezen: alle gidsen</h1><p>Zelf de cijfers controleren? Bekijk het <a href="${ONDERZOEK_PAD}">onderzoek met 291 dagen uurprijzen, CSV en methode</a>; historische bovengrenzen zijn geen praktijkopbrengst.</p><p class="lead">Gidsen over het einde van salderen, kosten, btw, dynamische contracten en veiligheid, met bronnen van Milieu Centraal, de Rijksoverheid, de ACM, de Belastingdienst en de Brandweer.</p><div class="grid cards two">${guides.map((x) => `<a class="card" href="${x.path}"><h2 class="h3">${esc(x.h1)}</h2><p>${esc(x.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}${TOOLS.map(([h, t, d]) => `<a class="card" href="${h}"><h2 class="h3">${esc(t)}</h2><p>${esc(d)}</p><span class="more">Naar de rekentool →</span></a>`).join('')}</div>${matchCta()}`,
 };
 
 // ---- Statisch ----
