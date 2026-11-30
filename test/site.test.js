@@ -124,12 +124,24 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   assert.match(read('dist/site.webmanifest'), /ThuisaccuMatch/);
   assert.match(h, /<link rel="manifest" href="\/site\.webmanifest">/);
   assert.deepEqual(Object.keys(PARTNERLINKS), ['anker', 'homewizard', 'nextenergy', 'frankenergie', 'energiedirect']);
-  // Cookiemelding en GA4 alleen na toestemming.
+  // Cookievenster en GA4 alleen na toestemming.
   const consent = read('dist/js/consent.js');
-  assert.match(consent, /Cookies voor statistieken\?/);
+  assert.match(consent, /We gebruiken cookies om bezoeken te meten en de site te verbeteren/);
+  assert.match(consent, /Alleen essentieel/);
+  assert.match(h, /We gebruiken cookies om bezoeken te meten en de site te verbeteren/);
+  assert.match(h, /role="dialog"/);
+  assert.match(h, /aria-modal="true"/);
+  assert.match(h, />Accepteren</);
+  assert.match(h, />Alleen essentieel</);
+  assert.match(h, /analytics_storage:"denied"/);
+  assert.match(h, /ad_storage:"denied"/);
+  assert.match(h, /ad_user_data:"denied"/);
+  assert.match(h, /ad_personalization:"denied"/);
+  assert.ok(!/analytics_storage:"granted"/.test(h), 'consent default niet al granted');
   assert.match(h, /data-ga="G-S8PV3K139J"/);
   assert.ok(!/<script[^>]*googletagmanager/.test(h), 'GA niet in de HTML: laadt pas na toestemming via consent.js');
   assert.match(read('dist/js/lib/consent.js'), /googletagmanager\.com\/gtag\/js/);
+  assert.ok(!/consent',\s*'default',\s*\{\s*analytics_storage:\s*'granted'/.test(read('dist/js/lib/consent.js')));
 });
 
 test('build (test-site): noindex overal, Disallow, BASE-paden, geen CNAME, preview-balk', () => {

@@ -57,6 +57,6 @@ test('NextEnergy: redactionele vermelding op gids en blog, niet in vergelijking 
 
   const privacy = readFileSync('dist/privacy/index.html', 'utf8');
   assert.match(privacy, /affiliatenetwerk \(Impact, Daisycon\)/);
-  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-11-26">/i);
-  assert.ok(sm.includes('<loc>https://thuisaccumatch.nl/privacy/</loc><lastmod>2026-11-26</lastmod>'));
+  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-11-30">/i);
+  assert.ok(sm.includes('<loc>https://thuisaccumatch.nl/privacy/</loc><lastmod>2026-11-30</lastmod>'));
 });

@@ -87,6 +87,6 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
 
   const privacy = read('dist/privacy/index.html');
   assert.match(privacy, /affiliatenetwerk \(Impact, Daisycon\)/);
-  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-11-26">/i);
+  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-11-30">/i);
   assert.doesNotMatch(privacy, /partner\.homewizard\.com|jf79\.net|lt45\.net/);
 });
