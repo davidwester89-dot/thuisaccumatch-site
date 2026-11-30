@@ -67,6 +67,7 @@ function ensureDialog() {
   if (!dialog) return null;
   dialog.setAttribute('role', 'dialog');
   dialog.setAttribute('aria-modal', 'true');
+  if (document.getElementById('consent-sitename')) dialog.setAttribute('aria-labelledby', 'consent-sitename consent-title');
   const text = document.getElementById('consent-text');
   if (text && !text.textContent.includes(COPY)) {
     const link = text.querySelector('a');
