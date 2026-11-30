@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { CONSENT_KEY, CONSENT_VERSION, GA_ID_RE, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
 
@@ -11,6 +12,18 @@ if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`
 export const BASE = (process.env.BASE || '').replace(/\/$/, '');
 export const PREVIEW = BASE !== '' || process.env.PREVIEW === '1' || LEADS_PREVIEW;
 const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
+
+/** Inline head-stub: verberg het venster als er al een keuze is, en zet Consent Mode v2 default op denied. gtag.js laadt hier niet. */
+function consentBoot() {
+  const key = JSON.stringify(CONSENT_KEY);
+  return `(function(){var k=${key};var v=${CONSENT_VERSION};var max=${MAX_AGE_DAYS}*864e5;function ok(raw){try{var c=JSON.parse(raw);if(!c||c.v!==v||(c.choice!=="granted"&&c.choice!=="denied"))return false;var t=Date.parse(c.date);if(!isFinite(t))return false;var n=Date.now();return n-t<=max&&t-n<=864e5;}catch(e){return false;}}function jar(){var parts=(""+document.cookie).split(";");for(var i=0;i<parts.length;i++){var s=parts[i].trim();var eq=s.indexOf("=");if(eq<0||s.slice(0,eq)!==k)continue;try{return decodeURIComponent(s.slice(eq+1));}catch(e){return "";}}return "";}var has=false;try{has=ok(localStorage.getItem(k));}catch(e){}if(!has)has=ok(jar());var root=document.documentElement;function watch(fn){if(fn())return;var mo=new MutationObserver(function(){if(fn())mo.disconnect();});mo.observe(root,{childList:true,subtree:true});}if(has){root.classList.add("consent-known");watch(function(){var p=document.getElementById("pagina");if(!p)return false;p.removeAttribute("inert");return true;});}else{root.classList.add("consent-needed");watch(function(){var p=document.getElementById("pagina");if(!p)return false;p.setAttribute("inert","");return true;});}window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});window.gtag("set","ads_data_redaction",true);window.gtag("set","url_passthrough",false);})();`;
+}
+const CONSENT_BOOT = GA_ID ? consentBoot() : '';
+const CONSENT_CSP = CONSENT_BOOT ? ` 'sha256-${createHash('sha256').update(CONSENT_BOOT).digest('base64')}'` : '';
+function consentDialog() {
+  if (!GA_ID) return '';
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn consent-essential" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
+}
 
 export const SITE = {
   name: 'ThuisaccuMatch', domain: 'https://thuisaccumatch.nl', email: 'info@thuisaccumatch.nl', host: 'thuisaccumatch.nl',
@@ -107,7 +120,8 @@ export function layout(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -127,6 +141,7 @@ ${NAV_OPT.blog ? `<link rel="alternate" type="application/rss+xml" title="${SITE
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
+<div id="pagina"${GA_ID ? ' inert' : ''}>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 ${PREVIEW ? '<p class="preview">Testversie van ThuisaccuMatch.nl, nog niet live</p>' : ''}
 <header class="site"><div class="wrap">
@@ -152,6 +167,8 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of het advies.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/thuisaccu-keuzehulp/" data-cta="sticky_match">${ICONS.match}<span>Past een thuisaccu bij jou? Start de keuzehulp</span></a>` : ''}
+</div>
+${consentDialog()}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
