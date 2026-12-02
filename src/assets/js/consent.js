@@ -1,10 +1,9 @@
-// Cookievenster en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// Cookiebanner en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
 // gtag.js wordt pas geladen na "Accepteren". Logica: ./lib/consent.js (getest).
 import { createConsent } from './lib/consent.js';
 
 const body = document.body;
 const root = document.documentElement;
-const page = document.getElementById('pagina');
 const gaId = body.dataset.ga || '';
 let store;
 try { store = window.localStorage; } catch { store = { getItem: () => null, setItem() {} }; }
@@ -17,27 +16,20 @@ const consent = createConsent({
 /** Stuur een event naar Analytics, alleen als de bezoeker toestemming gaf. Geen persoonsgegevens of invoer meegeven. */
 export const track = (name, params) => consent.track(name, params);
 
-const COPY = 'We gebruiken cookies om bezoeken te meten en de site te verbeteren.';
+const COPY = 'Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies.';
 const BASE = body.dataset.base || '';
 const TOOLS = { [BASE + '/thuisaccu-keuzehulp/']: 'thuisaccu_keuzehulp', [BASE + '/terugverdientijd-thuisaccu-berekenen/']: 'terugverdientijd', [BASE + '/capaciteit-thuisaccu-berekenen/']: 'capaciteit', [BASE + '/einde-salderen-berekenen/']: 'saldering' };
 
 let dialog = null;
 let returnFocus = null;
 
-function focusables() {
-  if (!dialog) return [];
-  return [...dialog.querySelectorAll('a[href],button:not([disabled])')].filter((el) => !el.closest('[hidden]'));
-}
-
 function setOpen(open) {
   if (!dialog) return;
   dialog.hidden = !open;
   root.classList.toggle('consent-needed', open);
   root.classList.toggle('consent-known', !open);
-  if (page) {
-    if (open) page.setAttribute('inert', '');
-    else page.removeAttribute('inert');
-  }
+  // Banner, geen muur: niets wordt inert. Alleen ruimte onderaan zodat de footer bereikbaar blijft.
+  if (open) root.style.setProperty('--consent-h', `${dialog.offsetHeight}px`);
 }
 
 function close() {
@@ -65,13 +57,14 @@ function choose(ok) {
 function ensureDialog() {
   dialog = document.getElementById('consent');
   if (!dialog) return null;
-  dialog.setAttribute('role', 'dialog');
-  dialog.setAttribute('aria-modal', 'true');
-  if (document.getElementById('consent-sitename')) dialog.setAttribute('aria-labelledby', 'consent-sitename consent-title');
   const text = document.getElementById('consent-text');
   if (text && !text.textContent.includes(COPY)) {
     const link = text.querySelector('a');
-    text.textContent = COPY + ' ';
+    text.textContent = '';
+    const t = document.createElement('strong');
+    t.id = 'consent-title';
+    t.textContent = 'Cookies';
+    text.append(t, ` ${COPY} `);
     if (link) text.append(link);
   }
   const yes = dialog.querySelector('[data-c=yes]');
@@ -101,27 +94,13 @@ function open(focus) {
 }
 
 function onKey(e) {
-  if (!dialog || dialog.hidden) return;
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    e.stopPropagation();
-    if (consent.choice() !== null) close();
-    return;
-  }
-  if (e.key !== 'Tab') return;
-  const nodes = focusables();
-  if (!nodes.length) return;
-  const first = nodes[0];
-  const last = nodes[nodes.length - 1];
-  const inside = dialog.contains(document.activeElement);
-  if (!inside) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
-    return;
-  }
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  // Opnieuw geopend (er is al een keuze): Escape sluit. Eerste bezoek: Escape doet niets; de banner blokkeert ook niets.
+  if (!dialog || dialog.hidden || e.key !== 'Escape' || consent.choice() === null) return;
+  e.preventDefault();
+  close();
 }
+
+window.addEventListener('resize', () => { if (dialog && !dialog.hidden) root.style.setProperty('--consent-h', `${dialog.offsetHeight}px`); });
 
 if (consent.enabled) {
   ensureDialog();

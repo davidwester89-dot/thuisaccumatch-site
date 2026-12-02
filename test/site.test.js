@@ -142,16 +142,14 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   assert.deepEqual(Object.keys(PARTNERLINKS), ['anker', 'homewizard', 'nextenergy', 'frankenergie', 'energiedirect']);
   // Cookievenster en GA4 alleen na toestemming.
   const consent = read('dist/js/consent.js');
-  assert.match(consent, /We gebruiken cookies om bezoeken te meten en de site te verbeteren/);
+  assert.match(consent, /Mogen we bezoeken meten met Google Analytics\? Zonder toestemming plaatsen we geen statistiekcookies/);
   assert.match(consent, /Alleen essentieel/);
-  assert.match(h, /We gebruiken cookies om bezoeken te meten en de site te verbeteren/);
-  assert.match(h, /role="dialog"/);
-  assert.match(h, /aria-modal="true"/);
+  assert.match(h, /Mogen we bezoeken meten met Google Analytics\? Zonder toestemming plaatsen we geen statistiekcookies/);
+  // Cookiebanner (2-12-2026), geen muur: geen dialoog, aria-modal of inert.
+  assert.doesNotMatch(h, /role="dialog"|aria-modal|\binert\b/);
+  assert.match(h, /<section class="consent" id="consent" aria-labelledby="consent-title"/);
   const dialog = h.slice(h.indexOf('id="consent"'), h.indexOf('consent-status'));
-  const headerLogo = (h.match(/<a class="logo"[^>]*>(<svg[\s\S]*?<\/svg>)/) || [])[1];
-  assert.ok(headerLogo && dialog.includes(headerLogo), 'cookievenster gebruikt het headerlogo');
-  assert.match(dialog, /id="consent-sitename">Thuisaccu<b>Match<\/b><\/span>/);
-  assert.match(dialog, /aria-labelledby="consent-sitename consent-title"/);
+  assert.match(dialog, /data-c="no">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren</);
   assert.match(h, />Accepteren</);
   assert.match(h, />Alleen essentieel</);
   assert.match(h, /analytics_storage:"denied"/);

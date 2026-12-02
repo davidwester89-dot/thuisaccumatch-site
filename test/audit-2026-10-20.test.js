@@ -26,8 +26,9 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     assert.ok(!/consent-btn\[data-c=no\]\{background/.test(s), f + ': tweede knop anders gestyled');
     if (s.includes('id="consent"')) {
       assert.match(s, /<button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
-      assert.match(s, /<button type="button" class="consent-btn consent-essential" data-c="no">Alleen essentieel<\/button>/, f);
-      assert.match(s, /\.consent \.consent-btn\{[^}]*min-height:48px[^}]*min-width:8\.5rem/, f + ': knoppen even groot');
+      assert.match(s, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button>/, f);
+      assert.match(s, /\.consent \.consent-btn\{[^}]*min-height:48px/, f + ': knoppen even groot');
+      assert.ok(!/role="dialog"|aria-modal|\binert\b/.test(s), f + ': muur-markup');
       assert.ok(!/>Weigeren</.test(s), f + ': geen Weigeren');
     }
   }
