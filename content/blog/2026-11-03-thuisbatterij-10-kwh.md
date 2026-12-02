@@ -3,7 +3,7 @@ title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
 seo_title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
 description: Wat kost een thuisbatterij van 10 kWh en past die maat bij jou? Prijzen per merk, 1-fase of 3-fase, met stekker of vast, en de terugverdientijd.
 date: 2026-11-03
-updated: 2026-11-30
+updated: 2026-12-02
 checked: 2026-11-03
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
@@ -18,9 +18,7 @@ sources:
 - Zonneplan: hoe werkt de thuisbatterij? | https://www.zonneplan.nl/thuisbatterij/hoe-werkt-het
 - Zonneplan: installatie thuisbatterij | https://www.zonneplan.nl/thuisbatterij/installatie
 ---
-Je hebt een maat in je hoofd: 10 kWh. Past die bij jouw verbruik, wat kost hij en welke merken maken er een? Dit zetten de merken zelf op hun site.
-
-> **Kort gezegd:** Milieu Centraal noemt 6 kWh een gemiddelde thuisbatterij, dus 10 kWh is aan de grote kant. Sessy adviseert zijn 10 kWh vanaf 5.000 kWh verbruik per jaar. Drie van de zes merken in onze vergelijking zetten een prijs op hun site: Sessy € 5.500 (adviesprijs inclusief btw), Zonneplan € 4.690 (inclusief installatie, na teruggave van de btw) en HomeWizard € 1.195 per stekkerbatterij van 2,7 kWh.
+Een thuisbatterij van 10 kWh kost € 5.500 bij Sessy (adviesprijs inclusief btw, zonder installatie) en € 4.690 bij Zonneplan (inclusief installatie, na teruggave van de btw). Milieu Centraal noemt 6 kWh een gemiddelde thuisbatterij, dus 10 kWh is aan de grote kant. Sessy adviseert zijn 10 kWh vanaf 5.000 kWh verbruik per jaar.
 
 Twijfel je of een thuisaccu überhaupt bij jou past? Doe eerst de [thuisaccu-keuzehulp](/thuisaccu-keuzehulp/).
 
@@ -83,3 +81,14 @@ Wat de verschillen verder zijn, lees je bij [stekkerbatterij of vaste thuisaccu]
 Hoe snel een batterij van 10 kWh zich terugbetaalt, hangt af van je verbruik, je zonnepanelen, je energiecontract en de prijs die je betaalt. Milieu Centraal is voorzichtig: een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient met de besparing op je stroomrekening. Dat geldt ook voor grotere batterijen waarmee je op de energiemarkt handelt.
 
 Reken het voor je eigen situatie uit met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Vul daar de prijs in van de batterij die je overweegt. Wat je panelen vanaf 2027 minder opleveren, reken je met de [rekentool einde salderen](/einde-salderen-berekenen/). Handel op uurprijzen is een andere som. De [berekening over 291 dagen uurprijzen](/onderzoek/thuisbatterij-dynamisch-contract-2026/) staat openbaar, met CSV en methode. Tel die historische modeluitkomsten niet bij de terugverdientijd op.
+
+## Veelgestelde vragen
+
+### Wat kost een thuisbatterij van 10 kWh?
+Sessy € 5.500 (adviesprijs inclusief btw, zonder installatie), Zonneplan € 4.690 (inclusief installatie, na teruggave van de btw).
+
+### Is 10 kWh niet te groot?
+Bij een laag verbruik wel. Milieu Centraal noemt 6 kWh gemiddeld en raadt aan niet te groot te kiezen. Sessy adviseert 10 kWh vanaf 5.000 kWh verbruik per jaar.
+
+### Verdien ik een thuisbatterij van 10 kWh terug?
+Volgens Milieu Centraal op dit moment hoogstwaarschijnlijk niet. Reken het na met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/).

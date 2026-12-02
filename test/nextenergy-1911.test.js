@@ -31,14 +31,14 @@ test('NextEnergy: redactionele vermelding op gids en blog, niet in vergelijking 
     assert.match(next[0], /data-pos="(?:gids_dyn|blog_dyn)"/);
     assert.match(next[0], /data-partner-slot="nextenergy"/);
     assert.doesNotMatch(next[0], /class="[^"]*\bbtn\b/);
-    assert.match(h, /voorbeeld van een aanbieder van een dynamisch contract is <a [^>]+>NextEnergy<\/a>/);
-    const zin = (h.match(/voorbeeld van een aanbieder van een dynamisch contract is <a [^>]+>NextEnergy<\/a>\./) || [])[0] || '';
+    assert.match(h, /Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]+>NextEnergy<\/a>\./); // 2-12: één zin, alfabetisch
+    const zin = (h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]+>NextEnergy<\/a>\./) || [])[0] || '';
     assert.doesNotMatch(zin, /beste/i);
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-11-30">`, 'i'));
-    assert.match(h, /"dateModified": ?"2026-11-30"/);
-    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${pad}</loc><lastmod>2026-11-30</lastmod>`), pad);
-    assert.match(h, /<p>Een voorbeeld van een aanbieder van een dynamisch contract is <a [^>]*data-vendor="nextenergy"/, pad + ': eerste vermelding in p');
+    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-12-02">`, 'i')); // 2-12: tekstfix voorbeeldzin
+    assert.match(h, /"dateModified": ?"2026-12-02"/);
+    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${pad}</loc><lastmod>2026-12-02</lastmod>`), pad);
+    assert.match(h, /<p>Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]*data-vendor="nextenergy"/, pad + ': vermelding in p'); // 2-12: één zin, alfabetisch
     assert.doesNotMatch(h, /<h[1-6][^>]*>[^<]*NextEnergy/, pad + ': niet in kop');
     assert.doesNotMatch(h, /<summary[^>]*>[^<]*NextEnergy|<script type="application\/ld\+json">[^<]*NextEnergy/, pad + ': niet in FAQ/schema');
     assert.doesNotMatch(h, /<p class="src">[^<]*NextEnergy/, pad + ': niet in bronregel');

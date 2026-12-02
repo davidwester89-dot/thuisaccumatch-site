@@ -11,6 +11,8 @@ const ONDERZOEK = '/onderzoek/thuisbatterij-dynamisch-contract-2026/';
 const TOOLS = ['/capaciteit-thuisaccu-berekenen/', '/terugverdientijd-thuisaccu-berekenen/', '/einde-salderen-berekenen/'];
 const PADEN = ['/thuisaccu-kosten/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/'];
 const DATUM = '2026-11-30';
+const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']); // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
+const datumVan = (pad) => (G3.has(pad) ? '2026-12-02' : DATUM);
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
@@ -26,10 +28,10 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
       if (href === ONDERZOEK || TOOLS.includes(href)) assert.doesNotMatch(a[0], /\bsponsored\b/, pad + ': ' + href);
     }
     const d = dateFields(h);
-    assert.equal(d.visible, DATUM, pad + ': zichtbaar');
-    assert.equal(sm.get(pad), DATUM, pad + ': lastmod');
-    for (const v of d.ld) assert.equal(v, DATUM, pad + ': dateModified');
-    for (const v of d.og) assert.equal(v, DATUM, pad + ': modified_time');
+    assert.equal(d.visible, datumVan(pad), pad + ': zichtbaar');
+    assert.equal(sm.get(pad), datumVan(pad), pad + ': lastmod');
+    for (const v of d.ld) assert.equal(v, datumVan(pad), pad + ': dateModified');
+    for (const v of d.og) assert.equal(v, datumVan(pad), pad + ': modified_time');
   }
   const vs = readFileSync('dist/vergelijken/index.html', 'utf8');
   assert.match(vs, /"@type":"WebPage"/);

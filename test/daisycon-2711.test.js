@@ -48,7 +48,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
       assert.match(hits[0], /data-pos="(?:gids_dyn|blog_dyn)"/);
       assert.match(hits[0], new RegExp(`data-partner-slot="${id}"`));
       assert.doesNotMatch(hits[0], /class="[^"]*\bbtn\b/);
-      const zin = (h.match(new RegExp(`voorbeeld van een aanbieder van een dynamisch contract is <a [^>]+>${tekst.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>\\.`)) || [])[0] || '';
+      const zin = (h.match(new RegExp(`Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!</p>)[\\s\\S])*?<a [^>]+>${tekst.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`)) || [])[0] || ''; // 2-12: één zin, alfabetisch (MM-voorwaarde 30-11)
       assert.ok(zin, pad + ': voorbeeldzin ' + tekst);
       assert.doesNotMatch(zin, /beste/i);
       assert.doesNotMatch(h, new RegExp(`<h[1-6][^>]*>[^<]*${tekst}`), pad + ': niet in kop');
@@ -56,7 +56,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
       assert.doesNotMatch(h, new RegExp(`<p class="src">[^<]*${tekst}`), pad + ': niet in bronregel');
     }
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-11-30">/i);
+    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-12-02">/i); // 2-12: tekstfix voorbeeldzin
   }
 
   for (const pad of VERBODEN) {
