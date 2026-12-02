@@ -16,13 +16,18 @@ test('thuisbatterij 5 kWh: title/meta, interne links, alleen Anker-knop, datum 2
   assert.ok(meta.length >= 120 && meta.length <= 155, String(meta.length));
   for (const l of ['/capaciteit-thuisaccu-berekenen/', '/thuisaccu-kosten/', '/stekkerbatterij-of-vaste-thuisaccu/', '/terugverdientijd-thuisaccu-berekenen/', '/blog/thuisbatterij-10-kwh/', '/merken/anker-solix/', '/salderingsregeling-stopt-2027/', '/thuisaccu-keuzehulp/']) assert.ok(h.includes(`href="${l}"`), l);
   const sponsored = h.match(/<a\s[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/g) || [];
-  assert.equal(sponsored.length, 1);
-  assert.match(sponsored[0], /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"/);
+  // 2-12: plus twee Amazon.nl-productlinks (Solarbank 3 E2700 Pro, P1 Meter) met de verplichte Amazon-zin.
+  const amz = sponsored.filter((x) => /data-partner-slot="amazon"/.test(x));
+  assert.equal(amz.length, 2);
+  assert.ok(h.includes('Als Amazon-partner verdienen wij aan in aanmerking komende aankopen'));
+  const merk = sponsored.filter((x) => !/data-partner-slot="amazon"/.test(x));
+  assert.equal(merk.length, 1);
+  assert.match(merk[0], /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"/);
   assert.ok(h.includes(PARTNER_NOOT));
-  assert.equal((h.match(/data-cta="outbound"/g) || []).length, 1);
+  assert.equal((h.match(/data-cta="outbound"/g) || []).length, 3);
   assert.doesNotMatch(h, /Marstek|Enphase|\$|USD|Black Friday|korting|actieprijs/i);
   assert.doesNotMatch(h.replace(/<[^>]+>/g, ' '), /\b(volgens|aldus)\b/i);
   assert.match(h, /"datePublished": ?"2026-11-25"/);
-  assert.match(h, /"dateModified": ?"2026-11-30"/);
+  assert.match(h, /"dateModified": ?"2026-12-02"/); // 2-12: Amazon.nl-blok
   assert.match(h, /twee stekkerbatterijen \(5,4 kWh\) noemt HomeWizard de beste keuze/);
 });

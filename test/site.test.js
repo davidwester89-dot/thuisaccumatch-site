@@ -56,6 +56,12 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     }
     for (const m of s.matchAll(/<a [^>]*data-partner-slot="([^"]+)"[^>]*>/g)) {
       const id = m[1];
+      if (id === 'amazon') { // Amazon.nl (2-12-2026): productlink met store-ID, sponsored, en de verplichte Amazon-zin op de pagina
+        assert.match(m[0], /href="https:\/\/www\.amazon\.nl\/dp\/[A-Z0-9]{10}\?tag=matchcheck-21"/, `${f}: amazon-link`);
+        assert.match(m[0], /rel="sponsored nofollow noopener"/);
+        assert.match(s, /Als Amazon-partner verdienen wij aan in aanmerking komende aankopen/, `${f}: Amazon-zin`);
+        continue;
+      }
       const href = m[0].match(/href="([^"]+)"/)[1];
       if (PARTNERLINKS[id]) {
         assert.equal(href, PARTNERLINKS[id], `${f}: ${id}`);
@@ -68,7 +74,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     assert.ok(!/class="partner"/.test(s), `${f}: partnerlabel zonder goedgekeurde partner`);
     for (const m of s.matchAll(/<a [^>]*rel="[^"]*\bsponsored\b[^"]*"[^>]*>/g)) {
       const id = (m[0].match(/data-partner-slot="([^"]+)"/) || [])[1];
-      assert.ok(id && PARTNERLINKS[id], `${f}: sponsored alleen voor PARTNERLINKS`);
+      assert.ok(id && (PARTNERLINKS[id] || id === 'amazon'), `${f}: sponsored alleen voor PARTNERLINKS of Amazon`);
     }
     if (/<article/.test(s) && /class="src">Door/.test(s)) assert.match(s, /Door Redactie ThuisaccuMatch/);
     // Minstens 300 woorden zichtbare tekst in <main>.

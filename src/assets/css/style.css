@@ -661,3 +661,5 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
 /* Logo's in tabelcellen (30-10): vast vak, voor elke aanbieder gelijk */
 .cel-logo{display:block;margin:0 0 4px;line-height:0}
 .cel-logo img{display:block;width:80px;height:24px;max-width:100%;object-fit:contain;object-position:left center}
+/* Amazon.nl-blok (2-12-2026): productlinks + verplichte Amazon-zin */
+.amz{margin:16px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:10px}.amz p{margin:0}.amz a{overflow-wrap:anywhere}

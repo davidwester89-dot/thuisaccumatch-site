@@ -38,6 +38,7 @@ export function onbetaaldeCtas(html, page = '') {
     if (!href || href.startsWith('/') || href.startsWith('#') || href.startsWith('mailto:')) continue;
     const id = vendorOf(tag, href);
     if (!id) continue;
+    if (id === 'amazon' && /^https:\/\/www\.amazon\.nl\/dp\/[A-Z0-9]{10}\?tag=matchcheck-21$/.test(href)) continue; // Amazon.nl-productlink (2-12): betaald via Associates
     const partnerHref = PARTNERLINKS[id];
     const paid = Boolean(partnerHref) && (href === partnerHref || href.startsWith(partnerHref + '?'));
     const sponsored = /rel="[^"]*\bsponsored\b/.test(tag);

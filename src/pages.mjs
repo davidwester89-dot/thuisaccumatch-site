@@ -5,7 +5,9 @@ import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS } from './lib/partnerlinks.js';
 import { HERO_ART } from './hero-art.mjs';
 import { IDS, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
-import { knop, redactiePartner, NOOT_HTML } from './lib/partnerlinks.js';
+import { knop, redactiePartner, NOOT_HTML, amazonBlok } from './lib/partnerlinks.js';
+// Amazon.nl-producten per merkpagina (2-12-2026). Alleen wat op amazon.nl te koop is; staat los van checklist en volgorde.
+const AMAZON_MERK = { anker: ['B0F66YQJGW'], homewizard: ['B0D1CSMQ67'] };
 import { VRAGEN } from './lib/match.js';
 import { BRON, STROOMPRIJS, LEVERING, ENERGIEBELASTING, KAAL, MIN_VERGOEDING, NETTO_TERUG, OPWEK_PANEEL, ZOMERDAG_PANEEL, WINTERDAG_PANEEL, ZELFVERBRUIK, PRIJS_KWH, AANNAMES, terugverdien, saldering, capaciteit, komma } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst } from './lib/checklist.js';
@@ -48,6 +50,9 @@ export const PICTO_DATUM = '2026-11-30';
 export const G3_DATUM = '2026-12-02';
 export const G3_PADEN = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);
 
+// Amazon.nl-productlinks (2-12-2026): merkpagina's Anker SOLIX en HomeWizard (+ hub /merken/, L7) en de 5 kWh-blog. 10 kWh-blog staat al op 2-12 (G3).
+export const AMAZON_DATUM = '2026-12-02';
+export const AMAZON_PADEN = new Set(['/merken/anker-solix/', '/merken/homewizard/', '/merken/', '/blog/thuisbatterij-5-kwh/']);
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
 const RANG = ranglijst();
 const logo = (id, maat = 'md') => logoImg(id, { maat });
@@ -223,7 +228,7 @@ const merkPagesRaw = IDS.map((id) => {
 <ul class="pc-facts"><li><span>LFP-cellen</span><span>${fv(f.lfp, false)}</span></li><li><span>Noodstroom${dd.kaartModel ? ` (${esc(dd.kaartModel)})` : ''}</span><span>${fv(f.noodstroom, false)}</span></li><li><span>Garantie 10 jaar</span><span>${fv(f.garantie, false)}</span></li><li><span>Plek in de vergelijking</span><span>${pos} van ${IDS.length}</span></li></ul>
 <div class="pc-cta">${knop(id, 'merk_top')}<a href="/thuisaccu-keuzehulp/">Past het bij mij? Start de keuzehulp →</a></div></div>
 <h2>Modellen</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model of lijn</th><th scope="col">Wat</th></tr></thead><tbody>${p.lijnen.map(([n, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Wat">${esc(w)}</td></tr>`).join('')}</tbody></table></div>
-${p.extra || ''}${prijsBlok}
+${p.extra || ''}${prijsBlok}${AMAZON_MERK[id] ? amazonBlok(AMAZON_MERK[id], 'merk_amazon') : ''}
 <h2>Checklist: wat biedt ${esc(p.naam)}?</h2>${dd.checklistNoot ? `<p>${dd.checklistNoot}</p>` : ''}<p class="sub">Tien vaste punten, uit de site, het datasheet of het garantiedocument van het merk. Niet vermeld levert geen punt op, net als nee. <a href="/over/#methode">Zo tellen we</a></p>${checklistTable(id)}
 <h2>Sterk en let op</h2><div class="pm"><div class="card plus"><h3>Sterk</h3><ul>${p.plus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card min"><h3>Let op</h3><ul>${p.min.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <h2>Voor wie?</h2><p>${esc(p.voor)}</p>

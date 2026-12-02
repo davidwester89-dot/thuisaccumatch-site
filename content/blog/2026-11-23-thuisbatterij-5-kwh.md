@@ -3,7 +3,7 @@ title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 seo_title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 description: Is een thuisbatterij van 5 kWh genoeg? Voor wie die capaciteit past, wat hij kost, stekker of vast aangesloten en wat hij na het einde van salderen doet.
 date: 2026-11-25
-updated: 2026-11-30
+updated: 2026-12-02
 checked: 2026-11-16
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
@@ -45,6 +45,8 @@ Twee merken zetten een prijs voor rond 5 kWh op hun site. Let op wat er in die p
 - **HomeWizard: € 1.195 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.195 = € 2.390. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact.
 
 Anker SOLIX noemt € 1.599 voor de Solarbank 3 E2700 Pro van 2,688 kWh. Voor ongeveer 5 kWh heb je er een extra accupakket bij nodig; dat staat apart in de webshop.
+
+{{amazon:B0F66YQJGW,B0D1CSMQ67}}
 
 Huawei en BYD noemen geen prijs; die koop je via een installateur. Zonneplan begint bij 10 kWh (€ 4.690 inclusief installatie, na teruggave van de btw) en heeft geen 5 kWh. Milieu Centraal noemt voor een gemiddelde thuisbatterij van 6 kWh, inclusief omvormer en installatie, een paar duizend euro.
 

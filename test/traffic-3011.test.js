@@ -11,7 +11,7 @@ const ONDERZOEK = '/onderzoek/thuisbatterij-dynamisch-contract-2026/';
 const TOOLS = ['/capaciteit-thuisaccu-berekenen/', '/terugverdientijd-thuisaccu-berekenen/', '/einde-salderen-berekenen/'];
 const PADEN = ['/thuisaccu-kosten/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/'];
 const DATUM = '2026-11-30';
-const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']); // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
+const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
 const datumVan = (pad) => (G3.has(pad) ? '2026-12-02' : DATUM);
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
@@ -41,7 +41,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-11-24');
   assert.equal(keuze.ld.join(','), '2026-11-24');
-  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), DATUM);
+  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-02'); // Amazon.nl-blok 2-12
   assert.equal(sm.get('/'), '2026-11-30', 'home meegelift door de pictogrammen');
   assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), DATUM, 'gidsen bleef op de stijlfix van vandaag');
