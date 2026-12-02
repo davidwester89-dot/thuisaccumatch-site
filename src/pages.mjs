@@ -94,6 +94,26 @@ const TOOL_ICO = [svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
 // Kopniveau volgt de pagina: op /rekentools/ staan de kaarten direct onder de H1 (dus H2), op de homepage onder de H2 "Rekentools" (dus H3).
 const toolCards = (h = 'h3') => `<div class="grid cards">${TOOLS.map(([href, t, d], i) => `<a class="card" href="${href}"><span class="ci" aria-hidden="true">${TOOL_ICO[i] || ''}</span><${h}${h === 'h2' ? ' class="h3"' : ''}>${esc(t)}</${h}><p>${esc(d)}</p><span class="more">Naar de rekentool →</span></a>`).join('')}</div>`;
 
+// Beste keuze per situatie (2-12-2026): vaste regels op de checklist; winnaar = eerste merk in de ranglijst dat aan de regel voldoet.
+// Partners bepalen de winnaar niet; staat een partner als winnaar, dan komt die kaart vooraan (tag Partner).
+export const SITUATIES = [
+  { id: 'stekker', titel: 'Zelf aansluiten met een stekker', regel: 'Thuisaccu met stekker, zonder installateur. Bij meer merken: meeste checklistpunten, dan naam.', past: (f) => f.stekker.v === 'ja' },
+  { id: 'vast', titel: 'Vaste accu bij je bestaande omvormer', regel: 'Vaste installatie die met je bestaande omvormer werkt. Bij meer merken: meeste checklistpunten, dan naam.', past: (f) => f.stekker.v !== 'ja' && f.bestaand.v === 'ja' },
+];
+export const situaties = () => SITUATIES.map((x) => ({ ...x, top: RANG.find((id) => x.past(FEATURES[id])) || null }));
+const PICK_PUNTEN = ['lfp', 'modulair', 'groot', 'app', 'dynamisch', 'garantie'];
+const pickKnop = (id) => (isPartner(id) ? knop(id, 'home_pick', 'btn') : `<a class="btn" href="/merken/${M[id].slug}/" data-cta="home_pick">Bekijk ${esc(M[id].naam)}</a>`);
+const pickCard = (x) => { const id = x.top; return `<article class="pick"><p class="pick-badge">${esc(x.titel)}</p>${ptag(id)}<div class="pick-logo">${logo(id)}</div><h3 class="pick-name">${esc(M[id].naam)}</h3><p class="pick-price"><b>${esc(aanbodTekst(id))}</b></p><ul class="pick-pts">${PICK_PUNTEN.filter((k) => FEATURES[id][k].v === 'ja').slice(0, 3).map((k) => `<li>${esc(PUNTEN[k].lang)}</li>`).join('')}</ul><p class="pick-rule">${esc(x.regel)}</p><div class="pick-act">${pickKnop(id)}${isPartner(id) ? `<a class="pick-why" href="/merken/${M[id].slug}/">Waarom deze?<span class="sr-only"> ${esc(M[id].naam)}</span></a>` : ''}</div></article>`; };
+const PICKS = situaties().filter((x) => x.top);
+const PICKS_HTML = `<section class="sec picks-sec" aria-labelledby="h-picks"><div class="wrap">
+<h2 id="h-picks">Beste keuze per situatie</h2>
+<p class="sub">Per situatie bepaalt een vaste regel op de checklist de keuze. Twijfel je, doe dan de keuzehulp.</p>
+<div class="picks out">
+${[...PICKS.filter((x) => isPartner(x.top)), ...PICKS.filter((x) => !isPartner(x.top))].map(pickCard).join('\n')}
+<article class="pick pick-q"><p class="pick-badge">Twijfel je nog?</p><h3 class="pick-name">Advies voor jouw situatie</h3><p class="pick-price"><b>6 vragen</b></p><ul class="pick-pts"><li>Past een thuisaccu bij je?</li><li>Welke capaciteit</li><li>Terugverdientijd</li></ul><p class="pick-rule">Gratis, zonder account. Je antwoorden blijven in je browser.</p><div class="pick-act"><a class="btn" href="/thuisaccu-keuzehulp/" data-cta="home_pick">Start de keuzehulp</a></div></article>
+</div>
+</div></section>`;
+
 export const home = {
   lastmod: '2026-10-19',
   path: '/', title: 'Thuisaccu kiezen: keuzehulp, merken, kosten | ThuisaccuMatch', ogTitle: 'ThuisaccuMatch: past een thuisaccu bij jou?', h1: 'Thuisaccu kiezen? Reken eerst.', og: 'home', lastmod: SCORE_WEG,
@@ -114,20 +134,8 @@ export const home = {
 </div>
 <div class="hero-art">${HERO_ART}</div></div></section>
 <div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/thuisaccu-keuzehulp/?panelen=${v}" rel="nofollow">${esc(l)}<span aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog ${VRAGEN.length - 1} korte vragen. Gratis, zonder account.</p></div></div>
+${PICKS_HTML}
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 7 merken vergelijken we</h2><div class="logos six">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
-<section class="sec tint"><div class="wrap split-txt">
-<h2>Wat verandert er in 2027?</h2>
-<p>Tot en met 2026 streep je teruggeleverde zonnestroom weg tegen de stroom die je op andere momenten van het net haalt. Vanaf 1 januari 2027 kan dat niet meer (Rijksoverheid). Voor teruggeleverde stroom krijg je dan een vergoeding van je leverancier, maar na aftrek van terugleverkosten is dat bij een vast of variabel contract netto rond de halve cent per kWh (Milieu Centraal). Stroom die je inkoopt kost gemiddeld zo'n € ${komma(STROOMPRIJS, 2)} per kWh (CBS, september 2026). Elke kWh zonnestroom die je zelf gebruikt in plaats van teruglevert, is dus veel meer waard. Een thuisaccu is één manier om dat te doen, maar niet de enige en niet altijd de goedkoopste.</p>
-<p>In het rekenvoorbeeld van 10 zonnepanelen (${EX.opwek.toLocaleString('nl-NL')} kWh per jaar) leveren je panelen vanaf 2027 ongeveer ${eur(SAL.verschil)} per jaar minder op. Een thuisaccu van 5 kWh voor € 3.550 wint daarvan ongeveer ${eur(T5.besparing)} per jaar terug: terugverdiend in ${jr(T5)}. Met je eigen verbruik en accu <a href="/terugverdientijd-thuisaccu-berekenen/">bereken je de terugverdientijd van je thuisaccu</a>. <a href="/einde-salderen-berekenen/">Of reken uit wat het einde van salderen jouw dak kost →</a></p>
-</div></section>
-<section class="sec"><div class="wrap">
-<div class="split-txt">
-<h2>Rekentools</h2>
-<p>Controleer de onderbouwing: <a href="${ONDERZOEK_PAD}">291 dagen uurprijzen en de arbitrageberekening</a>, met CSV en methode. Dit zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
-<p class="sub">Vul je eigen cijfers in. Uitleg en aannames per tool staan op <a href="/rekentools/">alle rekentools voor je thuisaccu</a>. De terugverdientijdtool vult geen leveranciersprijs in; overige standaardwaarden komen, waar dat zo is, van Milieu Centraal, het CBS of de merken en staan bij de tool.</p>
-</div>
-${toolCards()}
-</div></section>
 <section class="sec tint"><div class="wrap">
 <h2>De merken op een rij</h2>
 <p class="sub">Partners eerst, daarna op het aantal checklistpunten dat het merk zelf op de eigen site noemt.</p>
@@ -142,6 +150,19 @@ ${toolCards()}
 <li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je situatie. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
+</div></section>
+<section class="sec tint"><div class="wrap split-txt">
+<h2>Wat verandert er in 2027?</h2>
+<p>Tot en met 2026 streep je teruggeleverde zonnestroom weg tegen de stroom die je op andere momenten van het net haalt. Vanaf 1 januari 2027 kan dat niet meer (Rijksoverheid). Voor teruggeleverde stroom krijg je dan een vergoeding van je leverancier, maar na aftrek van terugleverkosten is dat bij een vast of variabel contract netto rond de halve cent per kWh (Milieu Centraal). Stroom die je inkoopt kost gemiddeld zo'n € ${komma(STROOMPRIJS, 2)} per kWh (CBS, september 2026). Elke kWh zonnestroom die je zelf gebruikt in plaats van teruglevert, is dus veel meer waard. Een thuisaccu is één manier om dat te doen, maar niet de enige en niet altijd de goedkoopste.</p>
+<p>In het rekenvoorbeeld van 10 zonnepanelen (${EX.opwek.toLocaleString('nl-NL')} kWh per jaar) leveren je panelen vanaf 2027 ongeveer ${eur(SAL.verschil)} per jaar minder op. Een thuisaccu van 5 kWh voor € 3.550 wint daarvan ongeveer ${eur(T5.besparing)} per jaar terug: terugverdiend in ${jr(T5)}. Met je eigen verbruik en accu <a href="/terugverdientijd-thuisaccu-berekenen/">bereken je de terugverdientijd van je thuisaccu</a>. <a href="/einde-salderen-berekenen/">Of reken uit wat het einde van salderen jouw dak kost →</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="split-txt">
+<h2>Rekentools</h2>
+<p>Controleer de onderbouwing: <a href="${ONDERZOEK_PAD}">291 dagen uurprijzen en de arbitrageberekening</a>, met CSV en methode. Dit zijn historische modeluitkomsten, geen opbrengstbelofte.</p>
+<p class="sub">Vul je eigen cijfers in. Uitleg en aannames per tool staan op <a href="/rekentools/">alle rekentools voor je thuisaccu</a>. De terugverdientijdtool vult geen leveranciersprijs in; overige standaardwaarden komen, waar dat zo is, van Milieu Centraal, het CBS of de merken en staan bij de tool.</p>
+</div>
+${toolCards()}
 </div></section>
 <section class="sec"><div class="wrap split2"><div>
 <h2>Gidsen</h2><ul class="gidslijst">${GIDSLINKS.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>
