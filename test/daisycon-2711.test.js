@@ -74,7 +74,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
   assert.match(hw, /bijgewerkt[^<]*<time datetime="2026-12-02">/i); // 2-12: Amazon.nl-blok (P1 Meter) op de merkpagina
 
   const hosts = [
-    ['partner.homewizard.com', new Set(['dist/merken/index.html', 'dist/merken/homewizard/index.html'])],
+    ['partner.homewizard.com', new Set(['dist/index.html', 'dist/merken/index.html', 'dist/merken/homewizard/index.html'])],
     ['jf79.net', new Set(PADEN.map((p) => 'dist' + p + 'index.html'))],
     ['lt45.net', new Set(PADEN.map((p) => 'dist' + p + 'index.html'))],
   ];

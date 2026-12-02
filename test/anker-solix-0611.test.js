@@ -1,3 +1,4 @@
+import { NOOT_KORT } from '../src/l7-design-0212.mjs';
 import { revisieDatum } from './nuchter-datums-helper.mjs'; // Latere stijlrevisie, exacte datumtests blijven gelden.
 // Anker SOLIX als 7e merk (6-11-2026): merkpagina op feiten van ankersolix.com/nl; partnerlink via PARTNERLINKS; L7 op ANKER_UPD.
 import test from 'node:test';
@@ -27,13 +28,13 @@ test('Anker SOLIX: merkpagina, bronnen ankersolix.com, partnerlink sjv.io', () =
   // Hub /merken/ heeft ook Anker-pcard met dezelfde partnerlink
   const hub = read('dist/merken/index.html');
   assert.match(hub, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"[^>]*rel="sponsored nofollow noopener"/);
-  assert.ok(hub.includes(PARTNER_NOOT));
+  assert.ok(hub.includes(PARTNER_NOOT) || hub.includes(NOOT_KORT)); // /merken/: korte zin sinds partners eerst (2-12)
   // AgOYVR / sjv.io alleen op Anker-CTA-pagina's; impact.com alleen privacy (Impact-beleid)
   for (const f of files('dist').filter((x) => /\.(html|js|xml|json|txt)$/.test(x))) {
     const t = read(f);
     if (/AgOYVR|sjv\.io/i.test(t)) {
       // Wk47: de 5 kWh-post heeft de bestaande Anker-knop ({{knop:anker}}) in de modellensectie (briefing: alleen bestaande Anker SOLIX-link).
-      assert.ok(f.includes('merken/anker-solix') || f.endsWith('merken/index.html') || f.endsWith('blog/thuisbatterij-5-kwh/index.html'), `sjv.io/AgOYVR alleen Anker-CTA: ${f}`);
+      assert.ok(f.includes('merken/anker-solix') || f.endsWith('merken/index.html') || f === 'dist/index.html' || f.endsWith('blog/thuisbatterij-5-kwh/index.html'), `sjv.io/AgOYVR alleen Anker-CTA: ${f}`);
     }
     if (/impact\.com/i.test(t)) assert.ok(f.includes('/privacy/'), `impact.com alleen privacy: ${f}`);
   }

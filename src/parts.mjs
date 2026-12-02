@@ -2,7 +2,7 @@ import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { MERKEN, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, score, waardeTekst } from './lib/checklist.js';
 import { BRON } from './lib/kosten.js';
-import { knop } from './lib/partnerlinks.js';
+import { knop, PARTNERLINKS } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
 export { logoImg };
 export const M = MERKEN;
@@ -51,10 +51,16 @@ export const checklistTable = (id) => `<div class="table-wrap"><table class="dat
 export const aanbodTekst = (id) => (M[id].soort === 'stekker' ? 'Stekkerbatterij' : 'Vaste thuisaccu') + (FEATURES[id].groot.t ? ` · ${FEATURES[id].groot.t}` : '');
 
 // ---- Merkkaart (overzicht, home) ----
+// Partners eerst (Dave 2-12-2026): merken met goedgekeurde partnerlink bovenaan in overzichten, met de tag Partner en een
+// groen vinkje. De keuzehulp en de checklist lezen dit niet.
+export const isPartner = (id) => !!PARTNERLINKS[id] && !!MERKEN[id];
+export const peerst = (ids) => [...ids.filter(isPartner), ...ids.filter((id) => !isPartner(id))];
+export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+export const ptag = (id) => (isPartner(id) ? PTAG : '');
 export function pcard(id, { rank, level = 'h2', pos = 'lijst' } = {}) {
   const p = M[id]; const f = FEATURES[id];
   const facts = [['Soort', esc(M[id].soort === 'stekker' ? 'Stekkerbatterij' : 'Vaste thuisaccu')], ['Capaciteit', esc(f.groot.t || 'Niet vermeld')], ['LFP-cellen', fv(f.lfp, false)], ['Garantie 10 jaar', fv(f.garantie, false)], ['Prijs openbaar', fv(f.prijs, false)]];
-  return `<li class="pcard" data-id="${id}"><div class="pc-head">${rank ? `<span class="pc-rank">${rank}.</span>` : ''}<span class="pc-logo">${logoImg(id, { maat: 'md' })}</span><span><span class="tag best">${esc(STERK_IN[id])}</span></span><${level}><a href="/merken/${p.slug}/">${esc(p.naam)}</a></${level}><p class="pc-kort">${esc(p.kort)}</p></div>
+  return `<li class="pcard" data-id="${id}"><div class="pc-head">${rank ? `<span class="pc-rank">${rank}.</span>` : ''}<span class="pc-logo">${logoImg(id, { maat: 'md' })}</span><span><span class="tag best">${esc(STERK_IN[id])}</span></span><${level}><a href="/merken/${p.slug}/">${esc(p.naam)}</a>${ptag(id)}</${level}><p class="pc-kort">${esc(p.kort)}</p></div>
 <ul class="pc-facts">${facts.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul>
 <div class="pc-pm"><div><p class="lbl ok">Sterk</p><ul>${p.plus.slice(0, 2).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><p class="lbl warn">Let op</p><ul>${p.min.slice(0, 2).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <div class="pc-cta"><a class="btn sm" href="/merken/${p.slug}/">Alles over ${esc(p.naam)}</a>${knop(id, pos, 'btn ghost sm')}</div></li>`;
@@ -66,9 +72,9 @@ export function matrix(ids) {
   const rows = ids.map((id) => {
     const f = FEATURES[id];
     const data = IDS_PUNTEN.map((k) => `data-${k}="${f[k].v || 'nv'}"`).join(' ');
-    return `<tr data-id="${id}" data-naam="${esc(M[id].naam)}" data-score="${score(id).totaal}" ${data}><th scope="row"><span class="rowlogo">${logoImg(id, { maat: 'sm' })}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a><span class="fnote">${esc(STERK_IN[id])}</span></th>${IDS_PUNTEN.map((k) => `<td data-l="${esc(PUNTEN[k].lang)}">${fv(f[k])}</td>`).join('')}</tr>`;
+    return `<tr data-id="${id}" data-naam="${esc(M[id].naam)}" data-score="${score(id).totaal}" ${data}><th scope="row"><span class="rowlogo">${logoImg(id, { maat: 'sm' })}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="fnote">${esc(STERK_IN[id])}</span></th>${IDS_PUNTEN.map((k) => `<td data-l="${esc(PUNTEN[k].lang)}">${fv(f[k])}</td>`).join('')}</tr>`;
   }).join('');
   return `<p class="scrollhint mx">Veeg opzij voor alle kolommen →</p><div class="table-wrap"><table class="data matrix stack" id="matrix"><caption class="sr-only">Alle merken naast elkaar: checklist</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site, het datasheet of het garantiedocument van het merk, met link naar de bron. Stroomprijzen komen van het CBS, regels over salderen van de Rijksoverheid en de ACM.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>Partners veranderen niets.</strong> De volgorde is: meeste checklistpunten die het merk noemt, dan naam (A-Z). Partnerlinks en offertepartners tellen nooit mee in de volgorde of het advies.</li></ol><p class="src">Door ${SITE.owner} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
+export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site, het datasheet of het garantiedocument van het merk, met link naar de bron. Stroomprijzen komen van het CBS, regels over salderen van de Rijksoverheid en de ACM.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>De keuzehulp is eerlijk.</strong> In overzichten staan partners bovenaan, met de tag Partner. Daarna meeste checklistpunten die het merk noemt, dan naam (A-Z). In het advies van de keuzehulp tellen partnerlinks en offertepartners nooit mee.</li></ol><p class="src">Door ${SITE.owner} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;

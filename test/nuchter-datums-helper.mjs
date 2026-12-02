@@ -54,7 +54,9 @@ const vijfKwhInBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE ||
 export const G3_PADEN_TEST = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);
 // 2-12 Amazon.nl-productlinks: twee merkpagina's, hub /merken/ en de 5 kWh-blog.
 export const AMAZON_PADEN_TEST = new Set(['/merken/anker-solix/', '/merken/homewizard/', '/merken/', '/blog/thuisbatterij-5-kwh/']);
-export const revisieDatum = (pad, vorige) => AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+// Conversie-design + partners eerst (2-12): home, /merken/, /vergelijken/, /over/.
+export const DR_PADEN_TEST = new Set(['/', '/merken/', '/vergelijken/', '/over/']);
+export const revisieDatum = (pad, vorige) => DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([

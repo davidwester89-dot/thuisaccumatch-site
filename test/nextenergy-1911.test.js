@@ -53,7 +53,7 @@ test('NextEnergy: redactionele vermelding op gids en blog, niet in vergelijking 
   assert.doesNotMatch(merken, /partners\.nextenergy|data-vendor="nextenergy"/);
   assert.doesNotMatch(vs, /partners\.nextenergy|data-vendor="nextenergy"/);
   assert.deepEqual([...merken.matchAll(/<li class="pcard" data-id="([^"]+)"/g)].map((m) => m[1]),
-    ['anker', 'sessy', 'homewizard', 'zonneplan', 'solaredge', 'byd', 'huawei']);
+    ['anker', 'homewizard', 'sessy', 'zonneplan', 'solaredge', 'byd', 'huawei']); // partners eerst (Dave 2-12)
 
   const privacy = readFileSync('dist/privacy/index.html', 'utf8');
   assert.match(privacy, /affiliatenetwerk \(Impact, Daisycon\)/);

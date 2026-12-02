@@ -12,7 +12,7 @@ const TOOLS = ['/capaciteit-thuisaccu-berekenen/', '/terugverdientijd-thuisaccu-
 const PADEN = ['/thuisaccu-kosten/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/'];
 const DATUM = '2026-11-30';
 const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
-const datumVan = (pad) => (G3.has(pad) ? '2026-12-02' : DATUM);
+const datumVan = (pad) => (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
@@ -42,7 +42,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-11-24');
   assert.equal(keuze.ld.join(','), '2026-11-24');
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-02'); // Amazon.nl-blok 2-12
-  assert.equal(sm.get('/'), '2026-11-30', 'home meegelift door de pictogrammen');
+  assert.equal(sm.get('/'), '2026-12-02', 'home: conversie-design 2-12 (eerder pictogrammen 30-11)');
   assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), DATUM, 'gidsen bleef op de stijlfix van vandaag');
 });

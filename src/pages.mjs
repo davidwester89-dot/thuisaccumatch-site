@@ -11,7 +11,7 @@ const AMAZON_MERK = { anker: ['B0F66YQJGW'], homewizard: ['B0D1CSMQ67'] };
 import { VRAGEN } from './lib/match.js';
 import { BRON, STROOMPRIJS, LEVERING, ENERGIEBELASTING, KAAL, MIN_VERGOEDING, NETTO_TERUG, OPWEK_PANEEL, ZOMERDAG_PANEEL, WINTERDAG_PANEEL, ZELFVERBRUIK, PRIJS_KWH, AANNAMES, terugverdien, saldering, capaciteit, komma } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst } from './lib/checklist.js';
-import { M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
+import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
@@ -55,6 +55,7 @@ export const AMAZON_DATUM = '2026-12-02';
 export const AMAZON_PADEN = new Set(['/merken/anker-solix/', '/merken/homewizard/', '/merken/', '/blog/thuisbatterij-5-kwh/']);
 export const ONDERZOEK_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/gidsen/', '/terugverdientijd-thuisaccu-berekenen/']);
 const RANG = ranglijst();
+const PRANG = peerst(RANG); // overzichten: partners eerst (Dave 2-12)
 const logo = (id, maat = 'md') => logoImg(id, { maat });
 const ct = (n) => komma(n * 100, 1).replace(/,0$/, '') + ' cent';
 const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
@@ -83,9 +84,10 @@ const homeFaq = [
   ['Wat verandert er op 1 januari 2027?', 'De salderingsregeling stopt. Teruggeleverde zonnestroom mag je dan niet meer wegstrepen tegen je verbruik. Je krijgt een terugleververgoeding die tot 2030 minstens de helft van het kale leveringstarief is, maar veel leveranciers rekenen ook terugleverkosten. Zie <a href="/salderingsregeling-stopt-2027/">saldering stopt in 2027</a>.'],
   ['Is er subsidie op een thuisaccu?', 'Nee. Volgens Milieu Centraal is er geen rijkssubsidie op een thuisbatterij. Je betaalt 21% btw; het 0%-tarief van zonnepanelen geldt niet voor een thuisaccu (Belastingdienst). In sommige gevallen kun je de btw terugvragen, zie <a href="/btw-thuisaccu/">btw op een thuisaccu</a>.'],
   ['Hoe komt de volgorde tot stand?', 'We kijken naar 10 vaste punten, zoals LFP-cellen, uitbreidbaarheid, noodstroom, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
-  ['Verdient ThuisaccuMatch aan de merken?', 'Ja. Sommige links naar merken zijn partnerlinks; die vermelden we bij de knoppen. Ze tellen nooit mee in de volgorde of het advies.'],
+  ['Verdient ThuisaccuMatch aan de merken?', 'Ja. Sommige links naar merken zijn partnerlinks; die vermelden we bij de knoppen. In overzichten staan partners bovenaan, met de tag Partner; in het advies van de keuzehulp tellen ze nooit mee.'],
 ];
-const miniRows = RANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a></th>${[['stekker', 'Stekker'], ['bestaand', 'Bestaande omvormer'], ['noodstroom', 'Noodstroom'], ['garantie', 'Garantie 10 jaar'], ['prijs', 'Prijs openbaar']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
+const rijKnop = (id) => (isPartner(id) ? knop(id, 'home_tabel', 'btn sm') : `<a class="btn ghost sm" href="/merken/${M[id].slug}/">Bekijk ${esc(M[id].naam)}</a>`);
+const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="ov-cta">${rijKnop(id)}</span></th>${[['stekker', 'Stekker'], ['bestaand', 'Bestaande omvormer'], ['noodstroom', 'Noodstroom'], ['garantie', 'Garantie 10 jaar'], ['prijs', 'Prijs openbaar']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
 // Lijn-iconen voor de rekentoolkaarten (redesign-v1, Lucide-stijl): klok (terugverdientijd), batterij (capaciteit), zon (einde salderen).
 const svgI = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const TOOL_ICO = [svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), svgI('<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>'), svgI('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')];
@@ -106,7 +108,7 @@ export const home = {
 <ul class="trustbar">
 <li>${ICONS.kalender}<span>Gegevens gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>, bijgewerkt op <time datetime="${SCORE_WEG}">${fmtDate(SCORE_WEG)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elk bedrag en elk punt</span></li>
-<li>${ICONS.schild}<span>Volgorde nooit betaald</span></li>
+<li>${ICONS.schild}<span>Keuzehulp altijd onafhankelijk</span></li>
 <li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
 </ul>
 </div>
@@ -128,8 +130,8 @@ ${toolCards()}
 </div></section>
 <section class="sec tint"><div class="wrap">
 <h2>De merken op een rij</h2>
-<p class="sub">Gesorteerd op het aantal checklistpunten dat het merk zelf op de eigen site noemt, bij gelijke stand op naam.</p>
-<div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Stekker</th><th scope="col">Bestaande omvormer</th><th scope="col">Noodstroom</th><th scope="col">Garantie 10 jaar</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
+<p class="sub">Partners eerst, daarna op het aantal checklistpunten dat het merk zelf op de eigen site noemt.</p>
+<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Stekker</th><th scope="col">Bestaande omvormer</th><th scope="col">Noodstroom</th><th scope="col">Garantie 10 jaar</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
 <p><a href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>
 </div></section>
 <section class="sec warm method-band"><div class="wrap">
@@ -137,7 +139,7 @@ ${toolCards()}
 <ol class="steps how">
 <li><strong>Bron bij alles.</strong> Merkgegevens komen van de site van het merk, stroomprijzen van het CBS, regels van de Rijksoverheid, de ACM en de Belastingdienst.</li>
 <li><strong>Een vaste checklist.</strong> Tien punten, van LFP-cellen en noodstroom tot garantie. We tellen alleen wat het merk zelf noemt.</li>
-<li><strong>Partners veranderen niets.</strong> Partnerlinks en offertepartners tellen nooit mee in de volgorde of het advies.</li>
+<li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je situatie. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
 </div></section>
@@ -248,10 +250,10 @@ export const merkHub = {
   path: '/merken/', title: 'Thuisaccu merken 2026: 7 merken op een rij | ThuisaccuMatch', h1: 'Alle thuisaccumerken op een rij', crumb: 'Merken', og: 'merken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
   description: 'HomeWizard, Sessy, Zonneplan, Huawei, SolarEdge en BYD: per merk het aanbod, de checklist met bron, de prijs als die openbaar is en voor wie het past.',
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (SEO-les 23-11).
-  schema: [pageSchema('CollectionPage', '/merken/', 'Alle thuisaccumerken op een rij', 'HomeWizard, Sessy, Zonneplan, Huawei, SolarEdge en BYD: per merk het aanbod, de checklist met bron, de prijs als die openbaar is en voor wie het past.', SCORE_WEG), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: RANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) }],
-  body: `<h1>Alle thuisaccumerken op een rij</h1><p class="lead">Zeven merken die in Nederland thuisaccu’s leveren: twee stekkerbatterijen en vijf vaste systemen. Gesorteerd op het aantal checklistpunten, bij gelijke stand op naam.</p>
+  schema: [pageSchema('CollectionPage', '/merken/', 'Alle thuisaccumerken op een rij', 'HomeWizard, Sessy, Zonneplan, Huawei, SolarEdge en BYD: per merk het aanbod, de checklist met bron, de prijs als die openbaar is en voor wie het past.', SCORE_WEG), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) }],
+  body: `<h1>Alle thuisaccumerken op een rij</h1><p class="lead">Zeven merken die in Nederland thuisaccu’s leveren: twee stekkerbatterijen en vijf vaste systemen. Partners eerst, daarna op het aantal checklistpunten.</p>
 <div class="actions"><a class="btn" href="/thuisaccu-keuzehulp/">Liever advies op maat? Start de keuzehulp</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
-<ol class="plist">${RANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
+<ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 <section class="prose"><h2>Hoe kies je een merk?</h2><p>Begin niet bij het merk, maar bij je situatie. Heb je al zonnepanelen met een gewone omvormer, dan zoek je een accu die op die bestaande omvormer past (AC-gekoppeld), zoals HomeWizard en Sessy. Laat je zonnepanelen en accu tegelijk plaatsen, of heb je al een hybride omvormer, dan kan een DC-gekoppeld systeem van hetzelfde merk passen, zoals SolarEdge of Huawei. BYD levert alleen de batterij en werkt met een compatibele hybride omvormer van een ander merk.</p><p>Let daarna op de bruikbare capaciteit in kWh, de garantie op de batterij (en apart op de omvormer), of noodstroom mogelijk is en wat de totaalprijs inclusief installatie is. De checklist hierboven telt wat elk merk daarover zelf zegt, met link naar de bron. Het is geen oordeel over kwaliteit of betrouwbaarheid en geen review.</p></section>
 ${methodBox()}`,
 };
@@ -275,8 +277,8 @@ export const vsHub = {
 <p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>
 <p class="count" id="f-count" aria-live="polite">${IDS.length} van ${IDS.length} merken</p>
 </form>
-<div class="sortbar"><h2 style="margin:0">Alle merken naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['score', 'Meeste checklistpunten'], ['naam', 'Naam']])}</div>
-${matrix(RANG)}
+<div class="sortbar"><h2 style="margin:0">Alle merken naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Standaard'], ['score', 'Meeste checklistpunten'], ['naam', 'Naam']])}</div>
+${matrix(PRANG)}
 <p class="empty" id="f-empty" hidden>Geen merk voldoet aan alles. Zet een filter uit of <a href="/thuisaccu-keuzehulp/">start de keuzehulp</a>.</p>
 <p class="src">De bron van elk punt staat op de pagina van elk merk.</p>
 <section class="prose"><h2>Waar let je op bij het vergelijken?</h2><ul><li><strong>Bruikbare capaciteit.</strong> Niet alle opgeslagen energie is bruikbaar. Reken met de bruikbare kWh uit het datasheet.</li><li><strong>Prijs per kWh.</strong> Deel de totaalprijs (inclusief installatie en btw) door de bruikbare capaciteit. Zo vergelijk je een kleine stekkerbatterij eerlijk met een grote vaste accu.</li><li><strong>Vermogen.</strong> Een stekkerbatterij op een stopcontact levert maar een paar honderd watt; een vaste accu meestal meer. Voor een wasmachine of kookplaat heb je vermogen nodig.</li><li><strong>Garantie.</strong> Kijk naar het aantal jaren én de voorwaarden, zoals een minimum aan capaciteit na tien jaar of een maximum aantal cycli.</li><li><strong>Plaatsing.</strong> De Brandweer raadt een koele, geventileerde plek aan, buiten je vluchtroute en met een rookmelder. Zie <a href="/thuisaccu-veiligheid/">veilig plaatsen</a>.</li></ul></section>
@@ -562,7 +564,7 @@ export const over = {
   schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Over ThuisaccuMatch', about: ORG }],
   body: `<article class="prose"><h1>Over ons</h1><p class="lead">ThuisaccuMatch komt van het team achter BoekhoudMatch, VerduurzaamMatch, ShopMatch en WarmtepompenMatch. Nu de salderingsregeling in 2027 stopt, horen we steeds dezelfde vragen: is een thuisaccu slim, hoe groot moet hij zijn en welk merk past?</p>
 <p>Veel informatie over thuisaccu's komt van merken en installateurs die je hun eigen product willen verkopen. Wij zetten de merken naast elkaar met wat ze zelf op hun site zetten, en rekenen met de onafhankelijke cijfers van Milieu Centraal en het CBS en de regels van de Rijksoverheid, de ACM en de Belastingdienst. Ook als die zeggen dat een accu zich nu meestal niet terugverdient.</p>
-<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site, het datasheet of het garantiedocument van het merk, elk bedrag van het CBS, Milieu Centraal of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen. Aannames in de rekentools staan er altijd als aanname bij.</li><li><strong>Onafhankelijk.</strong> We installeren geen thuisaccu's en verkopen niets.</li><li><strong>Partners tellen nooit mee</strong> in de volgorde of het advies. Partnerlinks worden bij de knoppen vermeld met één zin per blok.</li></ul>
+<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site, het datasheet of het garantiedocument van het merk, elk bedrag van het CBS, Milieu Centraal of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen. Aannames in de rekentools staan er altijd als aanname bij.</li><li><strong>Onafhankelijk.</strong> We installeren geen thuisaccu's en verkopen niets.</li><li><strong>Partners staan bovenaan</strong> in overzichten, met de tag Partner. In het advies van de keuzehulp tellen ze nooit mee. Partnerlinks worden bij de knoppen vermeld.</li></ul>
 </article>${methodBox()}<article class="prose"><h2>Wat telt de checklist?</h2><ul>${GROEPEN.map((x) => `<li><strong>${esc(x.naam)}:</strong> ${x.punten.map((k) => esc(/^[A-Z][a-z]/.test(PUNTEN[k].lang) ? PUNTEN[k].lang[0].toLowerCase() + PUNTEN[k].lang.slice(1) : PUNTEN[k].lang)).join(', ')}.</li>`).join('')}</ul><p>"Minstens 10 jaar garantie op de batterij" is ja als het merk dat noemt, deels als het alleen met een voorwaarde kan en nee als de standaardgarantie korter is. "Noodstroom" is deels als het een uitbreiding of extra product vraagt. Noemt een merk een punt niet, dan staat er "niet vermeld". Dat levert geen punt op, net als nee. Zo kan een merk in de volgorde lager uitkomen omdat het minder openbaar maakt. De keuzehulp toont alleen merken van de geadviseerde soort (stekkerbatterij of vaste thuisaccu), in dezelfde volgorde; kies je noodstroom, dan alleen merken die noodstroom zelf noemen (ja of deels). Mist er iets? Mail ons, dan passen we het aan met bron.</p>
 <h2>Waar begin je?</h2><ul><li><a href="/thuisaccu-keuzehulp/">De keuzehulp</a>: zes vragen, één advies.</li><li><a href="/vergelijken/">Alle merken vergelijken</a> op de 10 punten.</li><li><a href="/rekentools/">De rekentools</a> voor terugverdientijd, capaciteit en het einde van salderen.</li><li><a href="/gidsen/">De gidsen</a>, van kosten tot veiligheid.</li></ul><p>Hoe we met je gegevens omgaan, lees je in <a href="/privacy/">privacy en cookies</a>. Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>${LEADS_AAN ? `<p>Offertes vraag je aan via een offertepartner. ${SITE.name} is geen partij bij de offerte of de opdracht en ontvangt een vergoeding per aanvraag.</p>` : ''}</article>`,
 };
