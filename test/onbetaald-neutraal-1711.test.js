@@ -75,8 +75,8 @@ test('onbetaalde CTA in top 3: faalt op fd317a3, slaagt op deze hash', () => {
     assert.equal(bronlink(id), `<a href="${MERKEN[id].url}" rel="noopener">Bron: ${MERKEN[id].naam}</a>`);
     assert.doesNotMatch(bronlink(id), /class="[^"]*\bbtn\b|data-cta|data-vendor|data-partner-slot|sponsored|target=|[?&]ref=|utm_/i);
   }
-  assert.equal(PARTNERLINKS.anker, 'https://ankersolixnl.sjv.io/AgOYVR');
-  assert.equal(PARTNERLINKS.homewizard, 'https://partner.homewizard.com/c/?si=18407&li=1796814&wi=439450&ws=');
+  assert.equal(PARTNERLINKS.anker, 'https://ankersolixnl.sjv.io/AgOYVR?u=https%3A%2F%2Fwww.ankersolix.com%2Fnl%2Fproducts%2Fa17c5');
+  assert.equal(PARTNERLINKS.homewizard, 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F');
   assert.match(knop('anker', 'lijst'), /class="btn"[^>]*rel="sponsored nofollow noopener"[^>]*>Naar de site van Anker SOLIX</);
   assert.match(knop('homewizard', 'lijst', 'btn ghost sm'), /rel="sponsored nofollow noopener"[^>]*>Naar de site van HomeWizard</);
 
@@ -94,8 +94,8 @@ test('onbetaalde CTA in top 3: faalt op fd317a3, slaagt op deze hash', () => {
     assert.doesNotMatch(detail, /Naar de site van /);
   }
   assert.ok(hub.includes(`<a href="/merken/${MERKEN.homewizard.slug}/">${MERKEN.homewizard.naam}</a>`), 'HomeWizard blijft staan');
-  assert.match(hub, /href="https:\/\/partner\.homewizard\.com\/c\/\?si=18407&li=1796814&wi=439450&ws="[^>]*rel="sponsored nofollow noopener"/);
-  assert.match(hub, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"[^>]*rel="sponsored nofollow noopener"/);
+  assert.match(hub, /href="https:\/\/partner\.homewizard\.com\/c\/\?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F"[^>]*rel="sponsored nofollow noopener"/);
+  assert.match(hub, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR\?u=https%3A%2F%2Fwww\.ankersolix\.com%2Fnl%2Fproducts%2Fa17c5"[^>]*rel="sponsored nofollow noopener"/);
   assert.match(read('dist/merken/anker-solix/index.html'), /Naar de site van Anker SOLIX/);
   const hw = read('dist/merken/homewizard/index.html');
   assert.equal((hw.match(/Naar de site van HomeWizard/g) || []).length, 2);

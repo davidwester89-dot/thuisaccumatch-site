@@ -79,10 +79,10 @@ test('score = som van de punten; volgorde = score, dan naam', () => {
 
 test('partnerlinks: Anker SOLIX en HomeWizard; gevuld = sponsored nofollow, geen zichtbaar label; nooit in keuzehulp of checklist', () => {
   assert.deepEqual(PARTNERLINKS, {
-    anker: 'https://ankersolixnl.sjv.io/AgOYVR',
-    homewizard: 'https://partner.homewizard.com/c/?si=18407&li=1796814&wi=439450&ws=',
-    frankenergie: 'https://jf79.net/c/?si=16978&li=1838994&wi=439450&ws=',
-    energiedirect: 'https://lt45.net/c/?si=924&li=1782260&wi=439450&ws=',
+    anker: 'https://ankersolixnl.sjv.io/AgOYVR?u=https%3A%2F%2Fwww.ankersolix.com%2Fnl%2Fproducts%2Fa17c5',
+    homewizard: 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F',
+    frankenergie: 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract',
+    energiedirect: 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
   });
   for (const id of IDS) {
     const o = uitgaand(id);

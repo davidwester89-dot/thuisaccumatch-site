@@ -22,7 +22,7 @@ test('thuisbatterij 5 kWh: title/meta, interne links, alleen Anker-knop, datum 2
   assert.ok(h.includes('Als Amazon-partner verdienen wij aan in aanmerking komende aankopen'));
   const merk = sponsored.filter((x) => !/data-partner-slot="amazon"/.test(x));
   assert.equal(merk.length, 1);
-  assert.match(merk[0], /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"/);
+  assert.match(merk[0], /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR\?u=https%3A%2F%2Fwww\.ankersolix\.com%2Fnl%2Fproducts%2Fa17c5"/);
   assert.ok(h.includes(PARTNER_NOOT));
   assert.equal((h.match(/data-cta="outbound"/g) || []).length, 3);
   assert.doesNotMatch(h, /Marstek|Enphase|\$|USD|Black Friday|korting|actieprijs/i);
