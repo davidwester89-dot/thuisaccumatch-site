@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { hubDatum } from './nuchter-datums-helper.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const tekst = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const k = (s) => tekst(s).replace(/\s+/g, '');
@@ -27,5 +28,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn/g) || []).length, 1, p);
   }
-  for (const [p, d] of [['/', '2026-12-03'], ['/blog/', '2026-11-25'], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
+  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
 });
