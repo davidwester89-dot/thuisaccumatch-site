@@ -42,7 +42,7 @@ Verbruik je flink meer, bijvoorbeeld door een warmtepomp of een elektrische auto
 Twee merken zetten een prijs voor rond 5 kWh op hun site. Let op wat er in die prijs zit.
 
 - **Sessy 5 kWh: € 3.550.** Adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN1010 kun je Sessy zelf installeren, anders via een installatiepartner.
-- **HomeWizard: € 1.195 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.195 = € 2.390. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact.
+- **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.095 = € 2.190. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact.
 
 Anker SOLIX noemt € 1.599 voor de Solarbank 3 E2700 Pro van 2,688 kWh. Voor ongeveer 5 kWh heb je er een extra accupakket bij nodig; dat staat apart in de webshop.
 
@@ -83,7 +83,7 @@ Dit zijn de modellen rond 5 kWh bij merken die al op ThuisaccuMatch staan, op al
 |---|---|---|---|
 | [Anker SOLIX](/merken/anker-solix/) | Solarbank 3 Pro (2,688 kWh) met één extra accupakket: 5,376 kWh | Stekker; boven 800 watt installatie door vakmensen aangeraden | € 1.599 voor de Solarbank 3 E2700 Pro; accupakket apart |
 | [BYD](/merken/byd/) | Battery-Box Premium HVS 5.1: 5,12 kWh bruikbaar | Vast, met een 1-fase- of 3-fase-omvormer | Geen prijs |
-| [HomeWizard](/merken/homewizard/) | Twee Plug-In Batteries: 5,4 kWh | Stekker | € 1.195 per batterij van 2,7 kWh |
+| [HomeWizard](/merken/homewizard/) | Twee Plug-In Batteries: 5,4 kWh | Stekker | € 1.095 per batterij van 2,7 kWh |
 | [Huawei](/merken/huawei/) | LUNA2000-S1 met één module: 5 kWh, 3,5 kW | Vast | Geen prijs |
 | [Sessy](/merken/sessy/) | Sessy 5 kWh: 2,2 kW laden, 1,7 kW ontladen | Vast, naast 1-fase- en 3-fase-omvormers | € 3.550 adviesprijs inclusief btw |
 

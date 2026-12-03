@@ -39,9 +39,9 @@ Alleen Sessy, Zonneplan en HomeWizard zetten een prijs op hun site. Let goed op 
 
 - **Sessy 10 kWh: € 5.500.** Dit is een adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN1010 kun je Sessy zelf installeren, anders via een installatiepartner.
 - **Zonneplan 10 kWh: € 4.690.** Inclusief installatie, maar Zonneplan noemt alleen de prijs na teruggave van de btw. Een prijs inclusief btw staat niet op de site. Of jij de btw terugkrijgt, hangt af van voorwaarden, zie [btw op een thuisaccu](/btw-thuisaccu/).
-- **HomeWizard: € 1.195 per Plug-In Battery van 2,7 kWh.** Zonder installatiekosten, want je steekt hem in het stopcontact. Je hebt wel een P1 Meter nodig (€ 24,95).
+- **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Zonder installatiekosten, want je steekt hem in het stopcontact. Je hebt wel een P1 Meter nodig (€ 24,95).
 
-**Voorbeeld:** vier Plug-In Batteries geven 10,8 kWh. 4 × € 1.195 = € 4.780, plus € 24,95 voor de P1 Meter. Voor vier batterijen eist HomeWizard wel een eigen zekeringgroep; wat die kost, staat niet op de site.
+**Voorbeeld:** vier Plug-In Batteries geven 10,8 kWh. 4 × € 1.095 = € 4.380, plus € 24,95 voor de P1 Meter. Voor vier batterijen eist HomeWizard wel een eigen zekeringgroep; wat die kost, staat niet op de site.
 
 {{amazon:B0D1CSMQ67}}
 
@@ -64,7 +64,7 @@ Dit staat op de eigen sites van de zes merken in onze vergelijking, op alfabet. 
 | Merk | Model rond 10 kWh | 1-fase of 3-fase | Prijs op de site |
 |---|---|---|---|
 | [BYD](/merken/byd/) | Battery-Box Premium HVS 10.2: 10,24 kWh bruikbaar | Compatibel met 1-fase- en 3-fase-omvormers | Geen prijs |
-| [HomeWizard](/merken/homewizard/) | Vier Plug-In Batteries: 10,8 kWh, 3200 watt | Maakt niet uit | € 1.195 per batterij van 2,7 kWh |
+| [HomeWizard](/merken/homewizard/) | Vier Plug-In Batteries: 10,8 kWh, 3200 watt | Maakt niet uit | € 1.095 per batterij van 2,7 kWh |
 | [Huawei](/merken/huawei/) | LUNA2000-S1 met twee modules van 5 kWh: 10 kWh, tot 7 kW | 1-fase- en 3-fase-systeem | Geen prijs |
 | [Sessy](/merken/sessy/) | Sessy 10 kWh: 2,2 kW laden, 1,7 kW ontladen | Werkt op 1-fase- en 3-fase-omvormers van elk merk | € 5.500 adviesprijs inclusief btw |
 | [SolarEdge](/merken/solaredge/) | Home Battery 1-fase 400V: tot 9,7 kWh | 1-fase (Home Wave-omvormer); de 3-fase 48V-batterij slaat tot 4,85 kWh per module op | Geen prijs |

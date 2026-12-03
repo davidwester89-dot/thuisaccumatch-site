@@ -14,7 +14,7 @@ test('stroomprijs en terugleververgoeding volgen CBS, Rijksoverheid en Milieu Ce
   assert.ok(Math.abs(KAAL - LEVERING / 1.21) < 0.001); // kaal = zonder btw
   assert.ok(Math.abs(MIN_VERGOEDING - KAAL / 2) < 0.001); // tot 2030 minstens 50%
   assert.equal(NETTO_TERUG, 0.005); // "rond de halve cent"
-  assert.equal(PRIJS_KWH.stekker, Math.round(1195 / 2.7)); assert.equal(PRIJS_KWH.vast, 5500 / 10);
+  assert.equal(PRIJS_KWH.stekker, Math.round(1095 / 2.7)); assert.equal(PRIJS_KWH.vast, 5500 / 10);
   for (const b of Object.values(BRON)) assert.match(b.url, /^https:\/\/(www\.)?(milieucentraal|rijksoverheid|consument\.acm|acm|cbs|belastingdienst|brandweer|nipv)\.nl\//);
 });
 
@@ -42,7 +42,7 @@ test('keuzehulp: regels', () => {
   assert.equal(advies({ ...A, budget: '1' }).type, 'stekker');
   assert.equal(advies({ ...A, installatie: 'installateur', budget: '10' }).type, 'vast');
   for (const a of [{ ...A, installatie: 'zelf' }, { ...A, budget: '1' }]) {
-    const r = advies(a); assert.ok(r.kwh <= 10.8 && r.kwh >= 2.7); assert.equal(r.reken.prijs % 1195, 0);
+    const r = advies(a); assert.ok(r.kwh <= 10.8 && r.kwh >= 2.7); assert.equal(r.reken.prijs % 1095, 0);
   }
   assert.ok(advies({ ...A, installatie: 'installateur' }).reken.prijs >= 3550);
   // Merken in de uitslag hebben de juiste soort, in de vaste volgorde; bij noodstroom alleen merken die het noemen.

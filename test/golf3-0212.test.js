@@ -12,7 +12,7 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
   const sm = read('dist/sitemap.xml');
   for (const p of ['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']) {
     const h = read(`dist${p}index.html`);
-    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>2026-12-02</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>2026-12-03</lastmod>`), p); // HomeWizard-prijs 3-12
     const na = h.slice(h.indexOf('</h1>'));
     const eerste = tekst([...na.matchAll(/<p(?: class="lead")?>(.*?)<\/p>/gs)].map((m) => m[1]).find((x) => tekst(x).split(' ').length > 25));
     const n = eerste.split(' ').filter((w) => /\w/.test(w)).length;
@@ -27,5 +27,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn/g) || []).length, 1, p);
   }
-  for (const [p, d] of [['/', '2026-12-02'], ['/blog/', '2026-11-25'], ['/gidsen/', '2026-11-30']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
+  for (const [p, d] of [['/', '2026-12-02'], ['/blog/', '2026-11-25'], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
 });

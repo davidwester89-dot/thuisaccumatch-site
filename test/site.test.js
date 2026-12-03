@@ -119,7 +119,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   for (const t of ['1 januari 2027', '50%', '2030']) assert.ok(sal.includes(t), `saldering mist ${t}`);
   assert.match(read('dist/btw-thuisaccu/index.html'), /21%/);
   assert.match(read('dist/merken/sessy/index.html'), /€ 3\.550/);
-  assert.match(read('dist/merken/homewizard/index.html'), /€ 1\.195/);
+  assert.match(read('dist/merken/homewizard/index.html'), /€ 1\.095/);
   // Blog: index, 3 posts met kopfoto, naamsvermelding, BlogPosting + FAQPage, in sitemap en feed.
   assert.ok(existsSync('dist/blog/index.html')); assert.match(h, /href="\/blog\/"/);
   const sm = read('dist/sitemap.xml'); assert.ok(existsSync('dist/blog/feed.xml'));

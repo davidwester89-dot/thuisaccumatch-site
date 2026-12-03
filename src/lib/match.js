@@ -53,7 +53,7 @@ export function advies(a) {
   notes.push('Milieu Centraal: een thuisaccu verdien je op dit moment hoogstwaarschijnlijk niet terug. Zelf meer zonnestroom gebruiken als de zon schijnt, kost niets.');
   const opwek = panelen * OPWEK_PANEEL;
   const terug = Math.round(opwek * (1 - ZELFVERBRUIK));
-  const prijs = type === 'stekker' ? Math.round(kwh / 2.7) * 1195 : Math.max(3550, Math.round((kwh * PRIJS_KWH.vast) / 10) * 10); // kleinste vaste accu met openbare prijs: Sessy 5 kWh, € 3.550
+  const prijs = type === 'stekker' ? Math.round(kwh / 2.7) * 1095 : Math.max(3550, Math.round((kwh * PRIJS_KWH.vast) / 10) * 10); // kleinste vaste accu met openbare prijs: Sessy 5 kWh, € 3.550
   const reken = type === 'geen' ? null : terugverdien({ prijs, capaciteit: kwh, teruglevering: terug, dynamisch: dyn });
   const sal = panelen > 0 ? saldering({ opwek, verbruik }) : null;
   let merken = type === 'geen' ? [] : metSoort(type);

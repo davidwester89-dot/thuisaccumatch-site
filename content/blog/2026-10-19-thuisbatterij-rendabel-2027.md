@@ -38,7 +38,7 @@ Hoe de terugverdientijd van een thuisaccu werkt, lees je in de gids [verdien je 
 
 | Batterij | Prijs (incl. btw) | kWh per jaar uit de batterij | Besparing per jaar | Terugverdientijd |
 |---|---|---|---|---|
-| Stekkerbatterij 2,7 kWh (HomeWizard) | € 1.195 | 486 | € 124 | 9,6 jaar |
+| Stekkerbatterij 2,7 kWh (HomeWizard) | € 1.095 | 486 | € 124 | 8,9 jaar |
 | Vaste batterij 5 kWh (Sessy) | € 3.550 | 900 | € 230 | 15,4 jaar |
 
 Voorwaarde: je levert in de zomer genoeg terug om de batterij te vullen. Check het met de [rekentool voor de capaciteit](/capaciteit-thuisaccu-berekenen/).
@@ -134,7 +134,7 @@ Panelen leveren per euro meer op dan een batterij. Milieu Centraal noemt isolere
 
 ### Is een thuisbatterij rendabel na 2027?
 
-Met zonnepanelen en veel zomeroverschot kan het: met onze aannames verdien je een stekkerbatterij van € 1.195 in ongeveer 9,6 jaar terug, een vaste van 5 kWh voor € 3.550 in ongeveer 15,4 jaar. Zonder panelen en met een vast contract niet.
+Met zonnepanelen en veel zomeroverschot kan het: met onze aannames verdien je een stekkerbatterij van € 1.095 in ongeveer 8,9 jaar terug, een vaste van 5 kWh voor € 3.550 in ongeveer 15,4 jaar. Zonder panelen en met een vast contract niet.
 
 ### Heeft een thuisbatterij zin zonder zonnepanelen?
 

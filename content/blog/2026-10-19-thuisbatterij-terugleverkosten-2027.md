@@ -70,7 +70,7 @@ Een batterij raakt niet elke dag vol, zeker niet in de winter. Wij rekenen, net 
 
 | Batterij | kWh per jaar in de batterij | Coolblue Energie | Eneco | Energiedirect |
 |---|---|---|---|---|
-| Stekkerbatterij 2,7 kWh (€ 1.195) | 540 | € 155 per jaar, 7,7 jaar | € 137 per jaar, 8,7 jaar | € 152 per jaar, 7,9 jaar |
+| Stekkerbatterij 2,7 kWh (€ 1.095) | 540 | € 155 per jaar, 7,0 jaar | € 137 per jaar, 8,0 jaar | € 152 per jaar, 7,2 jaar |
 | Vaste batterij 5 kWh (€ 3.550) | 1.000 | € 288 per jaar, 12,3 jaar | € 253 per jaar, 14,0 jaar | € 281 per jaar, 12,6 jaar |
 
 Achter elk bedrag staat de terugverdientijd. Ter vergelijking: zonder batterij leveren 2.000 teruggeleverde kWh je netto € 10 (Coolblue Energie), € 94 (Eneco) of € 20 (Energiedirect) per jaar op.

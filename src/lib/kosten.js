@@ -30,8 +30,8 @@ export const OPWEK_PANEEL = 350;
 export const ZOMERDAG_PANEEL = 1.5;
 export const WINTERDAG_PANEEL = 0.25;
 export const ZELFVERBRUIK = 0.3;
-// Prijs per kWh opslag uit de prijzen van de merken (inclusief btw): HomeWizard € 1.195 / 2,7 kWh; Sessy 10 kWh € 5.500.
-export const PRIJS_KWH = { stekker: 443, vast: 550 };
+// Prijs per kWh opslag uit de prijzen van de merken (inclusief btw): HomeWizard € 1.095 / 2,7 kWh (webshop 3-12-2026); Sessy 10 kWh € 5.500.
+export const PRIJS_KWH = { stekker: 406, vast: 550 };
 
 /** Aannames van ThuisaccuMatch (geen bron die dit vastlegt; staan zichtbaar op de rekentools en zijn aan te passen). */
 export const AANNAMES = { rendement: 0.9, volDagen: 200, dynDagen: 150, spread: 0.1, avondDeel: 0.5 };
