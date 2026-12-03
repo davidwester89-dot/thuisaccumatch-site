@@ -56,7 +56,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
       assert.doesNotMatch(h, new RegExp(`<p class="src">[^<]*${tekst}`), pad + ': niet in bronregel');
     }
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-12-02">/i); // 2-12: tekstfix voorbeeldzin
+    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-12-03">/i); // 2-12: tekstfix voorbeeldzin
   }
 
   for (const pad of VERBODEN) {
@@ -71,7 +71,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
   assert.equal((hw.match(new RegExp(HW.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length, 2);
   assert.ok(hw.includes(PARTNER_NOOT));
   assert.doesNotMatch(hw, /jf79\.net|lt45\.net|Frank Energie|energiedirect|NextEnergy/);
-  assert.match(hw, /bijgewerkt[^<]*<time datetime="2026-12-02">/i); // 2-12: Amazon.nl-blok (P1 Meter) op de merkpagina
+  assert.match(hw, /bijgewerkt[^<]*<time datetime="2026-12-03">/i); // 2-12: Amazon.nl-blok (P1 Meter) op de merkpagina
 
   const hosts = [
     ['partner.homewizard.com', new Set(['dist/index.html', 'dist/merken/index.html', 'dist/merken/homewizard/index.html'])],

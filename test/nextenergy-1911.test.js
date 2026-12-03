@@ -35,9 +35,9 @@ test('NextEnergy: redactionele vermelding op gids en blog, niet in vergelijking 
     const zin = (h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]+>NextEnergy<\/a>\./) || [])[0] || '';
     assert.doesNotMatch(zin, /beste/i);
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-12-02">`, 'i')); // 2-12: tekstfix voorbeeldzin
-    assert.match(h, /"dateModified": ?"2026-12-02"/);
-    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${pad}</loc><lastmod>2026-12-02</lastmod>`), pad);
+    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-12-03">`, 'i')); // 2-12: tekstfix voorbeeldzin
+    assert.match(h, /"dateModified": ?"2026-12-03"/);
+    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${pad}</loc><lastmod>2026-12-03</lastmod>`), pad);
     assert.match(h, /<p>Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]*data-vendor="nextenergy"/, pad + ': vermelding in p'); // 2-12: één zin, alfabetisch
     assert.doesNotMatch(h, /<h[1-6][^>]*>[^<]*NextEnergy/, pad + ': niet in kop');
     assert.doesNotMatch(h, /<summary[^>]*>[^<]*NextEnergy|<script type="application\/ld\+json">[^<]*NextEnergy/, pad + ': niet in FAQ/schema');
