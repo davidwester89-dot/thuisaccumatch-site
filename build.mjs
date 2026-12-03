@@ -36,7 +36,7 @@ for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join
 // Offertemodule uit (geen offertepagina's): offerte.js, offerte-bedankt.js en partnerlinks.js niet publiceren (SC 30-10, geen slapende scripts).
 const OFFERTE_AAN = offertePages.length > 0;
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true, filter: (p) => OFFERTE_AAN || !/[\\/]offerte(-bedankt)?\.js$/.test(p) });
-cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/logo-(rechten|cellen)\.m?js$/.test(p) && (OFFERTE_AAN || !/[\\/]partnerlinks\.js$/.test(p)) }); // alleen build-time, niet publiceren
+cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/logo-(rechten|cellen)\.m?js$/.test(p) && !/[\\/]partnerlinks\.js$/.test(p) }); // alleen build-time, niet publiceren
 // Lichte minificatie van de scripts: commentaarregels, blokcommentaar en inspringing eruit (geen bundler nodig).
 for (const f of readdirSync(join(OUT, 'js'), { recursive: true })) {
   if (!String(f).endsWith('.js')) continue;
@@ -44,7 +44,7 @@ for (const f of readdirSync(join(OUT, 'js'), { recursive: true })) {
   writeFileSync(p, readFileSync(p, 'utf8').replace(/^\s*\/\*\*?[\s\S]*?\*\/\s*$/gm, '').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n') + '\n');
 }
 // Offertepartners voor de browser (leeg = geen offerteknoppen). Alleen velden die de browser nodig heeft.
-const pub = Object.fromEntries(Object.entries(LEADS).map(([id, x]) => [id, { naam: x.naam, type: x.type, url: x.url, origin: x.origin, privacy: x.privacy, max: x.max, prefill: x.prefill, subidParam: x.subidParam, klaar: x.klaar }]));
+const pub = Object.fromEntries(Object.entries(LEADS).map(([id, x]) => [id, { naam: x.naam, type: x.type, url: x.url, origin: x.origin, privacy: x.privacy, max: x.max, prefill: x.prefill, subidParam: x.subidParam, klaar: x.klaar, script: x.script, product: x.product }]));
 write(join(OUT, 'js/lib/leads.config.js'), `// Gegenereerd door build.mjs${LEADS_PREVIEW ? ' (LEADS_PREVIEW)' : ''}. Niet bewerken.\nexport const LEADS = ${JSON.stringify(pub)};\nexport const ROUTING = ${JSON.stringify(ROUTING)};\n`);
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/img', join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('.md') });

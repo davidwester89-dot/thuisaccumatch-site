@@ -54,3 +54,12 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
     assert.match(js, /if \(!ok\.checked\)/);
   } finally { buildLive(); }
 });
+
+test('Slimster klaargezet (KLAAR): met productcode geldig embed, niet actief zolang LEADPARTNERS leeg is', async () => {
+  const { KLAAR, LEADPARTNERS, actievePartners, embedOrigins, frameOrigins } = await import('../src/lib/leads.js');
+  assert.deepEqual(LEADPARTNERS, {});
+  const p = actievePartners({ partners: { slimster: { ...KLAAR.slimster, product: 'TestProduct' } } });
+  assert.deepEqual(embedOrigins(p), ['https://slimster.nl', 'https://*.slimster.nl']);
+  assert.deepEqual(frameOrigins(p), ['https://slimster.nl', 'https://*.slimster.nl']);
+  assert.throws(() => actievePartners({ partners: { slimster: KLAAR.slimster } }), /product/);
+});
