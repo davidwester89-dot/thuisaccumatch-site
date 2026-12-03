@@ -4,7 +4,7 @@ import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { CONSENT_KEY, CONSENT_VERSION, GA_ID_RE, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
-import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
+import { FRAMES, EMBEDS, LEADS_PREVIEW } from './leads.config.mjs';
 import { metSplitIcoon } from './sectie-iconen.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -12,6 +12,7 @@ if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`
 // Test-site op GitHub Pages (davidwester89-dot.github.io/thuisaccumatch-site/): BASE=/thuisaccumatch-site, altijd noindex.
 export const BASE = (process.env.BASE || '').replace(/\/$/, '');
 export const PREVIEW = BASE !== '' || process.env.PREVIEW === '1' || LEADS_PREVIEW;
+const EMB = EMBEDS.length ? ' ' + EMBEDS.join(' ') : ''; // embed-partner (Slimster): alleen op /offerte/ in de CSP
 const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
 
 /** Inline head-stub: verberg het venster als er al een keuze is, en zet Consent Mode v2 default op denied. gtag.js laadt hier niet. */
@@ -121,7 +122,7 @@ export function layout(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}${p.path === '/offerte/' ? EMB : ''}; style-src 'self' 'unsafe-inline'${p.path === '/offerte/' ? EMB : ''}; img-src 'self' data:${G.img}${p.path === '/offerte/' ? EMB : ''}; font-src 'self'${p.path === '/offerte/' ? EMB : ''}; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev${p.path === '/offerte/' ? EMB : ''}; base-uri 'self'; form-action 'self'${p.path === '/offerte/' ? EMB : ''}; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
 ${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>

@@ -1,6 +1,6 @@
 // Offertemodule ThuisaccuMatch (zelfde module als WarmtepompenMatch en VerduurzaamMatch, één categorie: vaste thuisaccu).
 // Regels:
-// - LEADPARTNERS blijft LEEG tot er een partner is goedgekeurd (nog geen partner aangevraagd).
+// - LEADPARTNERS blijft LEEG tot er een partner is goedgekeurd voor thuisbatterijen. Slimster staat klaar in KLAAR (zie onderaan).
 //   Leeg = geen offertepagina, geen offerteknoppen, geen formulieren.
 // - Elke aanvraag gaat naar precies één partner.
 // - Contactgegevens vult de bezoeker in het formulier van de partner in (iframe of doorverwijzing). Wij ontvangen en bewaren ze niet.
@@ -17,14 +17,32 @@ export const POSTCODE_RE = /^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
  * Goedgekeurde offertepartners. Volgorde = voorkeur per categorie.
  * type 'iframe': formulier van de partner op onze pagina (url + origin verplicht; prefill: ons veld -> hun parameter).
  * type 'redirect': trackinglink naar het formulier op de site van de partner.
+ * type 'embed': script van de partner dat het formulier in een container zet (script = https-url, origins = https-origins voor de CSP,
+ *   product = productcode van de partner). Laadt pas na het toestemmingsvinkje en een klik.
  * Voorbeeld (pas invullen na goedkeuring en akkoord):
  * partner: { naam: 'Partnernaam', type: 'redirect', url: 'https://…', privacy: 'https://…/privacy', voor: ['thuisaccu'], max: 1 },
  */
 export const LEADPARTNERS = {};
 
+/**
+ * Klaargezet, nog NIET actief: Slimster (zelfde partneraccount en embed-script als WarmtepompenMatch, contract 3-12-2026).
+ * Activeren = productcode voor thuisbatterij van Slimster invullen bij product (staat in Mijn Slimster > Embedcode)
+ * en deze regel in LEADPARTNERS zetten: slimster: KLAAR.slimster. Pas doen na akkoord van Slimster op deze categorie en het tarief.
+ */
+export const KLAAR = {
+  slimster: {
+    naam: 'Slimster', type: 'embed',
+    script: 'https://slimster.nl/embed/01a23ca8-7bd6-800f-813b-233c7179ae26/embed.js',
+    origins: ['https://slimster.nl', 'https://*.slimster.nl'],
+    product: '',
+    privacy: 'https://slimster.nl/over/privacy-en-cookiebeleid/',
+    voor: ['thuisaccu'], max: 4,
+  },
+};
+
 /** Alleen voor een preview-build (LEADS_PREVIEW=1): nepformulier dat niets verstuurt of bewaart. */
 export const VOORBEELD = {
-  voorbeeld: { naam: 'Voorbeeldpartner', type: 'voorbeeld', privacy: '/privacy/#offertes', voor: Object.keys(CATEGORIEEN), max: 3 },
+  voorbeeld: { naam: 'Voorbeeldpartner', type: 'voorbeeld', privacy: '/privacy/#offertes', voor: Object.keys(CATEGORIEEN), max: 4 },
 };
 
 export function actievePartners({ preview = false, partners = LEADPARTNERS } = {}) {
@@ -33,7 +51,8 @@ export function actievePartners({ preview = false, partners = LEADPARTNERS } = {
     if (!x.naam || !Array.isArray(x.voor) || !x.voor.every((c) => c in CATEGORIEEN)) throw new Error(`Leadpartner ${id}: naam/voor ongeldig`);
     if (x.type === 'iframe' && !(/^https:\/\//.test(x.url) && /^https:\/\/[^/]+$/.test(x.origin) && x.url.startsWith(x.origin))) throw new Error(`Leadpartner ${id}: iframe vraagt https-url binnen origin`);
     if (x.type === 'redirect' && !/^https:\/\//.test(x.url)) throw new Error(`Leadpartner ${id}: redirect vraagt https-url`);
-    if (!['iframe', 'redirect', 'voorbeeld'].includes(x.type)) throw new Error(`Leadpartner ${id}: onbekend type ${x.type}`);
+    if (x.type === 'embed' && !(/^https:\/\/[^/]+\/.+\.js$/.test(x.script) && Array.isArray(x.origins) && x.origins.length && x.origins.every((o) => /^https:\/\/(\*\.)?[a-z0-9.-]+$/.test(o)) && x.origins.some((o) => x.script.startsWith(o + '/')) && /^[A-Za-z]+$/.test(x.product || ''))) throw new Error(`Leadpartner ${id}: embed vraagt https-script binnen origins en een product`);
+    if (!['iframe', 'redirect', 'embed', 'voorbeeld'].includes(x.type)) throw new Error(`Leadpartner ${id}: onbekend type ${x.type}`);
   }
   return p;
 }
@@ -75,4 +94,6 @@ export function iframeUrl(partner, a, subid = 'tam') {
 export const analytics = (a, partnerId) => ({ maatregel: a.maatregel in CATEGORIEEN ? a.maatregel : 'onbekend', termijn: a.wanneer in WANNEER ? a.wanneer : 'onbekend', partner: partnerId || 'geen' });
 
 /** Origins voor frame-src in de CSP (alleen iframe-partners). */
-export const frameOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'iframe').map((x) => x.origin))];
+export const frameOrigins = (partners) => [...new Set(Object.values(partners).flatMap((x) => (x.type === 'iframe' ? [x.origin] : x.type === 'embed' ? x.origins : [])))];
+/** Origins voor script-, connect-, img- en form-action in de CSP (alleen embed-partners: hun script bouwt het formulier). */
+export const embedOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'embed').flatMap((x) => x.origins))];
