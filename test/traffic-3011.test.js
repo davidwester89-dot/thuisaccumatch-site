@@ -13,7 +13,8 @@ const PADEN = ['/thuisaccu-kosten/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisb
 const DATUM = '2026-11-30';
 const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
 const NOOT = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/anker-solix/', '/merken/homewizard/', '/thuisaccu-dynamisch-energiecontract/', '/merken/']); // partnerzin kort, live 3-12
-const datumVan = (pad) => NOOT.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
+const HW = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/', '/thuisaccu-keuzehulp/', '/gidsen/']); // HomeWizard € 1.095 (webshop), 3-12
+const datumVan = (pad) => NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
@@ -40,12 +41,12 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.match(vs, /data-cta="match"/);
   assert.match(vs, /Thuisaccu’s vergelijken: 7 merken op checklist en prijs/);
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
-  assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-11-24');
-  assert.equal(keuze.ld.join(','), '2026-11-24');
+  assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-12-03'); // HomeWizard-prijs 3-12
+  assert.equal(keuze.ld.join(','), '2026-12-03');
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-03'); // Amazon.nl-blok 2-12; partnerzin kort 3-12
   assert.equal(sm.get('/'), '2026-12-02', 'home: conversie-design 2-12 (eerder pictogrammen 30-11)');
   assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
-  assert.equal(sm.get('/gidsen/'), DATUM, 'gidsen bleef op de stijlfix van vandaag');
+  assert.equal(sm.get('/gidsen/'), '2026-12-03', 'gidsen: HomeWizard-prijs 3-12');
 });
 
 test('traffic 30-11: leestijd van 5 en 10 kWh blijft 5 minuten', () => {

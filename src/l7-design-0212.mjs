@@ -4,6 +4,8 @@ export const DR_UPD = '2026-12-02';
 // Sitecheck 2-12 (live 3-12): partnerzin kort; bodywijziging op deze pagina's en hub /merken/.
 export const NOOT_UPD = '2026-12-03';
 export const NOOT_PADEN = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/anker-solix/', '/merken/homewizard/', '/thuisaccu-dynamisch-energiecontract/', '/merken/']);
+// Prijzencheck 3-12: HomeWizard Plug-In Battery € 1.095 (webshop, Dave 3-12; was € 1.195). Bodywijziging (ook client-side data) op deze pagina's.
+export const HW_PADEN = new Set(['/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-terugleverkosten-2027/', '/capaciteit-thuisaccu-berekenen/', '/einde-salderen-berekenen/', '/gidsen/', '/merken/byd/', '/merken/huawei/', '/merken/sessy/', '/merken/solaredge/', '/merken/zonneplan/', '/stekkerbatterij-of-vaste-thuisaccu/', '/thuisaccu-keuzehulp/', '/thuisaccu-kosten/', '/thuisaccu-terugverdientijd/', '/vergelijken/']);
 export const DR_PADEN = new Set(['/', '/merken/', '/vergelijken/', '/over/']);
 export const PEERST_PADEN = new Set(['/', '/merken/', '/vergelijken/']);
 export const NOOT_KORT = '<p class="pnoot">Sommige links zijn partnerlinks.</p>';
