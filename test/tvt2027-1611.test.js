@@ -75,5 +75,5 @@ test('2027: zichtbaar bron/aannames, lege aanschafprijs, exacte L7 en geen datum
   const oud=execFileSync('git',['show','d08406914ff26aa215b70fe15fa77e75df67edbf:src/lib/partnerlinks.js'],{encoding:'utf8'}).match(/export const PARTNERLINKS[\s\S]*?;/)[0];
   assert.match(oud, /anker: 'https:\/\/ankersolixnl.sjv.io\/AgOYVR'/);
   assert.match(kaart, /anker: 'https:\/\/ankersolixnl.sjv.io\/AgOYVR'/);
-  assert.match(kaart, /nextenergy: 'https:\/\/partners\.nextenergy\.nl\/c\/\?si=17689&li=1765747&wi=439450&ws=&dl='/);
+  assert.doesNotMatch(kaart, /partners\.nextenergy\.nl/); // NextEnergy-campagne gestopt 3-12
 });
