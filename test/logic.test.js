@@ -81,7 +81,6 @@ test('partnerlinks: Anker SOLIX en HomeWizard; gevuld = sponsored nofollow, geen
   assert.deepEqual(PARTNERLINKS, {
     anker: 'https://ankersolixnl.sjv.io/AgOYVR',
     homewizard: 'https://partner.homewizard.com/c/?si=18407&li=1796814&wi=439450&ws=',
-    nextenergy: 'https://partners.nextenergy.nl/c/?si=17689&li=1765747&wi=439450&ws=&dl=',
     frankenergie: 'https://jf79.net/c/?si=16978&li=1838994&wi=439450&ws=',
     energiedirect: 'https://lt45.net/c/?si=924&li=1782260&wi=439450&ws=',
   });

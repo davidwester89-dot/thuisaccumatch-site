@@ -39,7 +39,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
 
   for (const pad of PADEN) {
     const h = read('dist' + pad + 'index.html');
-    for (const [id, link, tekst] of [['frankenergie', FRANK, 'Frank Energie'], ['energiedirect', ED, 'energiedirect'], ['nextenergy', PARTNERLINKS.nextenergy, 'NextEnergy']]) {
+    for (const [id, link, tekst] of [['frankenergie', FRANK, 'Frank Energie'], ['energiedirect', ED, 'energiedirect']]) {
       const sponsored = h.match(/<a\s[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/g) || [];
       const hits = sponsored.filter((a) => a.includes(link));
       assert.equal(hits.length, 1, pad + ': precies één ' + id);

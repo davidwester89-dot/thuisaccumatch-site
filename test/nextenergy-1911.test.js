@@ -6,42 +6,25 @@ import { execSync } from 'node:child_process';
 import { PARTNERLINKS, PARTNER_NOOT, redactiePartner } from '../src/lib/partnerlinks.js';
 import { IDS } from '../src/lib/merken.js';
 
-const LINK = 'https://partners.nextenergy.nl/c/?si=17689&li=1765747&wi=439450&ws=&dl=';
 const PADEN = ['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/'];
 const VERBODEN = ['/thuisaccu-terugverdientijd/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/'];
 
-test('NextEnergy: redactionele vermelding op gids en blog, niet in vergelijking of E-TAM-1', () => {
-  assert.equal(PARTNERLINKS.nextenergy, LINK);
-  assert.equal(
-    redactiePartner('nextenergy', 'gids_dyn', 'NextEnergy'),
-    `<a href="${LINK}" rel="sponsored nofollow noopener" target="_blank" data-vendor="nextenergy" data-pos="gids_dyn" data-cta="outbound" data-partner-slot="nextenergy">NextEnergy</a>`,
-  );
+test('NextEnergy: campagne gestopt (3-12), naam alleen als gewone tekst op gids en blog, geen link', () => {
+  assert.equal(PARTNERLINKS.nextenergy, undefined);
+  assert.throws(() => redactiePartner('nextenergy', 'gids_dyn', 'NextEnergy'), /Geen goedgekeurde partnerlink/);
   assert.throws(() => redactiePartner('anker', 'x', 'Anker'), /knop/);
   assert.ok(!IDS.includes('nextenergy'));
-  execSync('node build.mjs', { env: { ...process.env, BUILD_DATE: '2026-11-26', PUSH_DATE: '2026-11-26', BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
+  execSync('node build.mjs', { env: { ...process.env, BUILD_DATE: '2026-12-03', PUSH_DATE: '2026-12-03', BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
 
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   for (const pad of PADEN) {
     const h = readFileSync('dist' + pad + 'index.html', 'utf8');
-    const sponsored = h.match(/<a\s[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/g) || [];
-    const next = sponsored.filter((a) => a.includes(LINK));
-    assert.equal(next.length, 1, pad + ': precies één NextEnergy-partnerlink');
-    assert.match(next[0], /rel="sponsored nofollow noopener"/);
-    assert.match(next[0], /data-vendor="nextenergy"/);
-    assert.match(next[0], /data-pos="(?:gids_dyn|blog_dyn)"/);
-    assert.match(next[0], /data-partner-slot="nextenergy"/);
-    assert.doesNotMatch(next[0], /class="[^"]*\bbtn\b/);
-    assert.match(h, /Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]+>NextEnergy<\/a>\./); // 2-12: één zin, alfabetisch
-    const zin = (h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]+>NextEnergy<\/a>\./) || [])[0] || '';
-    assert.doesNotMatch(zin, /beste/i);
-    assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-12-03">`, 'i')); // 2-12: tekstfix voorbeeldzin
+    assert.doesNotMatch(h, /partners\.nextenergy|data-vendor="nextenergy"/, pad);
+    assert.match(h, /Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*? en NextEnergy\./, pad);
+    assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin (energiedirect, Frank Energie)');
+    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="2026-12-03">`, 'i'));
     assert.match(h, /"dateModified": ?"2026-12-03"/);
     assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${pad}</loc><lastmod>2026-12-03</lastmod>`), pad);
-    assert.match(h, /<p>Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*?<a [^>]*data-vendor="nextenergy"/, pad + ': vermelding in p'); // 2-12: één zin, alfabetisch
-    assert.doesNotMatch(h, /<h[1-6][^>]*>[^<]*NextEnergy/, pad + ': niet in kop');
-    assert.doesNotMatch(h, /<summary[^>]*>[^<]*NextEnergy|<script type="application\/ld\+json">[^<]*NextEnergy/, pad + ': niet in FAQ/schema');
-    assert.doesNotMatch(h, /<p class="src">[^<]*NextEnergy/, pad + ': niet in bronregel');
   }
 
   for (const pad of VERBODEN) {
