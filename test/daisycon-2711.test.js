@@ -9,9 +9,9 @@ import { IDS } from '../src/lib/merken.js';
 import { PARTNERLINKS, PARTNER_NOOT, knop, redactiePartner } from '../src/lib/partnerlinks.js';
 import { netwerkenVan } from '../src/privacy-avg.mjs';
 
-const HW = 'https://partner.homewizard.com/c/?si=18407&li=1796814&wi=439450&ws=';
-const FRANK = 'https://jf79.net/c/?si=16978&li=1838994&wi=439450&ws=';
-const ED = 'https://lt45.net/c/?si=924&li=1782260&wi=439450&ws=';
+const HW = 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F';
+const FRANK = 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract';
+const ED = 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch';
 const PADEN = ['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/'];
 const VERBODEN = ['/thuisaccu-terugverdientijd/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/', '/blog/thuisbatterij-terugleverkosten-2027/', '/vergelijken/', '/merken/'];
 const read = (p) => readFileSync(p, 'utf8');

@@ -27,5 +27,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn/g) || []).length, 1, p);
   }
-  for (const [p, d] of [['/', '2026-12-02'], ['/blog/', '2026-11-25'], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
+  for (const [p, d] of [['/', '2026-12-03'], ['/blog/', '2026-11-25'], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
 });

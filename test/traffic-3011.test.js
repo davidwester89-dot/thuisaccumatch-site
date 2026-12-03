@@ -44,7 +44,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-12-03'); // HomeWizard-prijs 3-12
   assert.equal(keuze.ld.join(','), '2026-12-03');
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-03'); // Amazon.nl-blok 2-12; partnerzin kort 3-12
-  assert.equal(sm.get('/'), '2026-12-02', 'home: conversie-design 2-12 (eerder pictogrammen 30-11)');
+  assert.equal(sm.get('/'), '2026-12-03', 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
   assert.equal(sm.get('/blog/'), '2026-11-25', 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), '2026-12-03', 'gidsen: HomeWizard-prijs 3-12');
 });

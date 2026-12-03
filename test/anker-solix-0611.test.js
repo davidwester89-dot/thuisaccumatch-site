@@ -12,7 +12,7 @@ import { PARTNERLINKS, PARTNER_NOOT } from '../src/lib/partnerlinks.js';
 
 const read = (p) => readFileSync(p, 'utf8');
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : [p]; });
-const ANKER_LINK = 'https://ankersolixnl.sjv.io/AgOYVR';
+const ANKER_LINK = 'https://ankersolixnl.sjv.io/AgOYVR?u=https%3A%2F%2Fwww.ankersolix.com%2Fnl%2Fproducts%2Fa17c5';
 
 test('Anker SOLIX: merkpagina, bronnen ankersolix.com, partnerlink sjv.io', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
@@ -23,11 +23,11 @@ test('Anker SOLIX: merkpagina, bronnen ankersolix.com, partnerlink sjv.io', () =
   for (const [, u] of MERKEN.anker.bronnen) assert.match(u, /^https:\/\/www\.ankersolix\.com\/nl\//);
   for (const f of Object.values(FEATURES.anker)) if (f.s) assert.match(f.s, /^https:\/\/www\.ankersolix\.com\/nl\//);
   // CTA op merkpagina: partnerlink + rel + partnernoot
-  assert.match(h, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"[^>]*rel="sponsored nofollow noopener"/);
+  assert.match(h, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR\?u=https%3A%2F%2Fwww\.ankersolix\.com%2Fnl%2Fproducts%2Fa17c5"[^>]*rel="sponsored nofollow noopener"/);
   assert.ok(h.includes(PARTNER_NOOT), 'partnernoot na partnerblokken');
   // Hub /merken/ heeft ook Anker-pcard met dezelfde partnerlink
   const hub = read('dist/merken/index.html');
-  assert.match(hub, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR"[^>]*rel="sponsored nofollow noopener"/);
+  assert.match(hub, /href="https:\/\/ankersolixnl\.sjv\.io\/AgOYVR\?u=https%3A%2F%2Fwww\.ankersolix\.com%2Fnl%2Fproducts%2Fa17c5"[^>]*rel="sponsored nofollow noopener"/);
   assert.ok(hub.includes(PARTNER_NOOT) || hub.includes(NOOT_KORT)); // /merken/: korte zin sinds partners eerst (2-12)
   // AgOYVR / sjv.io alleen op Anker-CTA-pagina's; impact.com alleen privacy (Impact-beleid)
   for (const f of files('dist').filter((x) => /\.(html|js|xml|json|txt)$/.test(x))) {
