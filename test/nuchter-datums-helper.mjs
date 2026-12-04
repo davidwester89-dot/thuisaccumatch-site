@@ -62,7 +62,10 @@ export const NOOT_PADEN_TEST = new Set(['/blog/thuisbatterij-10-kwh/', '/blog/th
 export const SALDEREN6_DATUM = '2026-12-04';
 export const salderen6InBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= SALDEREN6_DATUM;
 export const hubDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : vorige;
-export const revisieDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+// 4-12-2026: offerteformulier Slimster actief (build.mjs OFFERTE_PADEN).
+export const OFFERTE_DATUM = '2026-12-04';
+export const OFFERTE_PADEN_TEST = new Set(['/merken/', '/merken/byd/', '/merken/huawei/', '/merken/sessy/', '/merken/solaredge/', '/merken/zonneplan/', '/over/', '/privacy/', '/thuisaccu-keuzehulp/', '/thuisaccu-kosten/']);
+export const revisieDatum = (pad, vorige) => OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([

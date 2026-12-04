@@ -8,6 +8,8 @@ import { execSync } from 'node:child_process';
 import { IDS } from '../src/lib/merken.js';
 import { PARTNERLINKS, PARTNER_NOOT, knop, redactiePartner } from '../src/lib/partnerlinks.js';
 import { netwerkenVan } from '../src/privacy-avg.mjs';
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 
 const HW = 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F';
 const FRANK = 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract';
@@ -56,7 +58,7 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
       assert.doesNotMatch(h, new RegExp(`<p class="src">[^<]*${tekst}`), pad + ': niet in bronregel');
     }
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
-    assert.match(h, /bijgewerkt[^<]*<time datetime="2026-12-03">/i); // 2-12: tekstfix voorbeeldzin
+    assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="${od(pad, '2026-12-03')}">`, 'i')); // 2-12: tekstfix voorbeeldzin
   }
 
   for (const pad of VERBODEN) {
@@ -87,6 +89,6 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
 
   const privacy = read('dist/privacy/index.html');
   assert.match(privacy, /affiliatenetwerk \(Impact, Daisycon\)/);
-  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-12-03">/i);
+  assert.match(privacy, new RegExp(`bijgewerkt[^<]*<time datetime="${od('/privacy/', '2026-12-03')}">`, 'i'));
   assert.doesNotMatch(privacy, /partner\.homewizard\.com|jf79\.net|lt45\.net/);
 });

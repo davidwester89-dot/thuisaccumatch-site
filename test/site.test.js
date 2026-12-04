@@ -17,14 +17,14 @@ const NEP = [/★/, /aggregateRating/, /reviewCount/, /ratingValue/, /sterren/i,
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
-  assert.equal(html.length, 29 + loadPosts().length); // 27 pagina's (incl. onderzoek) + blogindex + 404 + gepubliceerde blogposts (datum <= vandaag)
+  assert.equal(html.length, 31 + loadPosts().length); // + /offerte/ en /offerte/bedankt/ (noindex, Slimster 4-12) // 27 pagina's (incl. onderzoek) + blogindex + 404 + gepubliceerde blogposts (datum <= vandaag)
   const sm = read('dist/sitemap.xml');
-  assert.equal((sm.match(/<loc>/g) || []).length, html.length - 1);
+  assert.equal((sm.match(/<loc>/g) || []).length, html.length - 3); // zonder 404 en de twee noindex-offertepagina's
   assert.match(read('dist/robots.txt'), /Sitemap: https:\/\/thuisaccumatch.nl\/sitemap.xml/);
   assert.equal(read('dist/CNAME').trim(), 'thuisaccumatch.nl');
   const key = readdirSync('dist').find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.ok(key && read(join('dist', key)) === key.replace('.txt', ''), 'IndexNow-sleutelbestand');
-  assert.equal(read('dist/urls.txt').trim().split('\n').length, html.length - 1);
+  assert.equal(read('dist/urls.txt').trim().split('\n').length, html.length - 3);
   // Daisycon-verificatie (mediaregistratie thuisaccumatch.nl, 19-10-2026): alleen op de homepage.
   assert.ok(read('dist/index.html').includes('<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />'), 'Daisycon-meta op /');
   for (const f of html) if (f !== join('dist', 'index.html')) assert.ok(!read(f).includes('e08923fead07e26'), `${f}: Daisycon-meta hoort alleen op /`);
@@ -44,7 +44,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
   for (const f of html) {
     const s = read(f);
     for (const r of [...VERBODEN, ...NEP]) assert.ok(!r.test(s), `${f} bevat ${r}`);
-    if (!f.endsWith('404.html')) { assert.match(s, /<link rel="canonical" href="https:\/\/thuisaccumatch.nl\//); assert.ok(!s.includes('noindex'), f); }
+    if (!f.endsWith('404.html') && !f.includes(join('dist', 'offerte'))) { assert.match(s, /<link rel="canonical" href="https:\/\/thuisaccumatch.nl\//); assert.ok(!s.includes('noindex'), f); }
     const title = s.match(/<title>(.*?)<\/title>/)[1]; assert.ok(title.length <= 60, `${f}: titel te lang (${title.length})`);
     assert.match(s, /Ook van ons/);
     const net = s.slice(s.indexOf('<div class="net">'), s.indexOf('<p class="fine">'));
@@ -79,7 +79,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     }
     if (/<article/.test(s) && /class="src">Door/.test(s)) assert.match(s, /Door Redactie ThuisaccuMatch/);
     // Minstens 300 woorden zichtbare tekst in <main>.
-    if (!f.endsWith('404.html')) { const main = s.split('<main')[1].split('</main>')[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); const w = main.split(/\s+/).filter((x) => /[a-zà-ü0-9]/i.test(x)).length; assert.ok(w >= 300, `${f}: ${w} woorden`); }
+    if (!f.endsWith('404.html') && !f.includes(join('dist', 'offerte'))) { const main = s.split('<main')[1].split('</main>')[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); const w = main.split(/\s+/).filter((x) => /[a-zà-ü0-9]/i.test(x)).length; assert.ok(w >= 300, `${f}: ${w} woorden`); }
     // Logo's: lokaal, vaste maat, alt = merknaam.
     for (const m of s.matchAll(/<img class="plogo plogo-(sm|md|lg)[^"]*" src="\/logos\/([a-z]+)\.webp" alt="([^"]+)" width="(\d+)" height="(\d+)"/g)) {
       assert.equal(m[3], MERKEN[m[2]].naam);

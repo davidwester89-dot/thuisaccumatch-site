@@ -7,7 +7,7 @@ test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
   const out = 'dist';
   const sitemap = readSitemap(out);
   for (const pad of STIJL_PADEN) {
-    const verwacht = NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
+    const verwacht = OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
     const file = pad.endsWith('.html') ? out + pad : out + pad + 'index.html';
     const fields = dateFields(readFileSync(file, 'utf8'));
     assert.equal(fields.visible, verwacht, pad + ': zichtbaar');
@@ -17,6 +17,8 @@ test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 });
 
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 test('stijl-datumvloer regresseert een latere inhoudelijke paginadatum niet', () => {
   const pad = [...STIJL_PADEN][0];
   const p = nuchterDatum({ path: pad, updated: '2027-01-02', lastmod: '2027-01-02', body: '<p>Updated <time datetime="2027-01-02">2 January 2027</time></p>', schema: [{ dateModified: '2027-01-02' }] });
@@ -31,7 +33,7 @@ test('keuzehulp tilt mee naar 2026-11-24 (adviesnoot), daarna 2026-12-03 (HomeWi
   assert.equal(STIJL_PADEN.has(pad), true);
   const sitemap = readSitemap('dist');
   const fields = dateFields(readFileSync('dist' + pad + 'index.html', 'utf8'));
-  assert.equal(fields.visible, '2026-12-03', pad + ': zichtbaar');
-  assert.equal(sitemap.get(pad), '2026-12-03', pad + ': sitemap');
-  for (const date of [...fields.ld, ...fields.og]) assert.equal(date, '2026-12-03', pad + ': dateModified');
+  assert.equal(fields.visible, od(pad, '2026-12-03'), pad + ': zichtbaar');
+  assert.equal(sitemap.get(pad), od(pad, '2026-12-03'), pad + ': sitemap');
+  for (const date of [...fields.ld, ...fields.og]) assert.equal(date, od(pad, '2026-12-03'), pad + ': dateModified');
 });

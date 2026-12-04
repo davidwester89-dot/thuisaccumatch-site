@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { hubDatum } from './nuchter-datums-helper.mjs';
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 const read = (p) => readFileSync(p, 'utf8');
 const tekst = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const k = (s) => tekst(s).replace(/\s+/g, '');
@@ -13,7 +15,7 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
   const sm = read('dist/sitemap.xml');
   for (const p of ['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']) {
     const h = read(`dist${p}index.html`);
-    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>2026-12-03</lastmod>`), p); // HomeWizard-prijs 3-12
+    assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${od(p, '2026-12-03')}</lastmod>`), p); // HomeWizard-prijs 3-12
     const na = h.slice(h.indexOf('</h1>'));
     const eerste = tekst([...na.matchAll(/<p(?: class="lead")?>(.*?)<\/p>/gs)].map((m) => m[1]).find((x) => tekst(x).split(' ').length > 25));
     const n = eerste.split(' ').filter((w) => /\w/.test(w)).length;
