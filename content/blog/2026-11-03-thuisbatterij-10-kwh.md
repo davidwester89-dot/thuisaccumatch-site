@@ -22,6 +22,9 @@ Een thuisbatterij van 10 kWh kost € 5.500 bij Sessy (adviesprijs inclusief btw
 
 Twijfel je of een thuisaccu überhaupt bij jou past? Doe eerst de [thuisaccu-keuzehulp](/thuisaccu-keuzehulp/).
 
+
+{{offerte}}
+
 ## Is 10 kWh de juiste maat?
 
 Milieu Centraal geeft een duidelijke richting: kies niet te groot. Een thuisbatterij moet je avond- en nachtverbruik kunnen dekken. Dat meet je met een P1-meter in je meterkast. Milieu Centraal rekent voor een gemiddelde thuisbatterij op ongeveer 6 kWh opslag. Een kleine slaat 2 kWh op, een grote ongeveer 20 kWh.

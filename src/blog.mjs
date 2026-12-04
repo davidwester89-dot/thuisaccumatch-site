@@ -81,6 +81,7 @@ export function postPage(post, all) {
 <h1>${esc(post.title)}</h1><p class="src">Door ${SITE.owner} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
 ${post.image ? heroHtml(post.image) : ''}
 ${post.html}
+${leadCta('vast', `blog_${post.slug.replace(/-/g, '_')}_slot`)}
 ${faqBlock(post)}
 ${post.tools.length ? `<aside class="cta"><h2>Vergelijk het zelf</h2><ul>${post.tools.map((t) => `<li><a href="${t}">${esc(TOOLNAMES[t] || t)} →</a></li>`).join('')}</ul></aside>` : ''}
 <h2>Bronnen</h2>

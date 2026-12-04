@@ -55,7 +55,7 @@ Nee. Tot en met 2026 levert een batterij met zonnepanelen bijna niets op, omdat 
 
 ### Komt er subsidie op een thuisbatterij?
 
-Er is geen rijkssubsidie op een thuisbatterij. Kijk wel bij je gemeente of provincie, maar reken er niet op.
+Er is geen rijkssubsidie op een thuisbatterij. Kijk wel bij je gemeente of provincie, maar reken er niet op. Wat wel kan, zoals een lening via het Warmtefonds, lees je bij [subsidie op een thuisbatterij](/blog/thuisbatterij-subsidie/).
 
 ### Worden thuisbatterijen goedkoper?
 

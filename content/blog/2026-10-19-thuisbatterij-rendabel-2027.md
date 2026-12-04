@@ -24,6 +24,9 @@ Op 1 januari 2027 stopt de salderingsregeling: teruggeleverde zonnestroom mag je
 
 > **Kort gezegd:** een thuisbatterij levert na 2027 vooral iets op als je in de zomer veel zonnestroom overhoudt en die 's avonds zelf gebruikt. Zonder zonnepanelen en met een vast contract levert hij niets op. Slim laden met een dynamisch contract levert minder op dan vaak gedacht. Een kleine batterij verdien je sneller terug dan een grote.
 
+
+{{offerte}}
+
 ## Zo reken je het uit
 
 **besparing per jaar = kWh die je uit de batterij gebruikt × (stroomprijs − wat je netto krijgt voor terugleveren)**

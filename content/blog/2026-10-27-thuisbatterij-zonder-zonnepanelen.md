@@ -31,6 +31,9 @@ Je hebt geen zonnepanelen, bijvoorbeeld omdat je dak niet geschikt is of je appa
 
 Twijfel je of een thuisaccu bij jou past? Doe de [thuisaccu-keuzehulp](/thuisaccu-keuzehulp/).
 
+
+{{offerte}}
+
 ## Kan een thuisbatterij zonder zonnepanelen?
 
 Ja. Een thuisbatterij hoeft niet alleen zonnestroom op te slaan. Hij kan ook stroom uit het net laden. Milieu Centraal schrijft dat sommige (grotere) thuisbatterijen zonder zonnepanelen worden gebruikt om te handelen op de elektriciteitsmarkt: met een dynamisch energiecontract koop je stroom in als de prijs laag is, en gebruik of verkoop je die als de prijs hoog is.

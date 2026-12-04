@@ -31,6 +31,9 @@ Valt de stroom uit, dan wil je dat je koelkast, verlichting en wifi blijven werk
 
 Wil je weten welke batterij bij jouw huis past? Doe de [thuisaccu-keuzehulp](/thuisaccu-keuzehulp/).
 
+
+{{offerte}}
+
 ## Noodstroom, noodstroomstopcontact of volledige back-up: het verschil
 
 Een thuisbatterij hoort bij een stroomstoring uit te schakelen. Sessy legt uit waarom: de netcode (NEN-EN 50549-1) eist dat apparaten die stroom op het net zetten, stoppen als het net wegvalt.

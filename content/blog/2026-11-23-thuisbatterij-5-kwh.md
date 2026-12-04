@@ -24,6 +24,9 @@ Een thuisbatterij van 5 kWh is een kleine tot gemiddelde maat. Past die bij jouw
 
 Twijfel je of een thuisaccu überhaupt bij jou past? Doe eerst de [thuisaccu-keuzehulp](/thuisaccu-keuzehulp/).
 
+
+{{offerte}}
+
 ## Voor wie is 5 kWh genoeg?
 
 Een thuisbatterij moet je avond- en nachtverbruik dekken, niet meer. Dat is het advies van Milieu Centraal: kies niet te groot. Je avond- en nachtverbruik meet je met een P1-meter in je meterkast.

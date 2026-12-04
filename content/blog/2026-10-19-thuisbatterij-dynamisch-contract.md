@@ -28,6 +28,9 @@ Met een dynamisch contract kan de stroomprijs per kwartier verschillen. Een thui
 
 > **Kort gezegd:** een batterij met een dynamisch contract levert alleen iets extra's op met een Energie Management Systeem (EMS) dat op de kwartierprijs stuurt. Met de echte prijzen van 2026 leverde slim laden met een batterij van 5 kWh hooguit € 234 op als je de stroom zelf gebruikt, en hooguit € 54 als je hem teruglevert. Btw terugvragen kan alleen onder strikte voorwaarden.
 
+
+{{offerte}}
+
 ## Hoe een dynamisch contract werkt
 
 Bij een vast of variabel contract betaal je de hele dag dezelfde prijs per kWh. Bij een dynamisch contract betaal je de beursprijs van dat moment, plus energiebelasting, btw en een opslag van je leverancier. De ACM beschrijft dat stroom op de Europese dag-vooruitmarkt sinds oktober 2025 per kwartier wordt verhandeld: 96 prijzen per dag in plaats van 24.

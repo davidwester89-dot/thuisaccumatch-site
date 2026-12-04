@@ -26,6 +26,9 @@ Vanaf 1 januari 2027 mag je teruggeleverde zonnestroom niet meer salderen. Voor 
 
 > **Kort gezegd:** hoe minder je netto overhoudt voor terugleveren, hoe meer een thuisbatterij je bespaart. Bij de drie modelcontracten die wij bekeken, houd je in 2027 netto € 0,005 tot € 0,047 per teruggeleverde kWh over. Elke kWh zonnestroom die je in een batterij bewaart en 's avonds zelf gebruikt, bespaart daardoor € 0,25 tot € 0,29. Met een batterij van 5 kWh is dat € 253 tot € 288 per jaar.
 
+
+{{offerte}}
+
 ## Wat er verandert op 1 januari 2027
 
 Tot en met 2026 streep je teruggeleverde stroom weg tegen de stroom die je afneemt. Over die gesaldeerde stroom betaal je geen energiebelasting en btw. Vanaf 2027 stopt dat, schrijft de Rijksoverheid. Je betaalt dan voor alle stroom die je van het net haalt de volle prijs, en voor teruggeleverde stroom krijg je alleen de terugleververgoeding van je leverancier. Tot 2030 moet die vergoeding minstens de helft van de kale leveringsprijs zijn.
