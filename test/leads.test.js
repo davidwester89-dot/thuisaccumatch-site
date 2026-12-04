@@ -10,12 +10,18 @@ const IF = { naam: 'X', type: 'iframe', url: 'https://x.nl/form?a=1', origin: 'h
 const RD = { naam: 'Y', type: 'redirect', url: 'https://y.nl/c?x', privacy: 'https://y.nl/p', voor: ['thuisaccu'], max: 1 };
 const A = { maatregel: 'thuisaccu', postcode: '3512ab', panelen: '12', verbruik: '3200', wanneer: 'direct' };
 
-test('leads: leeg tot goedkeuring; build zonder offertepagina, -knoppen of formulieren', () => {
-  assert.deepEqual(LEADPARTNERS, {});
+test('leads (4-12): Slimster actief (HomeBattery); offertepagina noindex en niet in de sitemap; script van de partner alleen in de CSP van /offerte/', () => {
+  assert.deepEqual(Object.keys(LEADPARTNERS), ['slimster']);
+  assert.equal(LEADPARTNERS.slimster.product, 'HomeBattery');
+  assert.equal(LEADPARTNERS.slimster.max, 4);
   buildLive();
-  assert.ok(!existsSync('dist/offerte/index.html'));
-  for (const f of htmlFiles()) { const h = readFileSync(f, 'utf8'); assert.doesNotMatch(h, /class="leadcta"|data-lead=|id="offertes"|Offertes aanvragen|frame-src|id="lead"/, f); }
-  assert.match(readFileSync('dist/js/lib/leads.config.js', 'utf8'), /export const LEADS = \{\};/);
+  const o = readFileSync('dist/offerte/index.html', 'utf8');
+  assert.match(o, /<meta name="robots" content="noindex">/);
+  assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
+  assert.doesNotMatch(readFileSync('dist/thuisaccu-kosten/index.html', 'utf8'), /script-src[^;]*slimster/);
+  assert.match(readFileSync('dist/thuisaccu-kosten/index.html', 'utf8'), /class="leadcta"[\s\S]*Via Slimster\./);
+  assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /id="offertes"/);
+  assert.match(readFileSync('dist/js/lib/leads.config.js', 'utf8'), /"product":"HomeBattery"/);
   assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('/offerte/'));
 });
 test('leads: één partner per categorie, eerste wint; validatie partners', () => {
@@ -55,11 +61,10 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
   } finally { buildLive(); }
 });
 
-test('Slimster klaargezet (KLAAR): met productcode geldig embed, niet actief zolang LEADPARTNERS leeg is', async () => {
+test('Slimster (KLAAR): met productcode geldig embed, zonder productcode ongeldig', async () => {
   const { KLAAR, LEADPARTNERS, actievePartners, embedOrigins, frameOrigins } = await import('../src/lib/leads.js');
-  assert.deepEqual(LEADPARTNERS, {});
   const p = actievePartners({ partners: { slimster: { ...KLAAR.slimster, product: 'TestProduct' } } });
   assert.deepEqual(embedOrigins(p), ['https://slimster.nl', 'https://*.slimster.nl']);
   assert.deepEqual(frameOrigins(p), ['https://slimster.nl', 'https://*.slimster.nl']);
-  assert.throws(() => actievePartners({ partners: { slimster: KLAAR.slimster } }), /product/);
+  assert.throws(() => actievePartners({ partners: { slimster: { ...KLAAR.slimster, product: '' } } }), /product/);
 });

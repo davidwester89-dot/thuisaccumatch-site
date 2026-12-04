@@ -7,6 +7,8 @@ import { execSync } from 'node:child_process';
 import { hubDatum } from './nuchter-datums-helper.mjs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 import { wordCount } from '../src/markdown.mjs';
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 
 const ONDERZOEK = '/onderzoek/thuisbatterij-dynamisch-contract-2026/';
 const TOOLS = ['/capaciteit-thuisaccu-berekenen/', '/terugverdientijd-thuisaccu-berekenen/', '/einde-salderen-berekenen/'];
@@ -15,7 +17,7 @@ const DATUM = '2026-11-30';
 const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
 const NOOT = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/anker-solix/', '/merken/homewizard/', '/thuisaccu-dynamisch-energiecontract/', '/merken/']); // partnerzin kort, live 3-12
 const HW = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/', '/thuisaccu-keuzehulp/', '/gidsen/']); // HomeWizard € 1.095 (webshop), 3-12
-const datumVan = (pad) => NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
+const datumVan = (pad) => OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
@@ -42,8 +44,8 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.match(vs, /data-cta="match"/);
   assert.match(vs, /Thuisaccu’s vergelijken: 7 merken op checklist en prijs/);
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
-  assert.equal(sm.get('/thuisaccu-keuzehulp/'), '2026-12-03'); // HomeWizard-prijs 3-12
-  assert.equal(keuze.ld.join(','), '2026-12-03');
+  assert.equal(sm.get('/thuisaccu-keuzehulp/'), OFFERTE_DATUM); // HomeWizard-prijs 3-12
+  assert.equal(keuze.ld.join(','), OFFERTE_DATUM);
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-03'); // Amazon.nl-blok 2-12; partnerzin kort 3-12
   assert.equal(sm.get('/'), hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
   assert.equal(sm.get('/blog/'), hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');

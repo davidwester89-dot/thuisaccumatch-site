@@ -22,7 +22,6 @@ export const POSTCODE_RE = /^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
  * Voorbeeld (pas invullen na goedkeuring en akkoord):
  * partner: { naam: 'Partnernaam', type: 'redirect', url: 'https://…', privacy: 'https://…/privacy', voor: ['thuisaccu'], max: 1 },
  */
-export const LEADPARTNERS = {};
 
 /**
  * Klaargezet, nog NIET actief: Slimster (zelfde partneraccount en embed-script als WarmtepompenMatch, contract 3-12-2026).
@@ -34,7 +33,7 @@ export const KLAAR = {
     naam: 'Slimster', type: 'embed',
     script: 'https://slimster.nl/embed/01a23ca8-7bd6-800f-813b-233c7179ae26/embed.js',
     origins: ['https://slimster.nl', 'https://*.slimster.nl'],
-    product: '',
+    product: 'HomeBattery', // Pascal 4-12: €7,50 per netto aanvraag
     privacy: 'https://slimster.nl/over/privacy-en-cookiebeleid/',
     voor: ['thuisaccu'], max: 4,
   },
@@ -97,3 +96,6 @@ export const analytics = (a, partnerId) => ({ maatregel: a.maatregel in CATEGORI
 export const frameOrigins = (partners) => [...new Set(Object.values(partners).flatMap((x) => (x.type === 'iframe' ? [x.origin] : x.type === 'embed' ? x.origins : [])))];
 /** Origins voor script-, connect-, img- en form-action in de CSP (alleen embed-partners: hun script bouwt het formulier). */
 export const embedOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'embed').flatMap((x) => x.origins))];
+
+// Actief sinds 4-12-2026 (akkoord Slimster: vaste thuisaccu met installatie).
+export const LEADPARTNERS = { slimster: KLAAR.slimster };
