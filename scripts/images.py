@@ -38,6 +38,8 @@ cards={
  'blog-thuisbatterij-offerte-vergelijken':('Thuisbatterij offerte vergelijken','8 punten om op te letten'),
  'blog-thuisbatterij-laten-installeren':('Thuisbatterij laten installeren','Kosten, plek en meterkast'),
  'blog-thuisbatterij-bij-bestaande-zonnepanelen':('Thuisbatterij bij bestaande panelen','AC of DC, en je omvormer'),
+ 'blog-thuisbatterij-15-kwh':('Thuisbatterij 15 kWh','Prijs, merken en voor wie hij past'),
+ 'blog-thuisbatterij-subsidie':('Subsidie op een thuisbatterij','Gemeente, lening en btw in 2026'),
  'blog-thuisbatterij-kopen-voor-of-na-2027':('Thuisbatterij: nu of na 2027?','Wat hij in 2026 en 2027 doet'),
  'blog-zonnestroom-zelf-gebruiken-2027':('Zonnestroom zelf gebruiken','5 stappen na het einde van salderen'),
  'blog-thuisbatterij-en-warmtepomp':('Thuisbatterij en warmtepomp','Hoe goed past het?'),
