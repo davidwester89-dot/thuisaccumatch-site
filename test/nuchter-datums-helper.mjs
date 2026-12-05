@@ -69,7 +69,10 @@ export const OFFERTE_PADEN_TEST = new Set(['/thuisaccu-veiligheid/', '/blog/thui
 export const ENERGIE5_DATUM = '2026-12-05';
 export const ENERGIE5_PADEN_TEST = new Set(['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);
 export const energie5 = (pad) => ENERGIE5_PADEN_TEST.has(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ENERGIE5_DATUM;
-export const revisieDatum = (pad, vorige) => energie5(pad) ? ENERGIE5_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+// 6-12 (SEO/AEO-ronde): offerteblok onder de lead op kosten, terugverdientijd en saldering (bodywijziging).
+export const AEO6_PADEN_TEST = new Set(['/thuisaccu-kosten/', '/thuisaccu-terugverdientijd/', '/salderingsregeling-stopt-2027/']);
+export const AEO6_DATUM = '2026-12-06';
+export const revisieDatum = (pad, vorige) => AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : energie5(pad) ? ENERGIE5_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([
