@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { hubDatum } from './nuchter-datums-helper.mjs';
-import { OFFERTE_PADEN_TEST, OFFERTE_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 const read = (p) => readFileSync(p, 'utf8');
 const tekst = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const k = (s) => tekst(s).replace(/\s+/g, '');

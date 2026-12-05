@@ -7,7 +7,7 @@ test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
   const out = 'dist';
   const sitemap = readSitemap(out);
   for (const pad of STIJL_PADEN) {
-    const verwacht = energie5(pad) ? ENERGIE5_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
+    const verwacht = energie5(pad) ? ENERGIE5_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
     const file = pad.endsWith('.html') ? out + pad : out + pad + 'index.html';
     const fields = dateFields(readFileSync(file, 'utf8'));
     assert.equal(fields.visible, verwacht, pad + ': zichtbaar');
@@ -17,8 +17,8 @@ test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 });
 
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
-import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, energie5, ENERGIE5_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, energie5, ENERGIE5_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
+const od = (pad, d) => (AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 test('stijl-datumvloer regresseert een latere inhoudelijke paginadatum niet', () => {
   const pad = [...STIJL_PADEN][0];
   const p = nuchterDatum({ path: pad, updated: '2027-01-02', lastmod: '2027-01-02', body: '<p>Updated <time datetime="2027-01-02">2 January 2027</time></p>', schema: [{ dateModified: '2027-01-02' }] });
