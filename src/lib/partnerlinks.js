@@ -11,6 +11,8 @@ export const PARTNERLINKS = {
   frankenergie: 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract', // alleen in context dynamisch contract
   // Daisycon 924, media TAM 439450. Geen merk in de vergelijking.
   energiedirect: 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch', // alleen in context dynamisch contract
+  // Daisycon 9787, media TAM 439450 (goedgekeurd, 5-12-2026). Deeplink naar dynamisch contract. Geen merk in de vergelijking.
+  essent: 'https://lt45.net/c/?si=9787&li=1437653&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
 };
 
 /** Uitgaande link: partnerlink (rel sponsored nofollow, zonder zichtbaar label) als die er is, anders de officiële site. */
@@ -43,6 +45,16 @@ export function redactiePartner(id, pos, tekst) {
   if (!href) throw new Error('Geen goedgekeurde partnerlink voor ' + id);
   if (MERKEN[id]) throw new Error('Merk ' + id + ' hoort bij knop(), niet bij redactiePartner()');
   return `<a href="${href}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">${tekst}</a>`;
+}
+
+/** Energiecontracten (dynamisch) als kaarten met partnertag, alfabetisch op naam. Alleen goedgekeurde Daisycon-partners. */
+export const ENERGIE_CONTRACTEN = [
+  { id: 'energiedirect', naam: 'energiedirect', usp: 'Dynamisch, vast of variabel stroomcontract' },
+  { id: 'essent', naam: 'Essent', usp: 'Dynamisch contract met app en prijzen per kwartier' },
+  { id: 'frankenergie', naam: 'Frank Energie', usp: 'App met actuele prijzen en slim sturen van je batterij' },
+];
+export function energieKaarten(pos, ptag = '') {
+  return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${p.naam}</strong>${ptag}</p><p class="ekaart-usp">${p.usp}</p><a class="btn sm" href="${PARTNERLINKS[p.id]}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${p.id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${p.id}">Bekijk ${p.naam}</a></div>`).join('')}</div>`;
 }
 
 // Partnerzin: geen label per knop, maar precies één korte zin direct na elk blok waarin een partnerlink staat

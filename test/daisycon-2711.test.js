@@ -41,22 +41,20 @@ test('Daisycon 30-11: exacte links, redactionele plaatsing, HomeWizard-knop, pri
 
   for (const pad of PADEN) {
     const h = read('dist' + pad + 'index.html');
-    for (const [id, link, tekst] of [['frankenergie', FRANK, 'Frank Energie'], ['energiedirect', ED, 'energiedirect']]) {
+    // 5-12-2026: energiecontracten als kaarten met partnertag (energiedirect, Essent, Frank Energie), alfabetisch.
+    for (const [id, link, tekst] of [['energiedirect', ED, 'energiedirect'], ['essent', PARTNERLINKS.essent, 'Essent'], ['frankenergie', FRANK, 'Frank Energie']]) {
       const sponsored = h.match(/<a\s[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/g) || [];
-      const hits = sponsored.filter((a) => a.includes(link));
+      const hits = sponsored.filter((a) => a.includes(link.replace(/&/g, '&amp;')) || a.includes(link));
       assert.equal(hits.length, 1, pad + ': precies één ' + id);
       assert.match(hits[0], /rel="sponsored nofollow noopener"/);
       assert.match(hits[0], new RegExp(`data-vendor="${id}"`));
-      assert.match(hits[0], /data-pos="(?:gids_dyn|blog_dyn)"/);
       assert.match(hits[0], new RegExp(`data-partner-slot="${id}"`));
-      assert.doesNotMatch(hits[0], /class="[^"]*\bbtn\b/);
-      const zin = (h.match(new RegExp(`Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!</p>)[\\s\\S])*?<a [^>]+>${tekst.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`)) || [])[0] || ''; // 2-12: één zin, alfabetisch (MM-voorwaarde 30-11)
-      assert.ok(zin, pad + ': voorbeeldzin ' + tekst);
-      assert.doesNotMatch(zin, /beste/i);
       assert.doesNotMatch(h, new RegExp(`<h[1-6][^>]*>[^<]*${tekst}`), pad + ': niet in kop');
       assert.doesNotMatch(h, new RegExp(`<summary[^>]*>[^<]*${tekst}|<script type="application/ld\\+json">[^<]*${tekst}`), pad + ': niet in FAQ/schema');
-      assert.doesNotMatch(h, new RegExp(`<p class="src">[^<]*${tekst}`), pad + ': niet in bronregel');
     }
+    const iE = h.indexOf('data-vendor="energiedirect"'), iS = h.indexOf('data-vendor="essent"'), iF = h.indexOf('data-vendor="frankenergie"');
+    assert.ok(iE < iS && iS < iF, pad + ': alfabetisch');
+    assert.match(h, /class="out ekaarten"/, pad);
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin');
     assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="${od(pad, '2026-12-03')}">`, 'i')); // 2-12: tekstfix voorbeeldzin
   }

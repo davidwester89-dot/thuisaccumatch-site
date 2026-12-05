@@ -35,9 +35,9 @@ Met een dynamisch contract kan de stroomprijs per kwartier verschillen. Een thui
 
 Bij een vast of variabel contract betaal je de hele dag dezelfde prijs per kWh. Bij een dynamisch contract betaal je de beursprijs van dat moment, plus energiebelasting, btw en een opslag van je leverancier. De ACM beschrijft dat stroom op de Europese dag-vooruitmarkt sinds oktober 2025 per kwartier wordt verhandeld: 96 prijzen per dag in plaats van 24.
 
-Voorbeelden van aanbieders van een dynamisch contract zijn {{redactie:energiedirect:blog_dyn|energiedirect}}, {{redactie:frankenergie:blog_dyn|Frank Energie}} en NextEnergy.
+Deze leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam. Vergelijk vooral de opslag per kWh, de vaste kosten per maand en of hun app je batterij kan sturen:
 
-{{partnernoot}}
+{{energiekaarten}}
 
 De [datapagina met CSV-downloads en volledige methode](/onderzoek/thuisbatterij-dynamisch-contract-2026/) maakt deze historische berekening controleerbaar. Het is een bovengrens, geen praktijktest of prognose.
 

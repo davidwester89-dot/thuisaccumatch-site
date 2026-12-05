@@ -11,7 +11,7 @@ const od = (pad, d) => (OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-1
 const PADEN = ['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/'];
 const VERBODEN = ['/thuisaccu-terugverdientijd/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/'];
 
-test('NextEnergy: campagne gestopt (3-12), naam alleen als gewone tekst op gids en blog, geen link', () => {
+test('NextEnergy: campagne gestopt (3-12), geen link en sinds 5-12 ook geen naam meer op gids en blog', () => {
   assert.equal(PARTNERLINKS.nextenergy, undefined);
   assert.throws(() => redactiePartner('nextenergy', 'gids_dyn', 'NextEnergy'), /Geen goedgekeurde partnerlink/);
   assert.throws(() => redactiePartner('anker', 'x', 'Anker'), /knop/);
@@ -22,7 +22,7 @@ test('NextEnergy: campagne gestopt (3-12), naam alleen als gewone tekst op gids 
   for (const pad of PADEN) {
     const h = readFileSync('dist' + pad + 'index.html', 'utf8');
     assert.doesNotMatch(h, /partners\.nextenergy|data-vendor="nextenergy"/, pad);
-    assert.match(h, /Voorbeelden van aanbieders van een dynamisch contract zijn (?:(?!<\/p>)[\s\S])*? en NextEnergy\./, pad);
+    assert.doesNotMatch(h, /NextEnergy/, pad); // 5-12: naam weg, Essent erbij in de kaarten
     assert.ok(h.includes(PARTNER_NOOT), pad + ': partnerzin (energiedirect, Frank Energie)');
     assert.match(h, new RegExp(`bijgewerkt[^<]*<time datetime="${od(pad, '2026-12-03')}">`, 'i'));
     assert.match(h, new RegExp(`"dateModified": ?"${od(pad, '2026-12-03')}"`));
