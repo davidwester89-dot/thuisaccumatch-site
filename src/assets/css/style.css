@@ -706,3 +706,12 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 .ptag::before{content:"Official";margin-right:.25em}
 /* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, bronlinks in tabellen, Bronnen-blokken, onderschriften). */
 .bronregel,.sources,h2:has(+ .sources),a.src,figcaption{display:none!important}
+
+/* Energiecontract-kaarten (5-12-2026), zelfde opbouw als WPM */
+.ekaarten{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;margin:16px 0}
+@media(min-width:640px){.ekaarten{grid-template-columns:repeat(3,1fr)}}
+.ekaart{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card,#fff)}
+.ekaart p{margin:0}
+.ekaart-naam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ekaart-usp{font-size:.9rem;color:var(--muted,#555);flex:1}
+.ekaart .btn{width:100%;justify-content:center;min-height:44px;margin-top:4px}

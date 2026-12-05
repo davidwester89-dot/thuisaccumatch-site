@@ -5,13 +5,13 @@ import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS } from './lib/partnerlinks.js';
 import { HERO_ART } from './hero-art.mjs';
 import { IDS, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
-import { knop, redactiePartner, NOOT_HTML, amazonBlok } from './lib/partnerlinks.js';
+import { knop, redactiePartner, NOOT_HTML, amazonBlok, energieKaarten } from './lib/partnerlinks.js';
 // Amazon.nl-producten per merkpagina (2-12-2026). Alleen wat op amazon.nl te koop is; staat los van checklist en volgorde.
 const AMAZON_MERK = { anker: ['B0F66YQJGW'], homewizard: ['B0D1CSMQ67'] };
 import { VRAGEN } from './lib/match.js';
 import { BRON, STROOMPRIJS, LEVERING, ENERGIEBELASTING, KAAL, MIN_VERGOEDING, NETTO_TERUG, OPWEK_PANEEL, ZOMERDAG_PANEEL, WINTERDAG_PANEEL, ZELFVERBRUIK, PRIJS_KWH, AANNAMES, terugverdien, saldering, capaciteit, komma } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst } from './lib/checklist.js';
-import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
+import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur, PTAG } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
@@ -399,7 +399,7 @@ const dynFaq = [
 export const dynGids = g('/thuisaccu-dynamisch-energiecontract/', 'Thuisaccu en dynamisch energiecontract: zo werkt het', 'Thuisaccu met een dynamisch energiecontract', 'Met een dynamisch contract laadt je accu als stroom goedkoop is en gebruik je hem als stroom duur is. Hoe het werkt, de risico’s en de btw.', 'thuisaccu-dynamisch-energiecontract', dynFaq,
   `<p class="lead">Met een dynamisch energiecontract verandert de stroomprijs per kwartier of per uur. Een thuisaccu kan dan laden als stroom goedkoop is en ontladen als stroom duur is. Dat kan extra opleveren, maar de prijzen zijn niet te voorspellen.</p>
 <h2>Hoe een dynamisch contract werkt</h2><ul><li>De stroomprijs volgt de marktprijs en kan per kwartier of per uur veranderen; de gasprijs per dag (ACM ConsuWijzer).</li><li>Sinds oktober 2025 worden de prijzen voor de volgende dag (day-ahead) per kwartier verhandeld: 96 prijzen per dag in plaats van 24. Niet alle leveranciers geven die kwartierprijzen door (ACM).</li><li>Je ziet de prijzen van morgen elke dag rond 16.00 uur, via een app of de website (ACM).</li><li>Je hebt een slimme meter nodig, en de prijzen in de toekomst zijn niet te voorspellen (ACM ConsuWijzer).</li></ul>
-<p>Voorbeelden van aanbieders van een dynamisch contract zijn ${redactiePartner('energiedirect', 'gids_dyn', 'energiedirect')}, ${redactiePartner('frankenergie', 'gids_dyn', 'Frank Energie')} en NextEnergy.</p>${NOOT_HTML}
+<p>Deze leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam:</p>${energieKaarten('gids_dyn', PTAG)}${NOOT_HTML}
 <h2>Wat een accu daarmee doet</h2><p>Een accu met slimme aansturing laadt op momenten met een lage prijs, bijvoorbeeld 's middags bij veel zon en wind, en levert de stroom als de prijs hoog is, vaak in de avond. HomeWizard schrijft dat de Plug-In Battery in de winter op de voordeligste momenten uit het net laadt. Sessy, Zonneplan en SolarEdge noemen ook aansturing op stroomprijzen. Milieu Centraal noemt dat sommige grotere accu's ook zonder zonnepanelen worden gebruikt om te handelen op de elektriciteitsmarkt, maar verwacht dat je ook zo'n accu op dit moment hoogstwaarschijnlijk niet terugverdient.</p>
 <h2>Wat levert het op?</h2><p>Dat hangt af van het verschil tussen goedkope en dure uren, en hoe vaak dat verschil er is. Geen onafhankelijke bron legt een vast bedrag vast. In onze <a href="/terugverdientijd-thuisaccu-berekenen/">rekentool</a> staat als aanname € ${komma(AANNAMES.spread, 2)} prijsverschil per kWh op ${AANNAMES.dynDagen} dagen per jaar; pas die aan aan je eigen contract. In het voorbeeld met 10 zonnepanelen en een accu van 10 kWh gaat de terugverdientijd daarmee van ${jr(T10)} naar ${jr(T10D)}.</p>
 <h2>Btw terugvragen</h2><p>Gebruik je de accu voor in- en verkoop van stroom met een dynamisch contract en een energiemanagementsysteem (EMS), dan staat de Belastingdienst toe dat je de btw op aanschaf en installatie terugvraagt. Je bent dan btw-ondernemer en doet elk kwartaal btw-aangifte over je terugleververgoeding. Zie <a href="/btw-thuisaccu/">btw op een thuisaccu</a>.</p>

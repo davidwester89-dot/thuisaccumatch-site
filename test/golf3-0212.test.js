@@ -28,7 +28,7 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
   for (const p of ['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']) {
     const h = read(`dist${p}index.html`);
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
-    assert.equal((h.match(/Voorbeelden van aanbieders van een dynamisch contract zijn/g) || []).length, 1, p);
+    assert.equal((h.match(/Deze leveranciers bieden een dynamisch stroomcontract/g) || []).length, 1, p); // 5-12: kaarten i.p.v. voorbeeldzin
   }
   for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
 });

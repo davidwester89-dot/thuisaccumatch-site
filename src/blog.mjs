@@ -5,9 +5,9 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
-import { knop, redactiePartner, NOOT_HTML, amazonBlok } from './lib/partnerlinks.js';
+import { knop, redactiePartner, NOOT_HTML, amazonBlok, energieKaarten } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
-import { faqHtml, matchCta } from './parts.mjs';
+import { faqHtml, matchCta, PTAG } from './parts.mjs';
 import { leadCta } from './offerte.mjs';
 
 export const TOOLNAMES = {
@@ -44,6 +44,7 @@ function tokens(html, slug) {
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
     .replace(/\{\{redactie:([a-z]+):([a-z0-9_]+)\|([^}]+)\}\}/g, (_, id, pos, tekst) => redactiePartner(id, pos, tekst))
     .replace(/<p>\{\{partnernoot\}\}<\/p>/g, () => NOOT_HTML)
+    .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG) + NOOT_HTML) // {{energiekaarten}} op een eigen regel = kaarten dynamisch contract
     .replace(/<p>\{\{offerte\}\}<\/p>/g, () => leadCta('vast', `blog_${slug.replace(/-/g, '_')}`)) // {{offerte}} op een eigen regel = offerteblok (leeg zolang er geen offertepartner actief is)
     .replace(/<p>\{\{amazon:([A-Z0-9,]+)\}\}<\/p>/g, (_, a) => amazonBlok(a.split(','), 'blog_amazon')) // {{amazon:ASIN,ASIN}} op een eigen regel
     .replace(/\{\{score:([a-z]+)\}\}/g, () => { throw new Error(`${slug}: {{score}}-token wordt niet meer getoond`); });

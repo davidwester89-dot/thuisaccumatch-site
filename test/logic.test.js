@@ -83,6 +83,7 @@ test('partnerlinks: Anker SOLIX en HomeWizard; gevuld = sponsored nofollow, geen
     homewizard: 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F',
     frankenergie: 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract',
     energiedirect: 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
+    essent: 'https://lt45.net/c/?si=9787&li=1437653&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
   });
   for (const id of IDS) {
     const o = uitgaand(id);
