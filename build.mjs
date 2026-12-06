@@ -34,7 +34,7 @@ const home = { ...P.home, body: homeBody, lastmod: homeUpd, schema: P.home.schem
 // 4-12-2026: offerteformulier (Slimster, HomeBattery) actief: offerteblok op merken van vaste accu's en kosten, privacy/over-tekst, keuzehulp-data.
 const OFFERTE_DATUM = '2026-12-04';
 // 5-12-2026: energiecontract-kaarten (energiedirect, Essent, Frank Energie) op gids en blog dynamisch contract (L7).
-export const ENERGIE5_UPD = '2026-12-05';
+export const ENERGIE5_UPD = '2026-12-06';
 export const ENERGIE5_PADEN = new Set(['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);
 // Oudere testbuilds (BUILD_DATE vóór 5-12) houden hun eigen datums; live en L7 bouwen met vandaag.
 const ENERGIE5_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ENERGIE5_UPD;
