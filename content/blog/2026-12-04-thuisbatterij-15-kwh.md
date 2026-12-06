@@ -3,7 +3,7 @@ title: Thuisbatterij 15 kWh: prijs, merken en voor wie hij past
 seo_title: Thuisbatterij 15 kWh: prijs, merken en voor wie hij past
 description: Wat kost een thuisbatterij van 15 kWh, welke merken hebben er een en past die maat bij jouw verbruik? Met prijs per kWh, noodstroom en 1-fase of 3-fase.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:

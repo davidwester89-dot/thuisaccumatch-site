@@ -28,6 +28,6 @@ test('thuisbatterij 5 kWh: title/meta, interne links, alleen Anker-knop, datum 2
   assert.doesNotMatch(h, /Marstek|Enphase|\$|USD|Black Friday|korting|actieprijs/i);
   assert.doesNotMatch(h.replace(/<[^>]+>/g, ' '), /\b(volgens|aldus)\b/i);
   assert.match(h, /"datePublished": ?"2026-11-25"/);
-  assert.match(h, /"dateModified": ?"2026-12-04"/); // 2-12: Amazon.nl-blok; 4-12 offerteblok
+  assert.match(h, /"dateModified": ?"2026-12-06"/); // 2-12: Amazon.nl-blok; 4-12 offerteblok; 6-12 korte route
   assert.match(h, /twee stekkerbatterijen \(5,4 kWh\) noemt HomeWizard de beste keuze/);
 });

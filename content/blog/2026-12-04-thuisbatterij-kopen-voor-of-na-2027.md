@@ -3,7 +3,7 @@ title: Thuisbatterij kopen: nu of na 1 januari 2027?
 seo_title: Thuisbatterij kopen: nu of na 1 januari 2027?
 description: Salderen stopt op 1 januari 2027. Kun je nu een thuisbatterij kopen of beter wachten? Wat de batterij in 2026 en 2027 doet en waar je op let.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /einde-salderen-berekenen/, /terugverdientijd-thuisaccu-berekenen/
 sources:
