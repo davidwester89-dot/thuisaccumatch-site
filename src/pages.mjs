@@ -1,4 +1,5 @@
 import { ONDERZOEK_DATUM, ONDERZOEK_PAD } from './onderzoek.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
@@ -149,7 +150,7 @@ ${PICKS_HTML}
 <li><strong>Een vaste checklist.</strong> Tien punten, van LFP-cellen en noodstroom tot garantie. We tellen alleen wat het merk zelf noemt.</li>
 <li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je situatie. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
-<p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
+<p class="author">Door ${AUTEUR} · <a href="/over/#methode">Hoe we vergelijken</a></p>
 </div></section>
 <section class="sec tint"><div class="wrap split-txt">
 <h2>Wat verandert er in 2027?</h2>

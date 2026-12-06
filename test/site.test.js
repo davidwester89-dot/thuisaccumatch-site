@@ -6,6 +6,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { buildLive, buildPreview, htmlFiles, read, DOMAIN } from './helpers.js';
+import { AUTEURS, auteurVoor } from '../src/auteurs.mjs';
 import { IDS, MERKEN } from '../src/lib/merken.js';
 import { PARTNERLINKS } from '../src/lib/partnerlinks.js';
 import { ranglijst, score } from '../src/lib/checklist.js';
@@ -72,7 +73,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
       const id = (m[0].match(/data-partner-slot="([^"]+)"/) || [])[1];
       assert.ok(id && (PARTNERLINKS[id] || id === 'amazon'), `${f}: sponsored alleen voor PARTNERLINKS of Amazon`);
     }
-    if (/<article/.test(s) && /class="src">Door/.test(s)) assert.match(s, /Door Redactie ThuisaccuMatch/);
+    if (/<article/.test(s) && /class="src">Door/.test(s)) { assert.ok(s.includes(`Door ${auteurVoor(f)}`), f); assert.doesNotMatch(s, /Redactie|\{\{AUTEUR\}\}/); }
     // Minstens 300 woorden zichtbare tekst in <main>.
     if (!f.endsWith('404.html') && !f.includes(join('dist', 'offerte'))) { const main = s.split('<main')[1].split('</main>')[0].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); const w = main.split(/\s+/).filter((x) => /[a-zà-ü0-9]/i.test(x)).length; assert.ok(w >= 300, `${f}: ${w} woorden`); }
     // Logo's: lokaal, vaste maat, alt = merknaam.
@@ -121,7 +122,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   for (const slug of ['thuisbatterij-rendabel-2027', 'thuisbatterij-dynamisch-contract', 'thuisbatterij-terugleverkosten-2027']) {
     const b = read(`dist/blog/${slug}/index.html`);
     assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl/blog/${slug}/</loc>`), `${slug} in sitemap`);
-    assert.match(b, /"@type":"BlogPosting"/); assert.match(b, /"@type":"FAQPage"/); assert.match(b, /Door Redactie ThuisaccuMatch/);
+    assert.match(b, /"@type":"BlogPosting"/); assert.match(b, /"@type":"FAQPage"/); assert.ok(AUTEURS.some((n) => b.includes(`Door ${n} `)), 'auteursnaam');
     assert.ok(!/<figcaption/.test(b), `${slug}: geen fotografenbijschrift (CC0)`); assert.match(b, /href="\/thuisaccu-keuzehulp\/"/);
     for (const w of [600, 900, 1200]) assert.ok(existsSync(`dist/img/blog/${slug}-${w}.webp`), `${slug}-${w}.webp`);
     assert.ok(existsSync(`dist/og/blog-${slug}.png`));
