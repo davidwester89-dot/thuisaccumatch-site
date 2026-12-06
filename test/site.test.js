@@ -103,7 +103,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekentool
   for (const k of ['class="hero-q"', 'class="trustbar"', 'class="logobar"', 'method-band']) assert.ok(h.includes(k), k);
   assert.equal((h.match(/class="logo-tile"/g) || []).length, 7);
   // Echte H1 op de homepage (geen logo).
-  assert.match(h, /<h1 class="tagline">Thuisaccu kiezen\? Reken eerst\.<\/h1>/);
+  assert.match(h, /<h1 class="tagline">Thuis(accu|batterij) kiezen\? Reken eerst\.<\/h1>/);
   assert.ok(!/<h1[^>]*>[^<]*<(svg|b)/.test(h));
   const q = read('dist/thuisaccu-keuzehulp/index.html');
   assert.match(q, /id="result"/); assert.match(q, /Zo werkt de keuzehulp/); assert.equal((q.match(/<fieldset class="q">/g) || []).length, 6);

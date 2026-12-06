@@ -19,7 +19,7 @@ test('Anker SOLIX: merkpagina, bronnen ankersolix.com, partnerlink sjv.io', () =
   assert.equal(MERKEN.anker.slug, 'anker-solix');
   assert.equal(PARTNERLINKS.anker, ANKER_LINK);
   const h = read('dist/merken/anker-solix/index.html');
-  assert.match(h, /<h1>Anker SOLIX-thuisaccu/);
+  assert.match(h, /<h1>Anker SOLIX[- ]thuis(accu|batterij)/);
   for (const [, u] of MERKEN.anker.bronnen) assert.match(u, /^https:\/\/www\.ankersolix\.com\/nl\//);
   for (const f of Object.values(FEATURES.anker)) if (f.s) assert.match(f.s, /^https:\/\/www\.ankersolix\.com\/nl\//);
   // CTA op merkpagina: partnerlink + rel + partnernoot

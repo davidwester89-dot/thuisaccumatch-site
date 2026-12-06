@@ -29,7 +29,7 @@ function consentDialog() {
 
 export const SITE = {
   name: 'ThuisaccuMatch', domain: 'https://thuisaccumatch.nl', email: 'info@thuisaccumatch.nl', host: 'thuisaccumatch.nl',
-  tagline: 'Thuisaccu kiezen? Reken eerst.', updated: '2026-10-18', theme: '#1f5fa8', owner: 'Redactie ThuisaccuMatch',
+  tagline: 'Thuisbatterij kiezen? Reken eerst.', updated: '2026-10-18', theme: '#1f5fa8', owner: 'Redactie ThuisaccuMatch',
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BRAND = 'Thuisaccu<b>Match</b>';
@@ -161,14 +161,14 @@ ${foutGezien(url)}
 </div></main>`}
 <footer class="site"><div class="wrap">
 <div class="cols">
-<div><a class="logo" href="/">${LOGO}<span>${BRAND}</span></a><p>Onafhankelijke hulp bij het kiezen van een thuisaccu: of hij past, hoe groot, welk merk en wat hij oplevert na het einde van de saldering.</p></div>
-<div class="fcol"><div><p class="fh">Kiezen</p><ul><li><a href="/thuisaccu-keuzehulp/">Thuisaccu keuzehulp</a></li><li><a href="/vergelijken/">Alle merken vergelijken</a></li><li><a href="/merken/">Merken</a></li><li><a href="/terugverdientijd-thuisaccu-berekenen/">Terugverdientijd berekenen</a></li><li><a href="/capaciteit-thuisaccu-berekenen/">Capaciteit berekenen</a></li><li><a href="/einde-salderen-berekenen/">Einde salderen berekenen</a></li></ul></div><div><p class="fh">Over ons</p><ul><li><a href="/over/">Over ThuisaccuMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="mailto:${SITE.email}">Contact</a></li></ul></div></div>
-<div><p class="fh">Gidsen</p><ul><li><a href="/thuisaccu-kosten/">Wat kost een thuisaccu?</a></li><li><a href="/salderingsregeling-stopt-2027/">Saldering stopt in 2027</a></li><li><a href="/thuisaccu-dynamisch-energiecontract/">Thuisaccu en dynamisch contract</a></li><li><a href="/stekkerbatterij-of-vaste-thuisaccu/">Stekkerbatterij of vaste accu</a></li><li><a href="/thuisaccu-veiligheid/">Veilig plaatsen</a></li><li><a href="/btw-thuisaccu/">Btw op een thuisaccu</a></li><li><a href="/gidsen/">Alle gidsen</a></li>${NAV_OPT.blog ? '<li><a href="/blog/">Blog</a></li>' : ''}</ul></div>
+<div><a class="logo" href="/">${LOGO}<span>${BRAND}</span></a><p>Onafhankelijke hulp bij het kiezen van een thuisbatterij: of hij past, hoe groot, welk merk en wat hij oplevert na het einde van de saldering.</p></div>
+<div class="fcol"><div><p class="fh">Kiezen</p><ul><li><a href="/thuisaccu-keuzehulp/">Thuisbatterij keuzehulp</a></li><li><a href="/vergelijken/">Alle merken vergelijken</a></li><li><a href="/merken/">Merken</a></li><li><a href="/terugverdientijd-thuisaccu-berekenen/">Terugverdientijd berekenen</a></li><li><a href="/capaciteit-thuisaccu-berekenen/">Capaciteit berekenen</a></li><li><a href="/einde-salderen-berekenen/">Einde salderen berekenen</a></li></ul></div><div><p class="fh">Over ons</p><ul><li><a href="/over/">Over ThuisaccuMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="mailto:${SITE.email}">Contact</a></li></ul></div></div>
+<div><p class="fh">Gidsen</p><ul><li><a href="/thuisaccu-kosten/">Wat kost een thuisbatterij?</a></li><li><a href="/salderingsregeling-stopt-2027/">Saldering stopt in 2027</a></li><li><a href="/thuisaccu-dynamisch-energiecontract/">Thuisaccu en dynamisch contract</a></li><li><a href="/stekkerbatterij-of-vaste-thuisaccu/">Stekkerbatterij of vaste accu</a></li><li><a href="/thuisaccu-veiligheid/">Veilig plaatsen</a></li><li><a href="/btw-thuisaccu/">Btw op een thuisbatterij</a></li><li><a href="/gidsen/">Alle gidsen</a></li>${NAV_OPT.blog ? '<li><a href="/blog/">Blog</a></li>' : ''}</ul></div>
 </div>
 ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee.</p>
 </div></footer>
-${hasCta ? `<a class="stickycta" href="/thuisaccu-keuzehulp/" data-cta="sticky_match">${ICONS.match}<span>Past een thuisaccu bij jou? Start de keuzehulp</span></a>` : ''}
+${hasCta ? `<a class="stickycta" href="/thuisaccu-keuzehulp/" data-cta="sticky_match">${ICONS.match}<span>Past een thuisbatterij bij jou? Start de keuzehulp</span></a>` : ''}
 </div>
 ${consentDialog()}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}

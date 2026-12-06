@@ -76,7 +76,7 @@ const CAP = capaciteit({ verbruik: EX.verbruik, panelen: EX.panelen });
 const jr = (t) => (t.jaren == null ? 'niet' : `${komma(t.jaren)} jaar`);
 
 const TOOLS = [['/terugverdientijd-thuisaccu-berekenen/', 'Terugverdientijd van een thuisaccu berekenen', 'Reken zonder salderen, met eigen totaalprijs, zichtbare aannames en verliezen.'], ['/capaciteit-thuisaccu-berekenen/', 'Hoeveel kWh thuisaccu heb je nodig?', 'Bereken de capaciteit uit je verbruik en je zonnepanelen, zonder te groot te kopen.'], ['/einde-salderen-berekenen/', 'Wat kost het einde van salderen jou?', 'Zie wat je zonnepanelen vanaf 1 januari 2027 minder opleveren, en wat een thuisaccu terugwint.']];
-const GIDSLINKS = [['/salderingsregeling-stopt-2027/', 'Salderingsregeling stopt in 2027: wat verandert er?'], ['/thuisaccu-kosten/', 'Wat kost een thuisaccu in 2026?'], ['/thuisaccu-terugverdientijd/', 'Verdien je een thuisaccu terug?'], ['/stekkerbatterij-of-vaste-thuisaccu/', 'Stekkerbatterij of vaste thuisaccu?'], ['/thuisaccu-dynamisch-energiecontract/', 'Thuisaccu met een dynamisch energiecontract'], ['/terugleverkosten/', 'Terugleverkosten en terugleververgoeding'], ['/btw-thuisaccu/', 'Btw op een thuisaccu terugvragen'], ['/thuisaccu-veiligheid/', 'Een thuisaccu veilig plaatsen']];
+const GIDSLINKS = [['/salderingsregeling-stopt-2027/', 'Salderingsregeling stopt in 2027: wat verandert er?'], ['/thuisaccu-kosten/', 'Wat kost een thuisbatterij in 2026?'], ['/thuisaccu-terugverdientijd/', 'Verdien je een thuisbatterij terug?'], ['/stekkerbatterij-of-vaste-thuisaccu/', 'Thuisbatterij met stekker of vast?'], ['/thuisaccu-dynamisch-energiecontract/', 'Thuisbatterij met een dynamisch energiecontract'], ['/terugleverkosten/', 'Terugleverkosten en terugleververgoeding'], ['/btw-thuisaccu/', 'Btw op een thuisbatterij terugvragen'], ['/thuisaccu-veiligheid/', 'Een thuisbatterij veilig plaatsen']];
 
 // ---- Home ----
 const homeFaq = [
@@ -198,12 +198,12 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 
 // ---- Merkpagina's ----
 const RELATED = {
-  homewizard: [['/stekkerbatterij-of-vaste-thuisaccu/', 'Stekkerbatterij of vaste thuisaccu?'], ['/thuisaccu-veiligheid/', 'Een stekkerbatterij veilig aansluiten']],
-  sessy: [['/thuisaccu-kosten/', 'Wat kost een thuisaccu?'], ['/capaciteit-thuisaccu-berekenen/', 'Hoeveel kWh heb je nodig?']],
-  zonneplan: [['/btw-thuisaccu/', 'Btw op een thuisaccu terugvragen'], ['/thuisaccu-dynamisch-energiecontract/', 'Thuisaccu met een dynamisch contract']],
-  huawei: [['/thuisaccu-veiligheid/', 'Een thuisaccu veilig plaatsen'], ['/capaciteit-thuisaccu-berekenen/', 'Hoeveel kWh heb je nodig?']],
-  solaredge: [['/stekkerbatterij-of-vaste-thuisaccu/', 'AC- of DC-gekoppeld: wat is het verschil?'], ['/thuisaccu-kosten/', 'Wat kost een thuisaccu?']],
-  byd: [['/stekkerbatterij-of-vaste-thuisaccu/', 'AC- of DC-gekoppeld: wat is het verschil?'], ['/thuisaccu-terugverdientijd/', 'Verdien je een thuisaccu terug?']],
+  homewizard: [['/stekkerbatterij-of-vaste-thuisaccu/', 'Thuisbatterij met stekker of vast?'], ['/thuisaccu-veiligheid/', 'Een stekkerbatterij veilig aansluiten']],
+  sessy: [['/thuisaccu-kosten/', 'Wat kost een thuisbatterij?'], ['/capaciteit-thuisaccu-berekenen/', 'Hoeveel kWh heb je nodig?']],
+  zonneplan: [['/btw-thuisaccu/', 'Btw op een thuisbatterij terugvragen'], ['/thuisaccu-dynamisch-energiecontract/', 'Thuisbatterij met een dynamisch contract']],
+  huawei: [['/thuisaccu-veiligheid/', 'Een thuisbatterij veilig plaatsen'], ['/capaciteit-thuisaccu-berekenen/', 'Hoeveel kWh heb je nodig?']],
+  solaredge: [['/stekkerbatterij-of-vaste-thuisaccu/', 'AC- of DC-gekoppeld: wat is het verschil?'], ['/thuisaccu-kosten/', 'Wat kost een thuisbatterij?']],
+  byd: [['/stekkerbatterij-of-vaste-thuisaccu/', 'AC- of DC-gekoppeld: wat is het verschil?'], ['/thuisaccu-terugverdientijd/', 'Verdien je een thuisbatterij terug?']],
 };
 const ALG_PRIJS = `Ter vergelijking: Milieu Centraal noemt voor een gemiddelde thuisaccu van 6 kWh, inclusief omvormer en installatie, "een paar duizend euro". Bij de merken die wel prijzen tonen, ligt de prijs per kWh opslag tussen € ${PRIJS_KWH.stekker} (HomeWizard) en € 710 (Sessy 5 kWh), inclusief btw. Zie <a href="/thuisaccu-kosten/">wat kost een thuisaccu</a>.`;
 // Deep-dive Anker SOLIX (SEO wk46, push 12-11-2026): Solarbank Max AC erbij, title en meta uit de briefing.
