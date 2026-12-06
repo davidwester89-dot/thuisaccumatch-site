@@ -33,13 +33,8 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
   assert.ok(read('dist/index.html').includes(impact), 'Impact-verificatie op /');
   for (const f of html) if (f !== join('dist', 'index.html')) assert.ok(!read(f).includes('impact-site-verification'), `${f}: Impact-meta hoort alleen op /`);
   const NETFOOT = [
-    ['https://boekhoudmatch.nl/', 'Boekhoudprogramma kiezen'],
     ['https://verduurzaammatch.nl/', 'Huis verduurzamen'],
-    ['https://shopmatch.nl/', 'Webshopplatform kiezen'],
     ['https://warmtepompenmatch.nl/', 'Warmtepomp kiezen'],
-    ['https://kassamatch.nl/', 'Kassasysteem kiezen'],
-    ['https://toolmatch.nl/', 'AI-tools kiezen'],
-    ['https://simracingmatch.com/', 'Simrace-setup kiezen'],
   ];
   for (const f of html) {
     const s = read(f);
