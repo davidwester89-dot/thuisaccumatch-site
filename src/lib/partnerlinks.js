@@ -54,7 +54,7 @@ export const ENERGIE_CONTRACTEN = [
   { id: 'frankenergie', naam: 'Frank Energie', usp: 'App met actuele prijzen en slim sturen van je batterij' },
 ];
 export function energieKaarten(pos, ptag = '') {
-  return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${p.naam}</strong>${ptag}</p><p class="ekaart-usp">${p.usp}</p><a class="btn sm" href="${PARTNERLINKS[p.id]}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${p.id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${p.id}">Bekijk ${p.naam}</a></div>`).join('')}</div>`;
+  return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><a class="btn sm" href="${PARTNERLINKS[p.id]}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${p.id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${p.id}">Bekijk ${p.naam}</a><p class="ekaart-usp">${p.usp}${ptag}</p></div>`).join('')}</div>`;
 }
 
 // Partnerzin: geen label per knop, maar precies één korte zin direct na elk blok waarin een partnerlink staat

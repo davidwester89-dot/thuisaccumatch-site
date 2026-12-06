@@ -66,7 +66,7 @@ export const hubDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && sa
 export const OFFERTE_DATUM = '2026-12-04';
 export const OFFERTE_PADEN_TEST = new Set(['/thuisaccu-veiligheid/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-met-noodstroom/', '/blog/thuisbatterij-zonder-zonnepanelen/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/', '/merken/byd/', '/merken/huawei/', '/merken/sessy/', '/merken/solaredge/', '/merken/zonneplan/', '/over/', '/privacy/', '/thuisaccu-keuzehulp/', '/thuisaccu-kosten/']);
 // 5-12-2026: energiecontract-kaarten op gids en blog dynamisch contract (alleen in builds vanaf 5-12).
-export const ENERGIE5_DATUM = '2026-12-05';
+export const ENERGIE5_DATUM = '2026-12-06';
 export const ENERGIE5_PADEN_TEST = new Set(['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);
 export const energie5 = (pad) => ENERGIE5_PADEN_TEST.has(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ENERGIE5_DATUM;
 // 6-12 (SEO/AEO-ronde): offerteblok onder de lead op kosten, terugverdientijd en saldering (bodywijziging).
