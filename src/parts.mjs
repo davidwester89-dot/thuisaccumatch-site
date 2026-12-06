@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { MERKEN, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, score, waardeTekst } from './lib/checklist.js';
 import { BRON } from './lib/kosten.js';
@@ -7,7 +8,7 @@ import { logoImg } from './lib/logos.js';
 export { logoImg };
 export const M = MERKEN;
 export const DATE = '2026-10-18';
-export const by = (d = DATE) => `<p class="src">Door ${SITE.owner} · ${fmtDate(d)}</p>`;
+export const by = (d = DATE) => `<p class="src">Door ${AUTEUR} · ${fmtDate(d)}</p>`;
 export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
@@ -77,4 +78,4 @@ export function matrix(ids) {
   return `<p class="scrollhint mx">Veeg opzij voor alle kolommen →</p><div class="table-wrap"><table class="data matrix stack" id="matrix"><caption class="sr-only">Alle merken naast elkaar: checklist</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site, het datasheet of het garantiedocument van het merk, met link naar de bron. Stroomprijzen komen van het CBS, regels over salderen van de Rijksoverheid en de ACM.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>De keuzehulp is eerlijk.</strong> In overzichten staan partners bovenaan, met de tag Partner. Daarna meeste checklistpunten die het merk noemt, dan naam (A-Z). In het advies van de keuzehulp tellen partnerlinks en offertepartners nooit mee.</li></ol><p class="src">Door ${SITE.owner} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
+export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site, het datasheet of het garantiedocument van het merk, met link naar de bron. Stroomprijzen komen van het CBS, regels over salderen van de Rijksoverheid en de ACM.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>De keuzehulp is eerlijk.</strong> In overzichten staan partners bovenaan, met de tag Partner. Daarna meeste checklistpunten die het merk noemt, dan naam (A-Z). In het advies van de keuzehulp tellen partnerlinks en offertepartners nooit mee.</li></ol><p class="src">Door ${AUTEUR} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;

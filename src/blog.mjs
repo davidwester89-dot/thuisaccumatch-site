@@ -2,6 +2,7 @@
 // Extra tokens in de markdown: {{knop:<merk-id>}} op een eigen regel = knop naar de aanbieder (partnerlink zodra goedgekeurd,
 // via partnerlinks.js; heeft nooit invloed op de volgorde). {{redactie:<id>:<pos>|<tekst>}} = redactionele partnerlink; {{partnernoot}} op een eigen regel = de partnerzin. Scores tonen we niet meer (29-10-2026); een {{score:...}}-token geeft een buildfout.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
@@ -79,7 +80,7 @@ export function postPage(post, all) {
   const og = `blog-${post.slug}`;
   const body = `
 <article class="article">
-<h1>${esc(post.title)}</h1><p class="src">Door ${SITE.owner} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
+<h1>${esc(post.title)}</h1><p class="src">Door ${AUTEUR} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
 ${post.image ? heroHtml(post.image) : ''}
 ${post.html}
 ${leadCta('vast', `blog_${post.slug.replace(/-/g, '_')}_slot`)}

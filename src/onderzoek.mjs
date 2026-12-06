@@ -48,6 +48,6 @@ export const onderzoek = {
 <li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" rel="noopener">Rijksoverheid: einde salderen per 1 januari 2027</a>.</li>
 <li>De oorspronkelijke <a href="/blog/thuisbatterij-dynamisch-contract/">toelichting op het dynamische contract</a> bevat de context bij het onderzoek.</li></ul>
 <h2>Citeer dit onderzoek</h2>
-<blockquote>Redactie ThuisaccuMatch, “Thuisbatterij en dynamisch contract: 291 dagen uit 2026”. Meetperiode 1 januari–18 oktober 2026; controle 10 november 2026 (CET). Historische modelberekening, geen praktijktest. Vaste bron: <a href="${ONDERZOEK_URL}">${ONDERZOEK_URL}</a>.</blockquote>
+<blockquote>ThuisaccuMatch, “Thuisbatterij en dynamisch contract: 291 dagen uit 2026”. Meetperiode 1 januari–18 oktober 2026; controle 10 november 2026 (CET). Historische modelberekening, geen praktijktest. Vaste bron: <a href="${ONDERZOEK_URL}">${ONDERZOEK_URL}</a>.</blockquote>
 <p>Versie: brondata bevroren; controlesommen bij de downloads. Een volgende editie wordt afzonderlijk gedateerd. Er zijn op deze datapagina geen partnerlinks of commerciële aanbevelingen.</p></article>`,
 };
