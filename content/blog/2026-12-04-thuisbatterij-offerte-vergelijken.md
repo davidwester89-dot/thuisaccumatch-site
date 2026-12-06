@@ -3,7 +3,7 @@ title: Thuisbatterij offerte vergelijken: 8 punten om op te letten
 seo_title: Thuisbatterij offerte vergelijken: 8 punten om op te letten
 description: Twee offertes voor een thuisbatterij naast elkaar? Op deze 8 punten zie je welke echt goedkoper en veiliger is: capaciteit, btw, omvormer en garantie.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/, /capaciteit-thuisaccu-berekenen/
 sources:

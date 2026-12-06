@@ -3,7 +3,7 @@ title: Zonnestroom zelf gebruiken na 2027: 5 stappen
 seo_title: Zonnestroom zelf gebruiken na 2027: 5 stappen
 description: Na het einde van salderen is zonnestroom zelf gebruiken veel meer waard dan terugleveren. Zo verhoog je je eigen verbruik in 5 stappen.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /einde-salderen-berekenen/, /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/
 sources:

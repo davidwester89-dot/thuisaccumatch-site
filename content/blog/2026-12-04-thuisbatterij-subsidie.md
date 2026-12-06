@@ -3,7 +3,7 @@ title: Subsidie op een thuisbatterij in 2026: wat kan wel en wat niet
 seo_title: Subsidie thuisbatterij 2026: gemeente, lening en btw
 description: Subsidie op een thuisbatterij in 2026? Geen rijkssubsidie, wel soms een gemeentelijke regeling, een 0%-lening via het Warmtefonds of de btw terug.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/, /capaciteit-thuisaccu-berekenen/
 sources:

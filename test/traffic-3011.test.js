@@ -46,7 +46,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), tb('/thuisaccu-keuzehulp/') ? TB_DATUM : OFFERTE_DATUM); // HomeWizard-prijs 3-12
   assert.equal(keuze.ld.join(','), tb('/thuisaccu-keuzehulp/') ? TB_DATUM : OFFERTE_DATUM);
-  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-04'); // Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
+  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), '2026-12-06'); // offerteblok korte route 6-12; Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
   assert.equal(sm.get('/'), tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
   assert.equal(sm.get('/blog/'), tb('/blog/') ? TB_DATUM : hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), tb('/gidsen/') ? TB_DATUM : '2026-12-03', 'gidsen: HomeWizard-prijs 3-12');

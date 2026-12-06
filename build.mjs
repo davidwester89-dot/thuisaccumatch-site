@@ -34,7 +34,7 @@ const homeUpd = [...TB_HOME, DEEPLINK_UPD, DR_UPD, P.SCORE_WEG, P.ANKER_UPD, OND
 const homeBody = P.home.body.replace('{{latest}}', latestHtml(posts)).replace(`bijgewerkt op <time datetime="${P.SCORE_WEG}">${fmtDate(P.SCORE_WEG)}</time>`, `bijgewerkt op <time datetime="${homeUpd}">${fmtDate(homeUpd)}</time>`);
 const home = { ...P.home, body: homeBody, lastmod: homeUpd, schema: P.home.schema.map((x) => ('dateModified' in x ? { ...x, dateModified: homeUpd } : x)) };
 // 4-12-2026: offerteformulier (Slimster, HomeBattery) actief: offerteblok op merken van vaste accu's en kosten, privacy/over-tekst, keuzehulp-data.
-const OFFERTE_DATUM = '2026-12-04';
+const OFFERTE_DATUM = '2026-12-06'; // 6-12: offerteblok korte route (was 4-12: formulier actief)
 // 5-12-2026: energiecontract-kaarten (energiedirect, Essent, Frank Energie) op gids en blog dynamisch contract (L7).
 export const ENERGIE5_UPD = '2026-12-06';
 export const ENERGIE5_PADEN = new Set(['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/']);

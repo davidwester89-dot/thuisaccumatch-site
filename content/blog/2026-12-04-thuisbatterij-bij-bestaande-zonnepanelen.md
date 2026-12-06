@@ -3,7 +3,7 @@ title: Thuisbatterij bij bestaande zonnepanelen: AC of DC?
 seo_title: Thuisbatterij bij bestaande zonnepanelen: AC of DC?
 description: Al zonnepanelen en nu een thuisbatterij erbij? Zo zie je of hij op je huidige omvormer past en wanneer een hybride omvormer zin heeft.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /vergelijken/, /capaciteit-thuisaccu-berekenen/
 sources:

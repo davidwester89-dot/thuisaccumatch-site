@@ -3,7 +3,7 @@ title: Thuisbatterij laten installeren: kosten, plek en meterkast
 seo_title: Thuisbatterij laten installeren: kosten, plek en meterkast
 description: Wat kost het om een thuisbatterij te laten installeren, waar hangt hij het veiligst en moet je meterkast mee? Alles wat de installateur doet, op een rij.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/
 sources:

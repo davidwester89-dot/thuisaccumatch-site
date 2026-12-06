@@ -63,7 +63,7 @@ export const SALDEREN6_DATUM = '2026-12-04';
 export const salderen6InBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= SALDEREN6_DATUM;
 export const hubDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : vorige;
 // 4-12-2026: offerteformulier Slimster actief (build.mjs OFFERTE_PADEN).
-export const OFFERTE_DATUM = '2026-12-04';
+export const OFFERTE_DATUM = '2026-12-06'; // 6-12 offerteblok korte route
 export const OFFERTE_PADEN_TEST = new Set(['/thuisaccu-veiligheid/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-met-noodstroom/', '/blog/thuisbatterij-zonder-zonnepanelen/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/', '/merken/byd/', '/merken/huawei/', '/merken/sessy/', '/merken/solaredge/', '/merken/zonneplan/', '/over/', '/privacy/', '/thuisaccu-keuzehulp/', '/thuisaccu-kosten/']);
 // 5-12-2026: energiecontract-kaarten op gids en blog dynamisch contract (alleen in builds vanaf 5-12).
 export const ENERGIE5_DATUM = '2026-12-06';

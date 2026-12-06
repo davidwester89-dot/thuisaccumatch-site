@@ -3,7 +3,7 @@ title: Thuisbatterij en warmtepomp: hoe goed past het?
 seo_title: Thuisbatterij en warmtepomp: hoe goed past het?
 description: Een warmtepomp verbruikt vooral in de winter, zonnepanelen leveren vooral in de zomer. Wat een thuisbatterij dan doet en wanneer het loont.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/
 sources:
