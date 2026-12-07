@@ -30,7 +30,7 @@ function antwoorden() {
 function offerte(type) {
   const c = categorieVan(type);
   if (!c || !ROUTING[c]) return '';
-  return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Offertes aanvragen</a></p>`;
+  return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Ontvang offerte</a></p>`;
 }
 
 function toon(a, scroll) {

@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
-import { STIJL_PADEN, NEXTENERGY_PADEN, NEXTENERGY_DATUM, DAISYCON_PADEN, DAISYCON_DATUM, TRAFFIC_PADEN, TRAFFIC_DATUM, G3_PADEN_TEST, AMAZON_PADEN_TEST, NOOT_PADEN_TEST, tb, TB_DATUM, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { STIJL_PADEN, NEXTENERGY_PADEN, NEXTENERGY_DATUM, DAISYCON_PADEN, DAISYCON_DATUM, TRAFFIC_PADEN, TRAFFIC_DATUM, G3_PADEN_TEST, AMAZON_PADEN_TEST, NOOT_PADEN_TEST, tb, TB_DATUM, AUTEUR_TEST, zendure7, ZENDURE_DATUM } from './nuchter-datums-helper.mjs';
 test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsluitend op de vastgelegde pagina’s', () => {
   const out = 'dist';
   const sitemap = readSitemap(out);
   for (const pad of STIJL_PADEN) {
-    const verwacht = AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : tb(pad) ? TB_DATUM : energie5(pad) ? ENERGIE5_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
+    const verwacht = zendure7(pad) ? ZENDURE_DATUM /* keuzehulp-knop 7-12 */ : AUTEUR_TEST.has(pad) ? '2026-12-06' /* auteursnamen 6-12 */ : tb(pad) ? TB_DATUM : energie5(pad) ? ENERGIE5_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT_PADEN_TEST.has(pad) ? '2026-12-03' : AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : '2026-11-24';
     const file = pad.endsWith('.html') ? out + pad : out + pad + 'index.html';
     const fields = dateFields(readFileSync(file, 'utf8'));
     assert.equal(fields.visible, verwacht, pad + ': zichtbaar');
@@ -18,7 +18,7 @@ test('stijlrelease 24-11: exacte bijgewerkt-/lastmod-/dateModified-datums, uitsl
 
 import { nuchterDatum } from '../src/nuchter-datums.mjs';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, energie5, ENERGIE5_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+const od = (pad, d) => (zendure7(pad) ? ZENDURE_DATUM : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 test('stijl-datumvloer regresseert een latere inhoudelijke paginadatum niet', () => {
   const pad = [...STIJL_PADEN][0];
   const p = nuchterDatum({ path: pad, updated: '2027-01-02', lastmod: '2027-01-02', body: '<p>Updated <time datetime="2027-01-02">2 January 2027</time></p>', schema: [{ dateModified: '2027-01-02' }] });
