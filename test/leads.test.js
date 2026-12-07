@@ -53,7 +53,7 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
     for (const k of ['maatregel', 'postcode', 'panelen', 'verbruik', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
     assert.match(o, /<input type="hidden" name="maatregel" value="thuisaccu">/);
     assert.ok(o.indexOf('class="toestemming"') < o.indexOf('<h2>Zo werkt het</h2>'));
-  assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): Slimster vraagt zelf om akkoord");
+  assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): aanvraag en privacy regelt Slimster in het eigen formulier");
     assert.doesNotMatch(o, /type="email"|type="tel"/);
     for (const c of Object.keys(CATEGORIEEN)) assert.match(o, new RegExp(`value="${c}"`));
     assert.match(readFileSync('dist/thuisaccu-kosten/index.html', 'utf8'), /class="leadcta"[\s\S]*data-lead="thuisaccu"/);
