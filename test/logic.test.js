@@ -84,6 +84,7 @@ test('partnerlinks: Anker SOLIX en HomeWizard; gevuld = sponsored nofollow, geen
     frankenergie: 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract',
     energiedirect: 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
     essent: 'https://lt45.net/c/?si=9787&li=1437653&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
+    zendure: 'https://glp8.net/c/?si=20779&li=1881195&wi=439450&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus',
   });
   for (const id of IDS) {
     const o = uitgaand(id);

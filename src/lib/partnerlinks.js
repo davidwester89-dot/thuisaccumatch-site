@@ -13,7 +13,25 @@ export const PARTNERLINKS = {
   energiedirect: 'https://lt45.net/c/?si=924&li=55221&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch', // alleen in context dynamisch contract
   // Daisycon 9787, media TAM 439450 (goedgekeurd, 5-12-2026). Deeplink naar dynamisch contract. Geen merk in de vergelijking.
   essent: 'https://lt45.net/c/?si=9787&li=1437653&wi=439450&ws=&dl=energie%2Fenergiecontract%2Fdynamisch',
+  // Daisycon 20779 (Zendure NL), media TAM 439450, deeplink getest 7-12-2026. Productpartner: geen merk in de vergelijking.
+  zendure: 'https://glp8.net/c/?si=20779&li=1881195&wi=439450&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus', // SolarFlow 2400 AC+
 };
+
+/** Productpartners: partner met een productpagina, maar (nog) geen merk in de vergelijking of keuzehulp. */
+export const PRODUCT_PARTNERS = {
+  zendure: { naam: 'Zendure', product: 'Zendure SolarFlow 2400 AC+', usp: 'Stekkerbatterij van 2,4 kWh, uit te breiden tot 16,8 kWh. Werkt met je bestaande zonnepanelen.' },
+};
+/** Knop naar de productpagina van een productpartner (rel sponsored, geen zichtbaar label). */
+export function productKnop(id, pos, tekst, cls = 'btn') {
+  const href = PARTNERLINKS[id];
+  if (!href || !PRODUCT_PARTNERS[id]) throw new Error('Geen productpartner ' + id);
+  return `<a class="${cls}" href="${href}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">${tekst || 'Bekijk de ' + PRODUCT_PARTNERS[id].product}</a>`;
+}
+/** Productkaart: één knop (productnaam, met merklogo) + partnertag + korte omschrijving eronder. */
+export function productKaart(id, pos, ptag = '') {
+  const p = PRODUCT_PARTNERS[id];
+  return `<div class="out ekaarten"><div class="ekaart">${productKnop(id, pos, 'Bekijk de ' + p.product, 'btn sm')}<p class="ekaart-usp">${p.usp}${ptag}</p></div></div>`;
+}
 
 /** Uitgaande link: partnerlink (rel sponsored nofollow, zonder zichtbaar label) als die er is, anders de officiële site. */
 export function uitgaand(id, partnerlinks = PARTNERLINKS) {

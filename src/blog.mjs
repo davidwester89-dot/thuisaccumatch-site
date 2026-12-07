@@ -6,7 +6,7 @@ import { AUTEUR } from './auteurs.mjs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
-import { knop, redactiePartner, NOOT_HTML, amazonBlok, energieKaarten } from './lib/partnerlinks.js';
+import { knop, redactiePartner, NOOT_HTML, amazonBlok, energieKaarten, PRODUCT_PARTNERS, productKnop, productKaart } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
 import { faqHtml, matchCta, PTAG } from './parts.mjs';
 import { leadCta } from './offerte.mjs';
@@ -42,8 +42,9 @@ function howtoSteps(md, kop) {
 function tokens(html, slug) {
   let n = 0;
   return html
-    .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
+    .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (PRODUCT_PARTNERS[id] && !PLATFORMS[id]) return `<div class="out">${productKnop(id, `blog_${++n}`)}</div>`; if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
     .replace(/\{\{redactie:([a-z]+):([a-z0-9_]+)\|([^}]+)\}\}/g, (_, id, pos, tekst) => redactiePartner(id, pos, tekst))
+    .replace(/<p>\{\{productkaart:([a-z]+)\}\}<\/p>/g, (_, id) => productKaart(id, `blog_${++n}`, PTAG)) // {{productkaart:<id>}} op een eigen regel = kaart productpartner
     .replace(/<p>\{\{partnernoot\}\}<\/p>/g, () => NOOT_HTML)
     .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG) + NOOT_HTML) // {{energiekaarten}} op een eigen regel = kaarten dynamisch contract
     .replace(/<p>\{\{offerte\}\}<\/p>/g, () => leadCta('vast', `blog_${slug.replace(/-/g, '_')}`)) // {{offerte}} op een eigen regel = offerteblok (leeg zolang er geen offertepartner actief is)
@@ -86,8 +87,8 @@ ${post.html}
 ${leadCta('vast', `blog_${post.slug.replace(/-/g, '_')}_slot`)}
 ${faqBlock(post)}
 ${post.tools.length ? `<aside class="cta"><h2>Vergelijk het zelf</h2><ul>${post.tools.map((t) => `<li><a href="${t}">${esc(TOOLNAMES[t] || t)} →</a></li>`).join('')}</ul></aside>` : ''}
-<h2>Bronnen</h2>
-<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
+${post.sources.length ? `<h2>Bronnen</h2>
+<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>` : ''}
 </article>
 ${others.length ? `<h2>Meer op de blog</h2><div class="grid cards two">${others.map((x) => `<a class="card" href="${x.path}"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></a>`).join('')}</div>` : ''}`;
   return {
