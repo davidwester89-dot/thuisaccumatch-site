@@ -44,8 +44,8 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.match(vs, /data-cta="match"/);
   assert.match(vs, /(Thuisaccu’s|Thuisbatterijen) vergelijken: 7 merken op checklist en prijs/);
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
-  assert.equal(sm.get('/thuisaccu-keuzehulp/'), tb('/thuisaccu-keuzehulp/') ? TB_DATUM : OFFERTE_DATUM); // HomeWizard-prijs 3-12
-  assert.equal(keuze.ld.join(','), tb('/thuisaccu-keuzehulp/') ? TB_DATUM : OFFERTE_DATUM);
+  assert.equal(sm.get('/thuisaccu-keuzehulp/'), datumVan('/thuisaccu-keuzehulp/')); // HomeWizard-prijs 3-12
+  assert.equal(keuze.ld.join(','), datumVan('/thuisaccu-keuzehulp/'));
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), zendure7('/blog/thuisbatterij-5-kwh/') ? ZENDURE_DATUM : '2026-12-06'); // Zendure-inlink 7-12; // offerteblok korte route 6-12; Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
   assert.equal(sm.get('/'), zendureHub() ? ZENDURE_DATUM : tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
   assert.equal(sm.get('/blog/'), zendureHub() ? ZENDURE_DATUM : tb('/blog/') ? TB_DATUM : hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');
