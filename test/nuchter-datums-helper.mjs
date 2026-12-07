@@ -61,7 +61,7 @@ export const NOOT_PADEN_TEST = new Set(['/blog/thuisbatterij-10-kwh/', '/blog/th
 // 4-12: zes nieuwe blogs over het einde van salderen. Alleen als ze in de build zitten (BUILD_DATE ≥ 4-12) tillen /blog/ en de home (nieuwste posts) mee.
 export const SALDEREN6_DATUM = '2026-12-04';
 export const salderen6InBuild = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= SALDEREN6_DATUM;
-export const hubDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : vorige;
+export const hubDatum = (pad, vorige) => (pad === '/' || pad === '/blog/') && zendureHub() ? ZENDURE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : vorige;
 // 4-12-2026: offerteformulier Slimster actief (build.mjs OFFERTE_PADEN).
 export const OFFERTE_DATUM = '2026-12-06'; // 6-12 offerteblok korte route
 export const OFFERTE_PADEN_TEST = new Set(['/thuisaccu-veiligheid/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-met-noodstroom/', '/blog/thuisbatterij-zonder-zonnepanelen/', '/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/', '/merken/byd/', '/merken/huawei/', '/merken/sessy/', '/merken/solaredge/', '/merken/zonneplan/', '/over/', '/privacy/', '/thuisaccu-keuzehulp/', '/thuisaccu-kosten/']);
@@ -78,7 +78,12 @@ export const TB_PADEN_TEST = new Set(['/', '/thuisaccu-kosten/', '/vergelijken/'
 export const tb = (pad) => TB_PADEN_TEST.has(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TB_DATUM;
 // Auteursnamen 6-12 (Dave): geen 'Redactie' meer; bodywijziging op deze pagina's.
 export const AUTEUR_TEST = new Set(['/onderzoek/thuisbatterij-dynamisch-contract-2026/']);
-export const revisieDatum = (pad, vorige) => AUTEUR_TEST.has(pad) ? '2026-12-06' : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : energie5(pad) ? ENERGIE5_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+// 7-12-2026: Zendure-blog (nieuwste post: home + bloghub) en inlink op 5 kWh (alleen in builds vanaf 7-12).
+export const ZENDURE_DATUM = '2026-12-07';
+export const ZENDURE_PADEN_TEST = new Set(['/blog/thuisbatterij-5-kwh/']);
+export const zendureHub = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ZENDURE_DATUM;
+export const zendure7 = (pad) => ZENDURE_PADEN_TEST.has(pad) && zendureHub();
+export const revisieDatum = (pad, vorige) => zendure7(pad) || ((pad === '/' || pad === '/blog/') && zendureHub()) ? ZENDURE_DATUM : AUTEUR_TEST.has(pad) ? '2026-12-06' : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : energie5(pad) ? ENERGIE5_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : (pad === '/' || pad === '/blog/') && salderen6InBuild() ? SALDEREN6_DATUM : NOOT_PADEN_TEST.has(pad) || pad === '/' ? '2026-12-03' : DR_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) || G3_PADEN_TEST.has(pad) ? '2026-12-02' : PICTO_PADEN.has(pad) ? PICTO_DATUM : STIJLFIX_PADEN.has(pad) ? STIJLFIX_DATUM : TRAFFIC_PADEN.has(pad) ? TRAFFIC_DATUM : DAISYCON_PADEN.has(pad) ? DAISYCON_DATUM : NEXTENERGY_PADEN.has(pad) ? NEXTENERGY_DATUM : VIJF_KWH_PADEN.has(pad) && vijfKwhInBuild() ? VIJF_KWH_DATUM : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
 
 // Exacte tekstregels van de stijlronde; operatoren, getallen en alle andere bytes blijven onder de regressiecheck.
 const STIJL_REGELS = new Map([

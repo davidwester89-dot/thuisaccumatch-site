@@ -65,7 +65,7 @@ Milieu Centraal is kritisch over stekkerbatterijen. Er kan stroom van twee kante
 
 **Vast aangesloten.** De Sessy van 5 kWh laadt met 2,2 kW en ontlaadt met 1,7 kW. Hij heeft een eigen omvormer en werkt naast 1-fase- en 3-fase-omvormers. Een Huawei LUNA2000-S1 met één module van 5 kWh laadt en ontlaadt met 3,5 kW.
 
-Alle verschillen op een rij lees je bij [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/).
+Alle verschillen op een rij lees je bij [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/). Uitbreidbaar met stekker: [Zendure SolarFlow 2400 AC+](/blog/zendure-solarflow-2400-ac-plus/).
 
 ## Opbrengst na het einde van salderen
 
