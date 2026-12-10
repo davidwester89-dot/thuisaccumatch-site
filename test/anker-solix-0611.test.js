@@ -34,7 +34,7 @@ test('Anker SOLIX: merkpagina, bronnen ankersolix.com, partnerlink sjv.io', () =
     const t = read(f);
     if (/AgOYVR|sjv\.io/i.test(t)) {
       // Wk47: de 5 kWh-post heeft de bestaande Anker-knop ({{knop:anker}}) in de modellensectie (briefing: alleen bestaande Anker SOLIX-link).
-      assert.ok(f.includes('merken/anker-solix') || f.endsWith('merken/index.html') || f === 'dist/index.html' || f.endsWith('blog/thuisbatterij-5-kwh/index.html'), `sjv.io/AgOYVR alleen Anker-CTA: ${f}`);
+      assert.ok(f.includes('merken/anker-solix') || f.endsWith('merken/index.html') || f === 'dist/index.html' || f.endsWith('blog/thuisbatterij-5-kwh/index.html') || f.endsWith('blog/anker-solix-solarbank-3-pro/index.html') /* Anker-blog 10-12 */, `sjv.io/AgOYVR alleen Anker-CTA: ${f}`);
     }
     if (/impact\.com/i.test(t)) assert.ok(f.includes('/privacy/'), `impact.com alleen privacy: ${f}`);
   }

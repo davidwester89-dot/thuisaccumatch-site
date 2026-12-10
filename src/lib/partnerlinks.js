@@ -20,6 +20,8 @@ export const PARTNERLINKS = {
 /** Productpartners: partner met een productpagina, maar (nog) geen merk in de vergelijking of keuzehulp. */
 export const PRODUCT_PARTNERS = {
   zendure: { naam: 'Zendure', product: 'Zendure SolarFlow 2400 AC+', usp: 'Stekkerbatterij van 2,4 kWh, uit te breiden tot 16,8 kWh. Werkt met je bestaande zonnepanelen.' },
+  // 10-12-2026: alleen voor de productkaart in het Anker-blog; Anker blijft gewoon merk in vergelijking en keuzehulp.
+  anker: { naam: 'Anker SOLIX', product: 'Anker SOLIX Solarbank 3 E2700 Pro', usp: 'Stekkerbatterij van 2,7 kWh, uit te breiden tot ruim 16 kWh. Zonnepanelen direct aansluiten kan.' },
 };
 /** Knop naar de productpagina van een productpartner (rel sponsored, geen zichtbaar label). */
 export function productKnop(id, pos, tekst, cls = 'btn') {

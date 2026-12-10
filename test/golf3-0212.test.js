@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { hubDatum, tb, TB_DATUM, zendureHub, ZENDURE_DATUM } from './nuchter-datums-helper.mjs';
+import { hubDatum, tb, TB_DATUM, zendureHub, ZENDURE_DATUM, anker10Hub, ANKER10_DATUM } from './nuchter-datums-helper.mjs';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
 const od = (pad, d) => (AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 const read = (p) => readFileSync(p, 'utf8');
@@ -30,5 +30,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Deze leveranciers bieden een dynamisch stroomcontract/g) || []).length, 1, p); // 5-12: kaarten i.p.v. voorbeeldzin
   }
-  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${(p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
+  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${(p === '/' || p === '/blog/') && anker10Hub() ? ANKER10_DATUM : (p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
 });
