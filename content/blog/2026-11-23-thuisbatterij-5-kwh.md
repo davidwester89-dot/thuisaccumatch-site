@@ -45,7 +45,7 @@ Verbruik je flink meer, bijvoorbeeld door een warmtepomp of een elektrische auto
 Twee merken zetten een prijs voor rond 5 kWh op hun site. Let op wat er in die prijs zit.
 
 - **Sessy 5 kWh: € 3.550.** Adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN1010 kun je Sessy zelf installeren, anders via een installatiepartner.
-- **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.095 = € 2.190. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact.
+- **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.095 = € 2.190. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact. Meer in [HomeWizard Plug-In Battery](/blog/homewizard-plug-in-battery/).
 
 Anker SOLIX vraagt € 1.299 voor de Solarbank 3 E2700 Pro van 2,688 kWh, nu € 1.199. Een set met één extra batterij, samen 5,4 kWh, kost € 1.999. Prijzen en sets lees je in [Anker SOLIX Solarbank 3 E2700 Pro](/blog/anker-solix-solarbank-3-pro/).
 
