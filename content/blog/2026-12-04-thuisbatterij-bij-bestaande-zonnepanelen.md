@@ -3,7 +3,7 @@ title: Thuisbatterij bij bestaande zonnepanelen: AC of DC?
 seo_title: Thuisbatterij bij bestaande zonnepanelen: AC of DC?
 description: Al zonnepanelen en nu een thuisbatterij erbij? Zo zie je of hij op je huidige omvormer past en wanneer een hybride omvormer zin heeft.
 date: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-11
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /vergelijken/, /capaciteit-thuisaccu-berekenen/
 sources:
@@ -37,6 +37,8 @@ Zonnepanelen maken gelijkstroom (DC). Je omvormer maakt daar wisselstroom (AC) v
 | Weinig overschot of klein budget | Stekkerbatterij | HomeWizard Plug-In Battery, 2,7 kWh |
 | Omvormer aan vervanging toe | Hybride omvormer + DC-batterij | SolarEdge Home Battery met Home Hub-omvormer |
 | Nieuwe panelen en batterij tegelijk | Hybride systeem van één merk | SolarEdge, Huawei |
+
+{{amazon:B0F66YQJGW,B0D1CSMQ67}}
 
 ## Wanneer is een nieuwe omvormer slim?
 
