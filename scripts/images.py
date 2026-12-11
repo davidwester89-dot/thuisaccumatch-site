@@ -39,6 +39,7 @@ cards={
  'blog-thuisbatterij-laten-installeren':('Thuisbatterij laten installeren','Kosten, plek en meterkast'),
  'blog-thuisbatterij-bij-bestaande-zonnepanelen':('Thuisbatterij bij bestaande panelen','AC of DC, en je omvormer'),
  'blog-thuisbatterij-15-kwh':('Thuisbatterij 15 kWh','Prijs, merken en voor wie hij past'),
+ 'blog-homewizard-plug-in-battery':('HomeWizard Plug-In Battery','Prijs, aantal en voor wie'),
  'blog-anker-solix-solarbank-3-pro':('Anker SOLIX Solarbank 3 Pro','Prijs, sets en voor wie'),
  'blog-zendure-solarflow-2400-ac-plus':('Zendure SolarFlow 2400 AC+','Prijs, uitbreiden en voor wie'),
  'blog-thuisbatterij-subsidie':('Subsidie op een thuisbatterij','Gemeente, lening en btw in 2026'),
