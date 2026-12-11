@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { hubDatum, tb, TB_DATUM, zendure7, zendureHub, ZENDURE_DATUM, anker10, anker10Hub, ANKER10_DATUM } from './nuchter-datums-helper.mjs';
+import { hubDatum, tb, TB_DATUM, zendure7, zendureHub, ZENDURE_DATUM, anker10, anker10Hub, ANKER10_DATUM, hw11, hw11Hub, HW11_DATUM } from './nuchter-datums-helper.mjs';
 import { dateFields, readSitemap } from '../scripts/l7check.mjs';
 import { wordCount } from '../src/markdown.mjs';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
@@ -17,7 +17,7 @@ const DATUM = '2026-11-30';
 const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
 const NOOT = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/anker-solix/', '/merken/homewizard/', '/thuisaccu-dynamisch-energiecontract/', '/merken/']); // partnerzin kort, live 3-12
 const HW = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/', '/thuisaccu-keuzehulp/', '/gidsen/']); // HomeWizard € 1.095 (webshop), 3-12
-const datumVan = (pad) => anker10(pad) ? ANKER10_DATUM : zendure7(pad) ? ZENDURE_DATUM : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
+const datumVan = (pad) => hw11(pad) ? HW11_DATUM : anker10(pad) ? ANKER10_DATUM : zendure7(pad) ? ZENDURE_DATUM : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });
@@ -46,9 +46,9 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   const keuze = dateFields(readFileSync('dist/thuisaccu-keuzehulp/index.html', 'utf8'));
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), datumVan('/thuisaccu-keuzehulp/')); // HomeWizard-prijs 3-12
   assert.equal(keuze.ld.join(','), datumVan('/thuisaccu-keuzehulp/'));
-  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), anker10('/blog/thuisbatterij-5-kwh/') ? ANKER10_DATUM : zendure7('/blog/thuisbatterij-5-kwh/') ? ZENDURE_DATUM : '2026-12-06'); // Zendure-inlink 7-12; // offerteblok korte route 6-12; Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
-  assert.equal(sm.get('/'), anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
-  assert.equal(sm.get('/blog/'), anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/blog/') ? TB_DATUM : hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');
+  assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), hw11('/blog/thuisbatterij-5-kwh/') ? HW11_DATUM : anker10('/blog/thuisbatterij-5-kwh/') ? ANKER10_DATUM : zendure7('/blog/thuisbatterij-5-kwh/') ? ZENDURE_DATUM : '2026-12-06'); // Zendure-inlink 7-12; // offerteblok korte route 6-12; Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
+  assert.equal(sm.get('/'), hw11Hub() ? HW11_DATUM : anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
+  assert.equal(sm.get('/blog/'), hw11Hub() ? HW11_DATUM : anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/blog/') ? TB_DATUM : hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), tb('/gidsen/') ? TB_DATUM : '2026-12-03', 'gidsen: HomeWizard-prijs 3-12');
 });
 
