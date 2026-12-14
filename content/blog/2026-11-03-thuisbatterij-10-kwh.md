@@ -40,7 +40,7 @@ Ligt je verbruik lager, dan is 10 kWh waarschijnlijk meer dan je 's avonds en 's
 
 Alleen Sessy, Zonneplan en HomeWizard zetten een prijs op hun site. Let goed op wat er in die prijs zit, want dat verschilt per merk.
 
-- **Sessy 10 kWh: € 5.500.** Dit is een adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN1010 kun je Sessy zelf installeren, anders via een installatiepartner.
+- **Sessy 10 kWh: € 5.500.** Dit is een adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN 1010 kun je Sessy zelf installeren, anders via een installatiepartner.
 - **Zonneplan 10 kWh: € 4.690.** Inclusief installatie, maar Zonneplan noemt alleen de prijs na teruggave van de btw. Een prijs inclusief btw staat niet op de site. Of jij de btw terugkrijgt, hangt af van voorwaarden, zie [btw op een thuisaccu](/btw-thuisaccu/).
 - **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Zonder installatiekosten, want je steekt hem in het stopcontact. Je hebt wel een P1 Meter nodig (€ 24,95).
 
