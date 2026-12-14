@@ -1,5 +1,5 @@
 ---
-title: HomeWizard Plug-In Battery: prijs, hoeveel heb je nodig en voor wie
+title: HomeWizard Plug-In Battery: prijs, hoeveel heb je er nodig en voor wie
 seo_title: HomeWizard Plug-In Battery: prijs en hoeveel je nodig hebt
 description: Wat kost de HomeWizard Plug-In Battery en hoeveel heb je er nodig? Opslag per batterij, 800 watt, uitbreiden tot 10,8 kWh en wat je nodig hebt.
 date: 2026-12-11
