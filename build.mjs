@@ -52,7 +52,7 @@ export const HW11_PADEN = new Set(['/', '/blog/', '/blog/thuisbatterij-5-kwh/'])
 const HW11_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= HW11_UPD;
 // 14-12-2026: taalronde (NEN 1010, "het seizoen") in de 5 en 10 kWh-blogs; bodywijziging, geen hubs.
 export const TAAL14_UPD = '2026-12-14';
-export const TAAL14_PADEN = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/blog/', '/', '/blog/homewizard-plug-in-battery/' /* titel op bloghub en home; H1 "heb je er nodig" (Dave 14-12) */]);
+export const TAAL14_PADEN = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-10-kwh/', '/blog/', '/', '/blog/homewizard-plug-in-battery/' /* titel op bloghub en home; H1 "heb je er nodig" (Dave 14-12) */, '/vergelijken/' /* uitleg- en tellerregel onder merkenfilter weg (Dave 14-12) */]);
 // Home draagt de datum ook in de lopende tekst ('bijgewerkt op <time>'): die tilt mee.
 const taal14Body = (p) => (p.path === '/' && typeof p.body === 'string' ? { ...p, body: p.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, 'bijgewerkt op <time datetime="2026-12-14">14 december 2026</time>') } : p);
 const TAAL14_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL14_UPD;
