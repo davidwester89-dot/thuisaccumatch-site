@@ -3,7 +3,7 @@ title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 seo_title: Thuisbatterij 5 kWh: prijs, stekker of vast en voor wie
 description: Is een thuisbatterij van 5 kWh genoeg? Voor wie die capaciteit past, wat hij kost, stekker of vast aangesloten en wat hij na het einde van salderen doet.
 date: 2026-11-25
-updated: 2026-12-02
+updated: 2026-12-14
 checked: 2026-11-16
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
@@ -44,7 +44,7 @@ Verbruik je flink meer, bijvoorbeeld door een warmtepomp of een elektrische auto
 
 Twee merken zetten een prijs voor rond 5 kWh op hun site. Let op wat er in die prijs zit.
 
-- **Sessy 5 kWh: € 3.550.** Adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN1010 kun je Sessy zelf installeren, anders via een installatiepartner.
+- **Sessy 5 kWh: € 3.550.** Adviesprijs inclusief btw, zonder abonnementskosten. De installatie zit er niet in. Met kennis van NEN 1010 kun je Sessy zelf installeren, anders via een installatiepartner.
 - **HomeWizard: € 1.095 per Plug-In Battery van 2,7 kWh.** Twee batterijen (5,4 kWh) zijn dus 2 × € 1.095 = € 2.190. Je hebt ook een P1 Meter nodig (€ 24,95). Er zijn geen installatiekosten, want je steekt de batterij in een stopcontact. Meer in [HomeWizard Plug-In Battery](/blog/homewizard-plug-in-battery/).
 
 Anker SOLIX vraagt € 1.299 voor de Solarbank 3 E2700 Pro van 2,688 kWh, nu € 1.199. Een set met één extra batterij, samen 5,4 kWh, kost € 1.999. Prijzen en sets lees je in [Anker SOLIX Solarbank 3 E2700 Pro](/blog/anker-solix-solarbank-3-pro/).
@@ -71,7 +71,7 @@ Alle verschillen op een rij lees je bij [stekkerbatterij of vaste thuisaccu](/st
 
 Vanaf 1 januari 2027 mag je opgewekte stroom niet meer wegstrepen tegen je verbruik. Voor teruggeleverde stroom krijg je wel een vergoeding van je energieleverancier. Tot 2030 is die minimaal 50% van het kale leveringstarief, zonder belastingen. Leveranciers mogen ook terugleverkosten rekenen.
 
-Daarmee wordt stroom die je zelf gebruikt meer waard dan stroom die je teruglevert. Een batterij van 5 kWh schuift een deel van je zonnestroom van overdag naar de avond. Hoeveel dat oplevert, hangt af van je seizoen:
+Daarmee wordt stroom die je zelf gebruikt meer waard dan stroom die je teruglevert. Een batterij van 5 kWh schuift een deel van je zonnestroom van overdag naar de avond. Hoeveel dat oplevert, hangt af van het seizoen:
 
 - Op een gemiddelde zomerdag wekken 10 zonnepanelen ongeveer 15 kWh op. Een batterij van 5 kWh is dan snel vol.
 - Op een gemiddelde decemberdag wekken dezelfde panelen 2,5 kWh op. Dan raakt hij niet vol.
