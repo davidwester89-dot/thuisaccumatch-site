@@ -93,7 +93,7 @@ export const hw11Hub = () => (process.env.BUILD_DATE || process.env.PUSH_DATE ||
 export const hw11 = (pad) => (pad === '/' || pad === '/blog/' || pad === '/blog/thuisbatterij-5-kwh/') && hw11Hub();
 // 14-12-2026: taalronde in de 5 en 10 kWh-blogs (alleen in builds vanaf 14-12).
 export const TAAL14_DATUM = '2026-12-14';
-export const taal14 = (pad) => (pad === '/blog/thuisbatterij-5-kwh/' || pad === '/blog/thuisbatterij-10-kwh/' || pad === '/blog/homewizard-plug-in-battery/' || pad === '/blog/' || pad === '/') && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL14_DATUM;
+export const taal14 = (pad) => (pad === '/blog/thuisbatterij-5-kwh/' || pad === '/blog/thuisbatterij-10-kwh/' || pad === '/blog/homewizard-plug-in-battery/' || pad === '/blog/' || pad === '/' || pad === '/vergelijken/') && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL14_DATUM;
 // Nachtrun 11-12 (gemerged na 14-12): Amazon.nl-blok op kosten- en soortgids (build AMZ11_PADEN) en blog bij-bestaande-zonnepanelen (frontmatter).
 export const AMZ11_DATUM = '2026-12-14';
 export const AMZ11_PADEN_TEST = new Set(['/thuisaccu-kosten/', '/stekkerbatterij-of-vaste-thuisaccu/', '/blog/thuisbatterij-bij-bestaande-zonnepanelen/']);
