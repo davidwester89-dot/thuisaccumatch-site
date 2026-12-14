@@ -23,7 +23,9 @@ test('Niet vermeld: één uitleg die klopt met de code', () => {
   for (const p of ['/over/']) assert.match(zichtbaar(read(`dist${p}index.html`)), /levert (het )?geen punt op, net als nee/, p);
   // SC-review f9d7645: onder de filters gaat het om meetellen (vergelijk.js: alleen ja of deels komt door een filter);
   // /over/ noemt ook het soort-filter van de keuzehulp (match.js: metSoort(type), bij noodstroom alleen ja of deels).
-  assert.ok(read('dist/vergelijken/index.html').includes('<p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>'));
+  // Dave 14-12: geen uitlegregel en geen tellerregel onder de merkenfilter; bij 0 merken staat #f-empty.
+  const vg = read('dist/vergelijken/index.html');
+  assert.ok(!vg.includes('telt mee') && !vg.includes('id="f-count"') && vg.includes('id="f-empty"'));
   assert.ok(read('dist/over/index.html').includes('De keuzehulp toont alleen merken van de geadviseerde soort (stekkerbatterij of vaste thuisaccu), in dezelfde volgorde; kies je noodstroom, dan alleen merken die noodstroom zelf noemen (ja of deels).'));
 });
 
