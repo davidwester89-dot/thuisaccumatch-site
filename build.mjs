@@ -58,7 +58,7 @@ const taal14Body = (p) => (p.path === '/' && typeof p.body === 'string' ? { ...p
 const TAAL14_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL14_UPD;
 const ANKER10_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ANKER10_UPD;
 // Nachtrun 11-12 (gemerged na 14-12): Amazon.nl-blok (bestaande, gecontroleerde ASIN's) op kosten- en soortgids. Blog bij-bestaande-zonnepanelen via frontmatter updated.
-export const AMZ11_UPD = '2026-12-14';
+export const AMZ11_UPD = '2026-12-15';
 export const AMZ11_PADEN = new Set(['/thuisaccu-kosten/', '/stekkerbatterij-of-vaste-thuisaccu/']);
 const AMZ11_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= AMZ11_UPD;
 const ZENDURE_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ZENDURE_UPD;
