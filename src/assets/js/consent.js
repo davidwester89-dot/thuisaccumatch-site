@@ -116,9 +116,12 @@ function onKey(e) {
 
 window.addEventListener('resize', () => { if (dialog && !dialog.hidden) root.style.setProperty('--consent-h', `${dialog.offsetHeight}px`); });
 
+// 18-12: op de offertepagina's de cookiebanner niet vanzelf tonen: op mobiel dekte hij een derde van het offerteformulier af.
+// Zonder keuze laadt Google Analytics niet; via de footer blijft de banner te openen.
+const OFFERTE = /^\/offerte\//.test(location.pathname);
 if (consent.enabled) {
   ensureDialog();
-  if (consent.init()) open(false);
+  if (consent.init() && !OFFERTE) open(false);
   else setOpen(false);
   document.addEventListener('keydown', onKey, true);
   // Anonieme klikteller (geen cookies, geen IP, geen ID's; telt ook zonder toestemming).
