@@ -48,7 +48,7 @@ Ook met een stekker geldt: zet hem niet op een groep waar al veel op draait. Een
 
 ## Met een dynamisch contract
 
-De app van Zendure kan laden als stroom goedkoop is en ontladen als hij duur is. Met een dynamisch energiecontract verdien je zo meer dan alleen met je eigen zonnestroom. Vanaf 2027 stopt de salderingsregeling, en dan telt elke kWh die je zelf gebruikt in plaats van terug te leveren. Hoe dat werkt lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
+De app van Zendure kan laden als stroom goedkoop is en ontladen als hij duur is. Met een dynamisch energiecontract verdien je zo meer dan alleen met je eigen zonnestroom. Vanaf 2027 stopt de salderingsregeling, en dan telt elke kWh die je zelf gebruikt in plaats van terug te leveren. Hoe dat werkt, lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
 
 ## Voor wie past hij?
 
