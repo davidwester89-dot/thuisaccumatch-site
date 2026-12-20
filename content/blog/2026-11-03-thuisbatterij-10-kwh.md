@@ -32,7 +32,7 @@ Milieu Centraal geeft een duidelijke richting: kies niet te groot. Een thuisbatt
 Twee merken koppelen hun advies aan je jaarverbruik:
 
 - **Sessy:** per 3.000 tot 4.000 kWh verbruik één Sessy van 5 kWh, vanaf 5.000 kWh verbruik de Sessy van 10 kWh.
-- **HomeWizard:** vier stekkerbatterijen samen (10,8 kWh) noemt HomeWizard de beste keuze bij een jaarlijks verbruik en teruglevering boven 4000 kWh.
+- **HomeWizard:** vier stekkerbatterijen samen (10,8 kWh) noemt HomeWizard de beste keuze bij een jaarlijks verbruik en teruglevering boven 4.000 kWh.
 
 Ligt je verbruik lager, dan is 10 kWh waarschijnlijk meer dan je 's avonds en 's nachts gebruikt. Veel batterijen zijn modulair, schrijft Milieu Centraal, dus je kunt later uitbreiden. Reken je eigen maat uit met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/). Daar vul je je verbruik en je aantal zonnepanelen in.
 
@@ -85,7 +85,7 @@ Wat de verschillen verder zijn, lees je bij [stekkerbatterij of vaste thuisaccu]
 
 Hoe snel een batterij van 10 kWh zich terugbetaalt, hangt af van je verbruik, je zonnepanelen, je energiecontract en de prijs die je betaalt. Milieu Centraal is voorzichtig: een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient met de besparing op je stroomrekening. Dat geldt ook voor grotere batterijen waarmee je op de energiemarkt handelt.
 
-Reken het voor je eigen situatie uit met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Vul daar de prijs in van de batterij die je overweegt. Wat je panelen vanaf 2027 minder opleveren, reken je met de [rekentool einde salderen](/einde-salderen-berekenen/). Handel op uurprijzen is een andere som. De [berekening over 291 dagen uurprijzen](/onderzoek/thuisbatterij-dynamisch-contract-2026/) staat openbaar, met CSV en methode. Tel die historische modeluitkomsten niet bij de terugverdientijd op.
+Reken het voor je eigen situatie uit met de [rekentool terugverdientijd](/terugverdientijd-thuisaccu-berekenen/). Vul daar de prijs in van de batterij die je overweegt. Wat je panelen vanaf 2027 minder opleveren, reken je uit met de [rekentool einde salderen](/einde-salderen-berekenen/). Handel op uurprijzen is een andere som. De [berekening over 291 dagen uurprijzen](/onderzoek/thuisbatterij-dynamisch-contract-2026/) staat openbaar, met CSV en methode. Tel die historische modeluitkomsten niet bij de terugverdientijd op.
 
 ## Veelgestelde vragen
 

@@ -82,7 +82,7 @@ Denk ook aan je warme water. Zonneplan wijst erop dat je cv-ketel of boiler stro
 
 Een stekkerbatterij steek je in een gewoon stopcontact. HomeWizard zegt dat zijn Plug-In Battery bij een stroomstoring automatisch uitschakelt, omdat hij het signaal van het net nodig heeft. Een stekkerbatterij is dus geen noodstroomvoorziening.
 
-HomeWizard noemt voor noodstroom een eilandnet nodig, met een speciale omvormer en aanpassingen in de meterkast. Twijfel je tussen de twee soorten? Lees [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/). Over veilig installeren lees je meer bij [veiligheid van een thuisaccu](/thuisaccu-veiligheid/).
+HomeWizard zegt dat je voor noodstroom een eilandnet nodig hebt, met een speciale omvormer en aanpassingen in de meterkast. Twijfel je tussen de twee soorten? Lees [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/). Over veilig installeren lees je meer bij [veiligheid van een thuisaccu](/thuisaccu-veiligheid/).
 
 ## Is noodstroom het geld waard?
 
