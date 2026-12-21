@@ -3,7 +3,7 @@ title: Subsidie op een thuisbatterij in 2026: wat kan wel en wat niet
 seo_title: Subsidie thuisbatterij 2026: gemeente, lening en btw
 description: Subsidie op een thuisbatterij in 2026? Geen rijkssubsidie, wel soms een gemeentelijke regeling, een 0%-lening via het Warmtefonds of de btw terug.
 date: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-21
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/, /capaciteit-thuisaccu-berekenen/
 sources:
@@ -62,7 +62,7 @@ Gebruik je de batterij alleen voor je eigen zonnestroom, dan krijg je de btw nie
 
 Bij de merken die prijzen tonen kost een thuisaccu € 1.095 voor een stekkerbatterij tot € 9.400 voor 15 kWh. De installatie van een vaste batterij kost € 850 tot € 1.450. Een overzicht per merk en per kWh staat bij [wat kost een thuisaccu](/thuisaccu-kosten/).
 
-Omdat er geen subsidie is, telt de maat extra mee. Een te grote batterij raakt niet vol en verdient zich minder snel terug. Reken je maat uit met [capaciteit berekenen](/capaciteit-thuisaccu-berekenen/) of lees welke maat bij je past: [5 kWh](/blog/thuisbatterij-5-kwh/), [10 kWh](/blog/thuisbatterij-10-kwh/) of [15 kWh](/blog/thuisbatterij-15-kwh/).
+Omdat er geen subsidie is, telt de maat extra mee. Een te grote batterij raakt niet vol en verdient zich minder snel terug. Reken je maat uit met [capaciteit berekenen](/capaciteit-thuisaccu-berekenen/) of lees welke maat bij je past: [5 kWh](/blog/thuisbatterij-5-kwh/), [10 kWh](/blog/thuisbatterij-10-kwh/), [15 kWh](/blog/thuisbatterij-15-kwh/) of [20 kWh](/blog/thuisbatterij-20-kwh/).
 
 ## Moet je wachten op subsidie?
 

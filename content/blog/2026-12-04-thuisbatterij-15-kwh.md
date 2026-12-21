@@ -3,7 +3,7 @@ title: Thuisbatterij 15 kWh: prijs, merken en voor wie hij past
 seo_title: Thuisbatterij 15 kWh: prijs, merken en voor wie hij past
 description: Wat kost een thuisbatterij van 15 kWh, welke merken hebben er een en past die maat bij jouw verbruik? Met prijs per kWh, noodstroom en 1-fase of 3-fase.
 date: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-21
 checked: 2026-12-04
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
@@ -23,7 +23,7 @@ Een thuisbatterij van 15 kWh is een grote batterij. Sessy vraagt € 9.400 voor 
 
 ## Wat kost een thuisbatterij van 15 kWh?
 
-Alleen Sessy zet een prijs voor precies 15 kWh op de site. Zonneplan springt van 10 naar 20 kWh. Zet de bedragen daarom per kWh naast elkaar.
+Alleen Sessy zet een prijs voor precies 15 kWh op de site. Zonneplan springt van 10 naar [20 kWh](/blog/thuisbatterij-20-kwh/). Zet de bedragen daarom per kWh naast elkaar.
 
 | Batterij | Prijs | Per kWh | Wat erin zit |
 |---|---|---|---|
