@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { hubDatum, tb, TB_DATUM, zendureHub, ZENDURE_DATUM, anker10Hub, ANKER10_DATUM, hw11Hub, HW11_DATUM, taal14, TAAL14_DATUM, amz11, AMZ11_DATUM, taal20, TAAL20_DATUM, taal21, TAAL21_DATUM } from './nuchter-datums-helper.mjs';
+import { hubDatum, tb, TB_DATUM, zendureHub, ZENDURE_DATUM, anker10Hub, ANKER10_DATUM, hw11Hub, HW11_DATUM, taal14, TAAL14_DATUM, amz11, AMZ11_DATUM, taal20, TAAL20_DATUM, taal21, TAAL21_DATUM } from './nuchter-datums-helper.mjs'; import { zoek21, ZOEK21_DATUM } from './nuchter-datums-helper.mjs';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (taal21(pad) ? TAAL21_DATUM /* taalronde 21-12 */ : taal20(pad) ? TAAL20_DATUM /* taalronde 20-12 */ : amz11(pad) ? AMZ11_DATUM : taal14(pad) ? TAAL14_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+const od = (pad, d) => (zoek21(pad) ? ZOEK21_DATUM : taal21(pad) ? TAAL21_DATUM /* taalronde 21-12 */ : taal20(pad) ? TAAL20_DATUM /* taalronde 20-12 */ : amz11(pad) ? AMZ11_DATUM : taal14(pad) ? TAAL14_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 const read = (p) => readFileSync(p, 'utf8');
 const tekst = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const k = (s) => tekst(s).replace(/\s+/g, '');
@@ -30,5 +30,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Deze leveranciers bieden een dynamisch stroomcontract/g) || []).length, 1, p); // 5-12: kaarten i.p.v. voorbeeldzin
   }
-  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${taal14(p) ? TAAL14_DATUM : (p === '/' || p === '/blog/') && hw11Hub() ? HW11_DATUM : (p === '/' || p === '/blog/') && anker10Hub() ? ANKER10_DATUM : (p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
+  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${zoek21(p) ? ZOEK21_DATUM : taal14(p) ? TAAL14_DATUM : (p === '/' || p === '/blog/') && hw11Hub() ? HW11_DATUM : (p === '/' || p === '/blog/') && anker10Hub() ? ANKER10_DATUM : (p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
 });
