@@ -72,7 +72,7 @@ export const TAAL21_PADEN = new Set(['/blog/anker-solix-solarbank-3-pro/', '/ver
 const TAAL21_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL21_UPD;
 // 21-12-2026 (zoekwoordonderzoek): 4 nieuwe blogs (20 kWh, Marstek, Sigenergy, Victron) op makkelijke zoekwoorden; home + bloghub tonen ze. Inlinks op 15 kWh en subsidie via frontmatter updated.
 export const ZOEK21_UPD = '2026-12-21';
-export const ZOEK21_PADEN = new Set(['/', '/blog/']);
+export const ZOEK21_PADEN = new Set(['/', '/blog/', '/blog/thuisbatterij-10-kwh/' /* zoekronde 21-12 middag: titel/kop op 'thuisbatterij 10 kwh prijs' (GSC) */]);
 const ZOEK21_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= ZOEK21_UPD;
 const homeDatumBody = (p, d) => (p.path === '/' && typeof p.body === 'string' ? { ...p, body: p.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmtDate(d)}</time>`) } : p);
 export const XXL17_UPD = '2026-12-17';
