@@ -46,7 +46,7 @@ Per unit kun je tot vijf extra batterijen aansluiten, samen ruim 16 kWh. Wil je 
 
 ## Met een dynamisch contract
 
-De app van Anker kan laden als stroom goedkoop is en ontladen als hij duur is. Vanaf 2027 stopt de salderingsregeling, en dan telt elke kWh die je zelf gebruikt. Hoe dat werkt lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
+De app van Anker kan laden als stroom goedkoop is en ontladen als hij duur is. Vanaf 2027 stopt de salderingsregeling, en dan telt elke kWh die je zelf gebruikt. Hoe dat werkt, lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
 
 ## Voor wie past hij?
 
