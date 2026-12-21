@@ -60,7 +60,7 @@ Sigenergy past als je:
 - veel stroom gebruikt door een warmtepomp of elektrische auto, en wilt kunnen groeien naar 20 kWh of meer;
 - 3-fase hebt en wilt laden op goedkope uren met een [dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
 
-Heb je al een goede omvormer en wil je klein beginnen, dan is een batterij die naast je bestaande omvormer werkt vaak goedkoper. Lees [thuisbatterij bij bestaande zonnepanelen](/blog/thuisbatterij-bij-bestaande-zonnepanelen/) en [thuisbatterij 20 kWh](/blog/thuisbatterij-20-kwh/). Alle merken naast elkaar: [thuisaccu's vergelijken](/vergelijken/).
+Heb je al een goede omvormer en wil je klein beginnen, dan is een batterij die naast je bestaande omvormer werkt vaak goedkoper. Lees [thuisbatterij bij bestaande zonnepanelen](/blog/thuisbatterij-bij-bestaande-zonnepanelen/), [thuisbatterij 20 kWh](/blog/thuisbatterij-20-kwh/) of de AC-gekoppelde [Enphase thuisbatterij](/blog/enphase-thuisbatterij/). Alle merken naast elkaar: [thuisaccu's vergelijken](/vergelijken/).
 
 ## Veelgestelde vragen
 

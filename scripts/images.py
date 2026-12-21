@@ -45,6 +45,7 @@ cards={
  'blog-thuisbatterij-20-kwh':('Thuisbatterij 20 kWh','Prijs, merken en voor wie hij past'),
  'blog-marstek-thuisbatterij':('Marstek thuisbatterij','Venus E: prijs, stekker en uitbreiden'),
  'blog-sigenergy-thuisbatterij':('Sigenergy thuisbatterij','SigenStor: prijs, modules en noodstroom'),
+ 'blog-enphase-thuisbatterij':('Enphase thuisbatterij','IQ Battery 5P: prijs en specificaties'),
  'blog-victron-thuisbatterij':('Victron thuisbatterij','ESS: kosten en voor wie het past'),
  'blog-thuisbatterij-subsidie':('Subsidie op een thuisbatterij','Gemeente, lening en btw in 2026'),
  'blog-thuisbatterij-kopen-voor-of-na-2027':('Thuisbatterij: nu of na 2027?','Wat hij in 2026 en 2027 doet'),

@@ -1,9 +1,9 @@
 ---
 title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
-seo_title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
-description: Wat kost een thuisbatterij van 10 kWh en past die maat bij jou? Prijzen per merk, 1-fase of 3-fase, met stekker of vast, en de terugverdientijd.
+seo_title: Thuisbatterij 10 kWh prijs: kosten per merk in 2026
+description: Thuisbatterij 10 kWh prijs: € 4.690 tot € 5.500 per merk. Past die maat bij jou? Plus 1-fase of 3-fase, stekker of vast en de terugverdientijd.
 date: 2026-11-03
-updated: 2026-12-02
+updated: 2026-12-21
 checked: 2026-11-03
 tools: /thuisaccu-keuzehulp/, /capaciteit-thuisaccu-berekenen/, /terugverdientijd-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
@@ -36,7 +36,7 @@ Twee merken koppelen hun advies aan je jaarverbruik:
 
 Ligt je verbruik lager, dan is 10 kWh waarschijnlijk meer dan je 's avonds en 's nachts gebruikt. Veel batterijen zijn modulair, schrijft Milieu Centraal, dus je kunt later uitbreiden. Reken je eigen maat uit met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/). Daar vul je je verbruik en je aantal zonnepanelen in.
 
-## Wat kost een thuisbatterij van 10 kWh?
+## Thuisbatterij 10 kWh prijs: wat kost hij?
 
 Alleen Sessy, Zonneplan en HomeWizard zetten een prijs op hun site. Let goed op wat er in die prijs zit, want dat verschilt per merk.
 
