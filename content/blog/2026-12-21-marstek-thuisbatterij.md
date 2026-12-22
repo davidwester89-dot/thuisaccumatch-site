@@ -11,7 +11,7 @@ sources:
 - NKON: Marstek Venus-E 5,12 kWh V3 | https://www.nkon.nl/en/marstek-venus-e-51-2v-5-12kwh-thuisbatterij-v3-0-ct003-energiemeter.html
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
 ---
-Marstek is een van de goedkoopste thuisbatterijen per kWh in Nederland. De Venus E (versie 3.0) slaat 5,12 kWh op, zet je zelf neer en sluit je aan op een stopcontact. Hier lees je wat hij kost, wat hij kan en voor wie hij past.
+Marstek is een van de goedkoopste thuisbatterijen per kWh in Nederland. De Venus E (versie 3.0) slaat 5,12 kWh op. Je zet hem zelf neer en sluit hem aan op een stopcontact. Hier lees je wat hij kost, wat hij kan en voor wie hij past.
 
 > **Kort gezegd:** de Venus E 3.0 van 5,12 kWh kost bij Nederlandse webwinkels rond € 1.150, ruim € 220 per kWh. Je kunt tot drie stuks koppelen: 15,36 kWh. Hij past bij wie zonnepanelen heeft, zelf wil installeren en een lage prijs per kWh belangrijker vindt dan een installateur aan huis.
 
