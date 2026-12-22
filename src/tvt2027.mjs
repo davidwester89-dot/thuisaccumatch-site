@@ -17,7 +17,7 @@ export const calcTvt2027 = {
   path:'/terugverdientijd-thuisaccu-berekenen/', title:'Thuisbatterij terugverdientijd 2027 berekenen', h1:'Thuisbatterij terugverdientijd 2027 berekenen', crumb:'Terugverdientijd 2027', parents:[['/rekentools/','Rekentools']], navPath:'/rekentools/', og:'rekenhulp',
   description:'Bereken de terugverdientijd van je thuisbatterij vanaf 2027, zonder salderen. Met je eigen totaalprijs, zichtbare aannames, verliezen en drie scenario’s.',
   lastmod:TVT_DATUM, stamp:{updated:TVT_DATUM}, scripts:['/js/terugverdientijd.js'],
-  schema:[{'@context':'https://schema.org','@type':'WebApplication',name:'Thuisbatterij terugverdientijd 2027 berekenen',applicationCategory:'UtilitiesApplication',operatingSystem:'Web',url:SITE.domain+'/terugverdientijd-thuisaccu-berekenen/',publisher:ORG,offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},dateModified:TVT_DATUM}],
+  schema:[{'@context':'https://schema.org','@type':'WebPage',name:'Thuisbatterij terugverdientijd 2027 berekenen',url:SITE.domain+'/terugverdientijd-thuisaccu-berekenen/',publisher:ORG,isAccessibleForFree:true,dateModified:TVT_DATUM}],
   body:`<article class="prose"><h1>Thuisbatterij terugverdientijd 2027 berekenen</h1>
 <p class="lead">Vanaf 1 januari 2027 stopt de salderingsregeling. Bereken hier of extra eigen zonnestroomgebruik je investering terugverdient. Gebruik je eigen offerte en contract: de ingevulde rekenwaarden zijn <strong>aannames, geen vastgestelde tarieven voor 2027</strong>.</p>
 <p>Vergelijk direct <a href="#scenarios">geen accu, een kleine stekkeraccu en een vaste accu</a>. Voor de interactieve terugverdientijd staat de aanschafprijs bewust leeg: een actuele totaalprijs inclusief installatie, accessoires en btw is niet door ons vastgesteld.</p>

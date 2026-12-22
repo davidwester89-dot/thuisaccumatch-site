@@ -60,7 +60,7 @@ const PRANG = peerst(RANG); // overzichten: partners eerst (Dave 2-12)
 const logo = (id, maat = 'md') => logoImg(id, { maat });
 const ct = (n) => komma(n * 100, 1).replace(/,0$/, '') + ' cent';
 const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const app = (name, path) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + path, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG });
+const app = (name, path) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name, url: SITE.domain + path, isAccessibleForFree: true, publisher: ORG });
 
 // Elke lastmod-lift vereist dateModified, ook op templates zonder datePublished (SEO-les 23-11).
 const pageSchema = (type, path, name, description, dateModified) => ({ '@context': 'https://schema.org', '@type': type, name, url: SITE.domain + path, description, inLanguage: 'nl-NL', dateModified });
