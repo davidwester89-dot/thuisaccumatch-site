@@ -15,7 +15,7 @@ sources:
 ---
 Enphase is vooral bekend van micro-omvormers. De IQ Battery 5P is de thuisbatterij die daarbij hoort: een vaste batterij van 5 kWh die je laat ophangen door een installateur en kunt uitbreiden tot 70 kWh. Hier lees je wat hij kost, wat hij kan en voor wie hij past.
 
-> **Kort gezegd:** één IQ Battery 5P slaat 5 kWh op en kost los rond € 2.865 inclusief btw, zonder installatie. Hij is AC-gekoppeld, levert per batterij 3,84 kW en heeft 15 jaar garantie. Hij past vooral bij wie al Enphase micro-omvormers heeft of nieuwe zonnepanelen met Enphase neemt.
+> **Kort gezegd:** één IQ Battery 5P slaat 5 kWh op en kost los rond € 2.865 inclusief btw, zonder installatie. Hij is AC-gekoppeld, levert per batterij 3,84 kW en heeft 15 jaar garantie. Hij past vooral bij wie al Enphase-micro-omvormers heeft of nieuwe zonnepanelen met Enphase neemt.
 
 {{offerte}}
 
@@ -60,7 +60,7 @@ Enphase levert de batterij met IQ Energy Management. Die software werkt met dyna
 
 ## Voor wie past Enphase?
 
-- **Je hebt al Enphase micro-omvormers.** Dan sluit de batterij aan op hetzelfde systeem en dezelfde app.
+- **Je hebt al Enphase-micro-omvormers.** Dan sluit de batterij aan op hetzelfde systeem en dezelfde app.
 - **Je wilt groot kunnen groeien.** Van 5 tot 70 kWh in stappen van 5 kWh.
 - **Je wilt een systeem uit één hand.** Batterij, micro-omvormers, app en energiemanagement komen van hetzelfde merk.
 - **Minder geschikt** als je vooral een lage prijs per kWh zoekt. Een stekkerbatterij zoals de [Marstek Venus E](/blog/marstek-thuisbatterij/) is per kWh veel goedkoper.
