@@ -7,7 +7,7 @@ updated: 2026-12-21
 checked: 2026-12-21
 tools: /capaciteit-thuisaccu-berekenen/, /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/
 sources:
-- Victron Energy: ESS introductie en functies | https://www.victronenergy.com/media/pg/Energy_Storage_System/nl/ess-introduction---features.html
+- Victron Energy: ESS introductie en functies | https://www.victronenergy.com/media/pg/Energy_Storage_System/nl/ess-introduction-and-features.html
 - Victron Energy: thuisbatterijsystemen | https://www.victronenergy.com/energy-storage/home-battery-systems
 - Slimster: Victron Energy thuisbatterij | https://slimster.nl/thuisbatterij/merken/victron-energy-thuisbatterij/
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
