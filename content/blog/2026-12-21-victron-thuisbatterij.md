@@ -3,7 +3,7 @@ title: Victron thuisbatterij: ESS, kosten en voor wie het past
 seo_title: Victron thuisbatterij (ESS): kosten en voor wie
 description: Wat kost een Victron thuisbatterij en hoe werkt een Victron ESS met MultiPlus-II en losse accu's? Prijzen per opstelling, noodstroom en voor wie het past.
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 checked: 2026-12-21
 tools: /capaciteit-thuisaccu-berekenen/, /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/
 sources:
