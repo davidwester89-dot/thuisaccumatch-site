@@ -20,7 +20,7 @@ De Solarbank 3 E2700 Pro is een batterij van 2,688 kWh met een ingebouwde omvorm
 - **Zonnepanelen direct aansluiten.** Eén unit laadt tot 1.800 W uit panelen, met een extra batterij erbij tot 3.600 W. Handig voor panelen op een schuur, carport of balkon. De stroom gaat eerst de batterij in.
 - **Laden uit het stopcontact.** Met 1.200 W laadt hij ook uit het net, bijvoorbeeld als stroom goedkoop is met een dynamisch contract.
 
-Via de stekker levert hij 800 W terug aan je huis. Dat is het maximum voor een gewoon stopcontact. De batterij is LiFePO4, een veilig en lang meegaand type. Het verschil met een vaste batterij lees je bij [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/).
+Via de stekker levert hij 800 W terug aan je huis. Dat is het maximum voor een gewoon stopcontact. De batterij is LiFePO4, een veilig type dat lang meegaat. Het verschil met een vaste batterij lees je bij [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/).
 
 ## Wat kost hij?
 
@@ -40,9 +40,9 @@ Zo kom je met twee extra batterijen op 8,1 kWh voor ongeveer € 2.900, en met d
 
 ## Hoe groot moet hij zijn?
 
-Een thuisbatterij moet je avond- en nachtverbruik dekken. Voor veel huishoudens is 5 kWh een goede maat. Lees daarover [thuisbatterij 5 kWh](/blog/thuisbatterij-5-kwh/), of reken je eigen maat uit met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/).
+Een thuisbatterij moet je avond- en nachtverbruik dekken. Voor veel huishoudens is 5 kWh een goede maat. Lees daarover meer in [thuisbatterij 5 kWh](/blog/thuisbatterij-5-kwh/), of reken je eigen maat uit met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/).
 
-Per unit kun je tot vijf extra batterijen aansluiten, samen ruim 16 kWh. Wil je meer vermogen, dan koppel je met de Power Dock tot vier units, samen 4.800 W. Boven 800 W raadt Anker een vaste aansluiting door een installateur aan. Bij veel verbruik, bijvoorbeeld door een warmtepomp, past [thuisbatterij 10 kWh](/blog/thuisbatterij-10-kwh/).
+Per unit kun je tot vijf extra batterijen aansluiten, samen ruim 16 kWh. Wil je meer vermogen, dan koppel je met de Power Dock tot vier units, samen 4.800 W. Boven 800 W raadt Anker een vaste aansluiting door een installateur aan. Bij veel verbruik, bijvoorbeeld door een warmtepomp, past een [thuisbatterij van 10 kWh](/blog/thuisbatterij-10-kwh/).
 
 ## Met een dynamisch contract
 
