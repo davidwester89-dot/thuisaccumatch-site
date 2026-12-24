@@ -68,7 +68,7 @@ Met een energiemanagementsysteem (EMS) laadt de batterij op goedkope uren en ont
 1. **Zet alle prijzen inclusief btw en installatie** in één kolom.
 2. **Deel door de bruikbare capaciteit** voor de prijs per kWh.
 3. **Streep verschillen weg**: noodstroom, meterkast, sturing.
-4. **Reken de terugverdientijd** met de [rekentool](/terugverdientijd-thuisaccu-berekenen/).
+4. **Bereken de terugverdientijd** met de [rekentool](/terugverdientijd-thuisaccu-berekenen/).
 
 Weet je nog niet welke maat of soort bij je past? [Doe de keuzehulp](/thuisaccu-keuzehulp/).
 
