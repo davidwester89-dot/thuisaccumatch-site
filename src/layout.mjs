@@ -167,7 +167,7 @@ ${foutGezien(url)}
 <div><p class="fh">Gidsen</p><ul><li><a href="/thuisaccu-kosten/">Wat kost een thuisbatterij?</a></li><li><a href="/salderingsregeling-stopt-2027/">Saldering stopt in 2027</a></li><li><a href="/thuisaccu-dynamisch-energiecontract/">Thuisaccu en dynamisch contract</a></li><li><a href="/stekkerbatterij-of-vaste-thuisaccu/">Stekkerbatterij of vaste accu</a></li><li><a href="/thuisaccu-veiligheid/">Veilig plaatsen</a></li><li><a href="/btw-thuisaccu/">Btw op een thuisbatterij</a></li><li><a href="/gidsen/">Alle gidsen</a></li>${NAV_OPT.blog ? '<li><a href="/blog/">Blog</a></li>' : ''}</ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee.</p>
+<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee. Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a>.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/thuisaccu-keuzehulp/" data-cta="sticky_match">${ICONS.match}<span>Past een thuisbatterij bij jou? Start de keuzehulp</span></a>` : ''}
 </div>
