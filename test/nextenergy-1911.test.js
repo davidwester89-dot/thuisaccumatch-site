@@ -42,6 +42,6 @@ test('NextEnergy: campagne gestopt (3-12), geen link en sinds 5-12 ook geen naam
 
   const privacy = readFileSync('dist/privacy/index.html', 'utf8');
   assert.match(privacy, /affiliatenetwerk \(Impact, Daisycon\)/);
-  assert.match(privacy, new RegExp(`bijgewerkt[^<]*<time datetime="${OFFERTE_DATUM}">`, 'i'));
-  assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl/privacy/</loc><lastmod>${OFFERTE_DATUM}</lastmod>`));
+  assert.match(privacy, /bijgewerkt[^<]*<time datetime="2026-12-25">/i);
+  assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl/privacy/</loc><lastmod>2026-12-25</lastmod>`));
 });
