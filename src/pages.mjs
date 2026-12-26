@@ -236,7 +236,7 @@ const merkFaq = (id, p) => {
   const punt = (x) => (x && x.t ? x.t.replace(/\.?$/, '.') : '');
   const jn = (x, ja, nee, leeg) => (!x || !x.v ? leeg : x.v === 'ja' ? `${ja} ${punt(x)}` : x.v === 'nee' ? `${nee} ${punt(x)}` : `Gedeeltelijk. ${punt(x)}`);
   const prijs = p.prijzen && p.prijzen.length
-    ? `Op de eigen site noemt ${n}: ${p.prijzen.slice(0, 2).map(([m, pr]) => `${m} ${pr}`).join('; ')}.`
+    ? `Op de eigen site noemt ${n}: ${p.prijzen.slice(0, 3).map(([m, pr]) => `${m} ${pr}`).join('; ')}.`
     : `${n} noemt geen consumentenprijzen op de eigen site. Je koopt via een installateur en de prijs staat in je offerte. Vraag naar de bruikbare capaciteit in kWh, zodat je de prijs per kWh kunt vergelijken.`;
   return [
     [`Wat kost een ${n}-thuisaccu?`, prijs],
@@ -360,7 +360,7 @@ export const kostenGids = g('/thuisaccu-kosten/', 'Thuisaccu kosten 2026: prijze
 ${leadCta('vast', 'gids_kosten_top')}
 <p class="note"><strong>Reken het zelf uit:</strong> welke maat bij je past, zie je met <a href="/capaciteit-thuisaccu-berekenen/">capaciteit berekenen</a>, en of je hem terugverdient met <a href="/terugverdientijd-thuisaccu-berekenen/">terugverdientijd berekenen</a>.</p>
 <p>Milieu Centraal noemt voor een gemiddelde thuisaccu van 6 kWh, inclusief omvormer en installatie, "een paar duizend euro".</p>
-<h2>Prijzen van de merken</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Merk en model</th><th scope="col">Capaciteit</th><th scope="col">Prijs</th><th scope="col">Per kWh</th></tr></thead><tbody>
+<h2>Thuisaccu prijs per merk</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Merk en model</th><th scope="col">Capaciteit</th><th scope="col">Prijs</th><th scope="col">Per kWh</th></tr></thead><tbody>
 <tr><th scope="row"><a href="/merken/homewizard/">HomeWizard</a> Plug-In Battery<span class="fnote">Stekker, zonder installatie; P1 Meter apart</span></th><td data-l="Capaciteit">2,7 kWh</td><td class="n" data-l="Prijs">€ 1.095</td><td class="n" data-l="Per kWh">€ 406</td></tr>
 <tr><th scope="row"><a href="/merken/sessy/">Sessy</a> 5 kWh<span class="fnote">Adviesprijs inclusief btw</span></th><td data-l="Capaciteit">5 kWh</td><td class="n" data-l="Prijs">€ 3.550</td><td class="n" data-l="Per kWh">€ 710</td></tr>
 <tr><th scope="row">Sessy 10 kWh<span class="fnote">Adviesprijs inclusief btw</span></th><td data-l="Capaciteit">10 kWh</td><td class="n" data-l="Prijs">€ 5.500</td><td class="n" data-l="Per kWh">€ 550</td></tr>

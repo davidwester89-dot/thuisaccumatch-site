@@ -77,7 +77,7 @@ const ZOEK21_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new 
 const homeDatumBody = (p, d) => (p.path === '/' && typeof p.body === 'string' ? { ...p, body: p.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmtDate(d)}</time>`) } : p);
 // Taalronde 22-12: 'Je zet hem zelf neer' (Marstek), 'Enphase-micro-omvormers' (Enphase). L7.
 export const TAAL26_UPD = '2026-12-26';
-export const TAAL26_PADEN = new Set(['/thuisaccu-veiligheid/']); // taalronde 26-12: 'de datasheet'
+export const TAAL26_PADEN = new Set(['/thuisaccu-veiligheid/', '/merken/', '/merken/anker-solix/', '/merken/sessy/', '/merken/zonneplan/', '/thuisaccu-kosten/']); // taalronde 26-12: 'de datasheet'; zoekronde 26-12: 'sessy thuisaccu' en 'thuisaccu prijs', alle prijzen in de merkvraag (hub draagt nieuwste kinddatum)
 const TAAL26_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL26_UPD;
 export const TAAL24_UPD = '2026-12-24';
 export const TAAL24_PADEN = new Set(['/salderingsregeling-stopt-2027/', '/blog/thuisbatterij-offerte-vergelijken/']); // taalronde 24-12
