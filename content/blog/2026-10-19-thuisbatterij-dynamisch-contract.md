@@ -55,8 +55,8 @@ In dat dagelijkse verschil kan een batterij geld verdienen. Maar je verliest ong
 |---|---|---|---|
 | Vast of variabel | Geen of alleen op zonnestroom | Nee, de prijs is de hele dag gelijk | Nee |
 | Dynamisch | Geen EMS, of alleen sturing op zonnestroom | Nee, de batterij weet de prijs niet | Nee |
-| Dynamisch | EMS van het batterijmerk, met beursprijzen | Ja | Ja, bij de andere voorwaarden |
-| Dynamisch | EMS van een andere partij of je leverancier | Ja, als het jouw batterij kan aansturen | Ja, bij de andere voorwaarden |
+| Dynamisch | EMS van het batterijmerk, met beursprijzen | Ja | Ja, onder de andere voorwaarden |
+| Dynamisch | EMS van een andere partij of je leverancier | Ja, als het jouw batterij kan aansturen | Ja, onder de andere voorwaarden |
 
 ## Wat de merken zelf zeggen over dynamische tarieven
 

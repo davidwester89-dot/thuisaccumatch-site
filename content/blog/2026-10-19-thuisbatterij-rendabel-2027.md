@@ -82,7 +82,7 @@ De sterkste combinatie: zomers zonnestroom, 's winters laden als stroom goedkoop
 
 Een warmtepomp verbruikt vooral in de winter, als je panelen weinig opwekken. Milieu Centraal raadt aan een warmtepomp met voorraadvat op zonuren te laten draaien: het warme water is je buffer.
 
-> **Besluit:** de warmtepomp maakt een batterij niet rendabeler. Met een dynamisch contract helpt hij 's winters wat; reken met lage wintercijfers. [Doe de keuzehulp](/thuisaccu-keuzehulp/) of lees [hybride of all-electric warmtepomp](https://warmtepompenmatch.nl/hybride-of-all-electric/) op WarmtepompenMatch.
+> **Besluit:** de warmtepomp maakt een batterij niet rendabeler. Met een dynamisch contract helpt de batterij 's winters wat; reken met lage wintercijfers. [Doe de keuzehulp](/thuisaccu-keuzehulp/) of lees [hybride of all-electric warmtepomp](https://warmtepompenmatch.nl/hybride-of-all-electric/) op WarmtepompenMatch.
 
 ### 7. Je hebt een elektrische auto met eigen laadpaal
 
