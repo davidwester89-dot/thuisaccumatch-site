@@ -122,7 +122,7 @@ Panelen leveren per euro meer op dan een batterij. Milieu Centraal noemt isolere
 
 ## Wat er in 2027 nog verandert
 
-- **Lagere energiebelasting.** Het Belastingplan 2027 noemt voor stroom 8,80 cent per kWh zonder btw, tegen 9,161 cent in 2026. Dat voorstel moeten de Tweede en Eerste Kamer nog aannemen. Elke kWh uit de batterij wordt dan iets minder waard.
+- **Lagere energiebelasting.** Vanaf 1 januari 2027 is de energiebelasting op stroom 8,80 cent per kWh zonder btw, tegen 9,161 cent in 2026. De Eerste Kamer nam het Belastingplan op 15 december 2026 aan. Elke kWh uit de batterij wordt daardoor iets minder waard.
 - **Dubbele energiebelasting.** Laad je van het net en lever je later terug, dan krijg je de energiebelasting van het laden niet terug. In de Kamerbrief over de 500-regelaanpak van 8 oktober 2026 schrijft het kabinet dat het dubbele heffing wil voorkomen: "Dat zou namelijk de opkomst van thuisbatterijen en bi-directioneel laden bij auto’s kunnen afremmen." Maar er is nog geen oplossing. Bij eigen gebruik speelt dit niet.
 
 ## Zo maak je je eigen berekening

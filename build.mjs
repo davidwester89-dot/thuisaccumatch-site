@@ -77,7 +77,7 @@ const ZOEK21_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new 
 const homeDatumBody = (p, d) => (p.path === '/' && typeof p.body === 'string' ? { ...p, body: p.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmtDate(d)}</time>`) } : p);
 // Taalronde 22-12: 'Je zet hem zelf neer' (Marstek), 'Enphase-micro-omvormers' (Enphase). L7.
 export const TAAL27_UPD = '2026-12-27';
-export const TAAL27_PADEN = new Set(['/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/vergelijken/', '/over/', '/merken/', '/merken/homewizard/', '/merken/byd/', '/merken/anker-solix/', '/merken/solaredge/', '/merken/huawei/', '/merken/sessy/', '/merken/zonneplan/']); // taalronde 27-12: 'de datasheet'
+export const TAAL27_PADEN = new Set(['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/vergelijken/', '/over/', '/merken/', '/merken/homewizard/', '/merken/byd/', '/merken/anker-solix/', '/merken/solaredge/', '/merken/huawei/', '/merken/sessy/', '/merken/zonneplan/']); // taalronde 27-12: 'de datasheet'
 const TAAL27_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL27_UPD;
 export const TAAL26_UPD = '2026-12-26';
 export const TAAL26_PADEN = new Set(['/thuisaccu-veiligheid/', '/merken/', '/merken/anker-solix/', '/merken/sessy/', '/merken/zonneplan/', '/thuisaccu-kosten/']); // taalronde 26-12: 'de datasheet'; zoekronde 26-12: 'sessy thuisaccu' en 'thuisaccu prijs', alle prijzen in de merkvraag (hub draagt nieuwste kinddatum)
