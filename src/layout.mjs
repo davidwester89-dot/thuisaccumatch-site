@@ -5,7 +5,7 @@ import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { CONSENT_KEY, CONSENT_VERSION, GA_ID_RE, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
-import { FRAMES, EMBEDS, LEADS_PREVIEW } from './leads.config.mjs';
+import { FRAMES, EMBEDS, LEADS_PREVIEW, ROUTING } from './leads.config.mjs';
 import { metSplitIcoon } from './sectie-iconen.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -30,7 +30,7 @@ function consentDialog() {
 
 export const SITE = {
   name: 'ThuisaccuMatch', domain: 'https://thuisaccumatch.nl', email: 'info@thuisaccumatch.nl', host: 'thuisaccumatch.nl',
-  tagline: 'Thuisbatterij kiezen? Reken eerst.', updated: '2026-10-18', theme: '#1f5fa8', owner: 'Redactie ThuisaccuMatch',
+  tagline: 'Thuisbatterij kiezen? Reken eerst.', updated: '2026-10-18', theme: '#ffffff', owner: 'Redactie ThuisaccuMatch',
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BRAND = 'Thuisaccu<b>Match</b>';
@@ -48,7 +48,7 @@ export const ICONS = {
 };
 
 const NAV = [
-  ['/thuisaccu-keuzehulp/', 'Start de keuzehulp', 'nav-cta'],
+  ['/thuisaccu-keuzehulp/', 'Keuzehulp'],
   ['/vergelijken/', 'Vergelijken'],
   ['/merken/', 'Merken'],
   ['/rekentools/', 'Rekentools'],
@@ -59,7 +59,8 @@ const NAV = [
 // De blog staat alleen in het menu als er posts zijn (build.mjs zet HAS_BLOG).
 export const NAV_OPT = { blog: false };
 const navLinks = (navPath) => NAV.filter(([, , , k]) => !k || NAV_OPT[k]).map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
+// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen; daarna home.css (alleen de homepage) of pagina.css (alle andere pagina's).
+const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 // Per pagina alleen de CSS-regels die de pagina (of een script dat klassen toevoegt) gebruikt. Scheelt ~70% inline CSS.
 const JS_TOKENS = new Set([...['assets/js', 'lib'].flatMap((d) => readdirSync(new URL(`./${d}/`, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(`./${d}/${f}`, import.meta.url), 'utf8')))].join(' ').match(/[A-Za-z][\w-]*/g));
@@ -80,7 +81,9 @@ function splitRules(css) {
   }
   return out;
 }
-const RULES = splitRules(CSS);
+const RULES = splitRules(leesCss('style', 'apple'));
+const RULES_HOME = splitRules(leesCss('home'));
+const RULES_PAGINA = splitRules(leesCss('pagina'));
 function purge(rules, used) {
   return rules.map((r) => {
     if (r.at) { const inner = purge(splitRules(r.inner), used); return inner ? `${r.at}{${inner}}` : ''; }
@@ -89,10 +92,10 @@ function purge(rules, used) {
     return keep.length ? `${keep.join(',')}{${r.body}}` : '';
   }).join('');
 }
-export function cssFor(html) {
+export function cssFor(html, home = false) {
   const used = new Set(JS_TOKENS);
   for (const m of html.matchAll(/\s(?:class|id)="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
-  return purge(RULES, used);
+  return purge([...RULES, ...(home ? RULES_HOME : RULES_PAGINA)], used);
 }
 
 export function networkFooter() {
@@ -139,7 +142,7 @@ ${p.path === '/' ? '<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fc
 ${p.path === '/' ? "<meta name='impact-site-verification' value='3863a096-87d6-4ae8-aea8-c856e59d324b'>\n<meta name='impact-site-verification' value='bcdec9e7-96e8-449e-b059-a1ed69bdb69c'>" : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 ${NAV_OPT.blog ? `<link rel="alternate" type="application/rss+xml" title="${SITE.name} blog" href="/blog/feed.xml">` : ''}
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>{{CSS}}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -150,6 +153,7 @@ ${PREVIEW ? '<p class="preview">Testversie van ThuisaccuMatch.nl, nog niet live<
 <header class="site"><div class="wrap">
 <a class="logo" href="/" aria-label="${SITE.name}, naar de homepage">${LOGO}<span>${BRAND}</span></a>
 <nav class="main" aria-label="Hoofdmenu">${navLinks(navPath)}</nav>
+${ROUTING.thuisaccu && !p.path.startsWith('/offerte/') ? '<a class="btn kop-offerte" href="/offerte/?m=thuisaccu" data-lead="thuisaccu" data-pos="kop">Offertes</a>' : ''}
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(navPath)}</nav></details>
 </div></header>
 ${p.full ? `<main id="inhoud" class="full">
@@ -175,7 +179,7 @@ ${consentDialog()}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
-  return withBase(html.replace('{{CSS}}', () => cssFor(html)));
+  return withBase(html.replace('{{CSS}}', () => cssFor(html, p.path === '/')));
 }
 
 export const ORG = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.name, url: SITE.domain + '/', email: SITE.email, logo: { '@type': 'ImageObject', url: SITE.domain + '/apple-touch-icon.png' } };

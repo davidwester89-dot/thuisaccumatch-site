@@ -1,5 +1,6 @@
 // Checkrapport 30-11: onderzoek (291 dagen) en rekentools aanhalen vanaf kosten, 5 kWh, 10 kWh en vergelijken.
 // Geen nieuwe cijfers. Keuzehulp blijft op 24-11 (geen bodywijziging; hercrawl via IndexNow, niet via een datumlift).
+import { apple27, APPLE_DATUM } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -47,7 +48,7 @@ test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de p
   assert.equal(sm.get('/thuisaccu-keuzehulp/'), datumVan('/thuisaccu-keuzehulp/')); // HomeWizard-prijs 3-12
   assert.equal(keuze.ld.join(','), datumVan('/thuisaccu-keuzehulp/'));
   assert.equal(sm.get('/blog/thuisbatterij-5-kwh/'), taal19('/blog/thuisbatterij-5-kwh/') ? TAAL19_DATUM : taal14('/blog/thuisbatterij-5-kwh/') ? TAAL14_DATUM : hw11('/blog/thuisbatterij-5-kwh/') ? HW11_DATUM : anker10('/blog/thuisbatterij-5-kwh/') ? ANKER10_DATUM : zendure7('/blog/thuisbatterij-5-kwh/') ? ZENDURE_DATUM : '2026-12-06'); // Zendure-inlink 7-12; // offerteblok korte route 6-12; Amazon.nl-blok 2-12; partnerzin kort 3-12; offerteblok 4-12
-  assert.equal(sm.get('/'), zoek21('/') ? ZOEK21_DATUM : taal14('/') ? TAAL14_DATUM : hw11Hub() ? HW11_DATUM : anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
+  assert.equal(sm.get('/'), apple27('/') ? APPLE_DATUM : zoek21('/') ? ZOEK21_DATUM : taal14('/') ? TAAL14_DATUM : hw11Hub() ? HW11_DATUM : anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/') ? TB_DATUM : hubDatum('/', '2026-12-03'), 'home: partnerknoppen naar productpagina 3-12 (eerder conversie-design 2-12)');
   assert.equal(sm.get('/blog/'), zoek21('/blog/') ? ZOEK21_DATUM : taal14('/blog/') ? TAAL14_DATUM : hw11Hub() ? HW11_DATUM : anker10Hub() ? ANKER10_DATUM : zendureHub() ? ZENDURE_DATUM : tb('/blog/') ? TB_DATUM : hubDatum('/blog/', '2026-11-25'), 'bloghub niet meegelift');
   assert.equal(sm.get('/gidsen/'), tb('/gidsen/') ? TB_DATUM : '2026-12-03', 'gidsen: HomeWizard-prijs 3-12');
 });
