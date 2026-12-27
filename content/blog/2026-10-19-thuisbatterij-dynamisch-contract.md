@@ -9,6 +9,7 @@ image: thuisbatterij-dynamisch-contract
 image_alt: Hoogspanningsmast met stroomkabels tussen herfstbomen
 tools: /vergelijken/, /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/
 sources:
+- Rijksoverheid: dubbele belasting thuisbatterijen te voorkomen vanaf 2027 | https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027
 - Belastingdienst: thuisbatterij en btw | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw
 - ACM: dynamische prijzen per kwartier | https://www.acm.nl/nl/publicaties/energiemonitor-acm-tarieven-licht-gedaald-start-verwarmingsseizoen-goed-moment-om-energiecontract-te-checken
 - ACM: veranderingen in 2027 | https://www.acm.nl/nl/publicaties/energiemonitor-acm-leveranciers-moeten-klanten-goed-informeren-over-belangrijke-veranderingen-2027
@@ -95,7 +96,7 @@ Per maand liep het uiteen. Een batterij van 5 kWh voor eigen gebruik haalde in j
 
 Twee lessen:
 
-1. **Zelf gebruiken levert veel meer op dan terugleveren.** Laad je van het net en lever je later terug, dan betaal je bij het laden energiebelasting die je niet terugkrijgt. In de Kamerbrief over de 500-regelaanpak van 8 oktober 2026 schrijft het kabinet dat het die dubbele heffing wil voorkomen, maar er is nog geen oplossing.
+1. **Zelf gebruiken levert veel meer op dan terugleveren.** Laad je van het net en lever je later terug, dan betaal je bij het laden energiebelasting die je niet terugkrijgt. In de Kamerbrief over de 500-regelaanpak van 8 oktober 2026 schrijft het kabinet dat het die dubbele heffing wil voorkomen. Sinds 7 december 2026 is er een regeling: vanaf 1 januari 2027 mogen leveranciers die dubbele belasting voorkomen. Ze moeten dan met de slimme meter aantonen welke stroom alleen in de batterij is opgeslagen en weer is teruggeleverd. Verplicht is het niet, en een leverancier mag er ook later mee beginnen. Vraag dus aan je eigen leverancier of hij het doet.
 2. **Ook de bovengrens is bescheiden.** Een batterij van 5 kWh kost al snel € 3.550. Die verdien je met alleen slim laden niet binnen tien jaar terug. Onze [rekentool voor de terugverdientijd](/terugverdientijd-thuisaccu-berekenen/) rekent voorzichtiger: 150 dagen per jaar met 10 cent verschil, voor 5 kWh ongeveer € 68 per jaar.
 
 De opslag per kWh staat op je tarievenblad. Hoe hoger die opslag, hoe minder slim laden oplevert.
@@ -126,7 +127,7 @@ Bij 45 procent: € 4.545 zonder btw gedeeld door 5 is € 909 per jaar, waarvan
 
 1. **Kijk naar je contract.** Loopt je vaste contract nog, dan levert slim laden niets op tot je overstapt. Stap je eerder over, dan kan een opzegvergoeding volgen.
 2. **Check de sturing.** Vraag welk EMS de batterij gebruikt, of het de beursprijzen ophaalt en of je leverancier een dynamisch contract met teruglevering heeft.
-3. **Reken met eigen gebruik.** Terugleveren levert na 2027 weinig op zolang de dubbele energiebelasting bestaat.
+3. **Reken met eigen gebruik.** Terugleveren uit de batterij levert na 2027 weinig op zolang je leverancier de dubbele energiebelasting nog rekent.
 4. **Weeg de btw-teruggave.** Bij veel privégebruik blijft er weinig over, en je doet wel elk kwartaal aangifte.
 5. **Vergelijk de merken** in [de vergelijking](/vergelijken/), of [doe de keuzehulp](/thuisaccu-keuzehulp/) voor advies over soort en capaciteit.
 
