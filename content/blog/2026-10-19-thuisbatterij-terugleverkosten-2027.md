@@ -82,7 +82,7 @@ Onze rekentool komt voor de batterij van 5 kWh uit op € 230 per jaar en 15,4 j
 
 Een kanttekening:
 
-- **Energiebelasting 2027.** In het Belastingplan 2027 staat een energiebelasting op stroom van 8,80 cent per kWh zonder btw, tegen 9,161 cent in 2026. Met btw is dat ongeveer 0,44 cent lager. Wordt het voorstel aangenomen, dan bespaart elke kWh uit de batterij ongeveer 0,4 cent minder.
+- **Energiebelasting 2027.** In het aangenomen Belastingplan 2027 staat een energiebelasting op stroom van 8,80 cent per kWh zonder btw, tegen 9,161 cent in 2026. Met btw is dat ongeveer 0,44 cent lager. Elke kWh uit de batterij bespaart daardoor ongeveer 0,4 cent minder.
 
 ## Zo reken je het uit voor jouw contract
 
