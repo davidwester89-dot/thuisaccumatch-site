@@ -41,14 +41,9 @@ test('elke split-txt-sectie krijgt een decoratief pictogram, ook zonder herkenba
   assert.equal(nogmaals, html);
 });
 
-test('homepage: elke tweekolomssectie heeft een passend icoon', () => {
-  const html = metSplitIcoon(home.body);
-  const blokken = [...html.matchAll(/class="[^"]*\bsplit-txt\b[^"]*"[\s\S]*?data-pico="([^"]+)"/g)];
-  assert.ok(blokken.length >= 2, `verwacht minstens twee secties, kreeg ${blokken.length}`);
-  const namen = blokken.map((m) => m[1]);
-  assert.ok(namen.includes('saldering'), namen.join(','));
-  assert.ok(namen.includes('reken'), namen.join(','));
-  for (const n of namen) assert.match(pictogram(n), new RegExp(`data-pico="${n}"`));
+test('homepage: geen los pictogram meer bij de leesblokken (Apple-stijl 27-12)', () => {
+  assert.equal(metSplitIcoon(home.body), home.body);
+  for (const kop of ['Wat verandert er in 2027?', 'Zo vergelijken we.', 'Reken het zelf na.']) assert.ok(home.body.includes(`<div class="leesrij"><h2>${kop}</h2>`), kop);
 });
 
 test('reduced motion zet de pictogram-animatie uit', () => {

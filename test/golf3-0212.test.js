@@ -1,4 +1,5 @@
 // AEO + CRO Golf 3 (2-12-2026): direct antwoord 40–60 woorden onder de H1, FAQ zichtbaar = FAQPage (3–5), datums 2026-12-02; voorbeeldzin dynamisch contract één keer.
+import { apple27, APPLE_DATUM } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -30,5 +31,5 @@ test('Golf 3 TAM: direct antwoord, FAQ-schema, datums, tekstfix', () => {
     assert.doesNotMatch(h, /Een voorbeeld van een aanbieder van een dynamisch contract is/, p);
     assert.equal((h.match(/Deze leveranciers bieden een dynamisch stroomcontract/g) || []).length, 1, p); // 5-12: kaarten i.p.v. voorbeeldzin
   }
-  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${zoek21(p) ? ZOEK21_DATUM : taal14(p) ? TAAL14_DATUM : (p === '/' || p === '/blog/') && hw11Hub() ? HW11_DATUM : (p === '/' || p === '/blog/') && anker10Hub() ? ANKER10_DATUM : (p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
+  for (const [p, d] of [['/', hubDatum('/', '2026-12-03')], ['/blog/', hubDatum('/blog/', '2026-11-25')], ['/gidsen/', '2026-12-03']]) assert.ok(sm.includes(`<loc>https://thuisaccumatch.nl${p}</loc><lastmod>${apple27(p) ? APPLE_DATUM : zoek21(p) ? ZOEK21_DATUM : taal14(p) ? TAAL14_DATUM : (p === '/' || p === '/blog/') && hw11Hub() ? HW11_DATUM : (p === '/' || p === '/blog/') && anker10Hub() ? ANKER10_DATUM : (p === '/' || p === '/blog/') && zendureHub() ? ZENDURE_DATUM : tb(p) ? TB_DATUM : d}</lastmod>`), p);
 });
