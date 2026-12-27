@@ -59,7 +59,7 @@ const NAV = [
 // De blog staat alleen in het menu als er posts zijn (build.mjs zet HAS_BLOG).
 export const NAV_OPT = { blog: false };
 const navLinks = (navPath) => NAV.filter(([, , , k]) => !k || NAV_OPT[k]).map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen, home.css staat alleen op de homepage.
+// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen; daarna home.css (alleen de homepage) of pagina.css (alle andere pagina's).
 const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 // Per pagina alleen de CSS-regels die de pagina (of een script dat klassen toevoegt) gebruikt. Scheelt ~70% inline CSS.
@@ -83,6 +83,7 @@ function splitRules(css) {
 }
 const RULES = splitRules(leesCss('style', 'apple'));
 const RULES_HOME = splitRules(leesCss('home'));
+const RULES_PAGINA = splitRules(leesCss('pagina'));
 function purge(rules, used) {
   return rules.map((r) => {
     if (r.at) { const inner = purge(splitRules(r.inner), used); return inner ? `${r.at}{${inner}}` : ''; }
@@ -94,7 +95,7 @@ function purge(rules, used) {
 export function cssFor(html, home = false) {
   const used = new Set(JS_TOKENS);
   for (const m of html.matchAll(/\s(?:class|id)="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
-  return purge(home ? [...RULES, ...RULES_HOME] : RULES, used);
+  return purge([...RULES, ...(home ? RULES_HOME : RULES_PAGINA)], used);
 }
 
 export function networkFooter() {

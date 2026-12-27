@@ -1,0 +1,76 @@
+/* Alle pagina's behalve de homepage: komt na style.css en apple.css. Kaarten, tabellen, keuzehulp en offerteblok zonder kaders. */
+.crumbs a{color:var(--muted)}
+.tag,.tag.best,.eyebrow{background:none;color:var(--brand);padding:0;font-size:.95rem;font-weight:600;border-radius:0;margin:0 0 4px;letter-spacing:-.011em;text-transform:none}.eyebrow::before{content:none}
+.phead{gap:8px 18px}
+.pcard,.pcard.first,.method,.pm>div,.leadcta,.ekaart,.amz,.pframe,.lead.kort,.leadstap{border:0;background:#f5f5f7;border-radius:var(--r);box-shadow:none;padding:26px}
+@media(min-width:900px){.pcard,.pcard.first,.method,.pm>div,.lead.kort,.leadstap{padding:32px}}
+.plist{gap:16px}.pc-rank{display:none}.pc-kort{color:var(--muted)}
+@media(min-width:900px){.pcard{grid-template-columns:1.25fr 1fr;gap:20px 48px}}
+.pc-head h2,.pc-head h3{font-size:1.5rem;letter-spacing:-.03em;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.pc-head .ptag,h3 .ptag{margin-left:0}
+.pc-head .pc-logo:has(>.wordmark){display:none}
+.pc-price strong,.verdict .pc-price strong{font-size:1.7rem;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.sc-lbl{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:400;color:var(--muted)}
+.pc-facts li{padding-bottom:9px}
+.pc-cta{border-top:0;padding-top:4px}
+.pc-cta a:not(.btn),.out a:not(.btn),.mlinks a,.mlinks button,.mtop a:not(.btn){font-weight:400;color:var(--brand);text-decoration:none}.pc-cta a:not(.btn):hover,.out a:not(.btn):hover,.mlinks a:hover{text-decoration:underline}
+.lbl,.lbl.ok,.lbl.warn,.plus h3,.min h3{color:var(--ink);font-weight:600}
+.pm h3{margin:0 0 .5em}
+.fv,.fv.ja,.fv.nee,.fv.deels{font-weight:400;color:var(--ink)}.fv::before,.fv.ja::before,.fv.nee::before,.fv.deels::before,.fv.nv::before{width:auto;height:auto;background:none;font-size:1rem}
+.fv.ja::before{color:#1f7a4a}.fv.nee::before,.fv.nv,.fv.nv::before{color:var(--muted)}.fv.deels::before{color:var(--ink)}
+.verdict{gap:16px}.verdict .card{display:flex;flex-direction:column;align-items:flex-start}.verdict .card h2{font-size:1.5rem}.verdict .card .out{margin:auto 0 0;padding-top:18px}
+.ci{display:none}a.card h2,a.card h3,a.card h2.h3{font-size:1.25rem}a.card .more{font-weight:400}
+.method h2{font-size:1.45rem;margin:0 0 .5em}
+/* tabellen */
+table.data th,table.data td{vertical-align:top}
+table.data thead th,table.matrix thead th,table.side thead th{background:#fff}
+table.side th[scope=row],table.matrix th[scope=row],table.matrix thead th:first-child{background:#fff}table.matrix th[scope=row]{box-shadow:none}
+table.side th[colspan],table.side th[scope=colgroup]{background:#fff!important;font-size:1.15rem;letter-spacing:-.022em;padding-top:32px}
+table.matrix .fv{white-space:nowrap}table.matrix td{min-width:126px}
+th .ptag{margin:4px 0}.ov-cta .btn{min-height:44px;font-size:.95rem;white-space:nowrap}
+.wordmark{font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+@media(max-width:699px){
+ table.stack th[scope=row],table.matrix th[scope=row]{padding:18px 0 6px;background:#fff}
+ table.stack td,table.matrix td{padding:10px 12px 10px 0;border-top:0;border-bottom:1px solid var(--line)}
+ table.stack tbody tr,table.matrix tbody tr{border-top:0;margin-bottom:18px}
+ table.side .fv{white-space:normal}
+}
+.scrollhint{color:var(--muted);font-size:.9rem}
+/* filters */
+.filters h2{font-size:1.45rem;margin:0 0 .5em}.check{align-items:center}.check input{margin-top:0}
+.empty{background:#f5f5f7;border-radius:18px;padding:16px 20px}
+/* keuzehulp */
+.mgrid{gap:16px}.quiz fieldset{margin-bottom:30px}
+.mpanel h2,.mpanel h3{color:var(--ink)}.mpanel h2{font-size:1.3rem;letter-spacing:-.025em}.mpanel .big{color:var(--ink);font-weight:600;letter-spacing:-.05em;font-size:clamp(2.1rem,5vw,3rem);line-height:1.04}
+@media(min-width:900px){.mpanel{top:76px}}
+.mtop>li,.mtop>li.first{border:0;background:#fff;border-radius:18px;padding:18px 20px}
+.match-cta{min-height:0;margin-top:16px}.match-cta .btn{font-size:1.04rem}
+/* offerte */
+.leadcta{grid-template-columns:minmax(0,1fr) auto;padding:22px 26px;margin:28px 0}.leadcta .fh{font-weight:600;font-size:1.2rem;letter-spacing:-.022em}.leadcta p:not(.fh){color:var(--muted)}
+@media(max-width:600px){.leadcta{grid-template-columns:minmax(0,1fr)}}
+.pframe-if{border-radius:var(--r)}
+.ekaarten{gap:16px}.ekaart{gap:10px}.ekaart-usp{font-size:1rem;color:var(--muted)}
+.amz{margin:20px 0}
+/* lijsten met links */
+.gidslijst li,.gidslijst li:first-child{border-bottom:1px solid var(--line);display:block;color:var(--muted)}.gidslijst li>a{justify-content:space-between}
+.gidslijst a::after,.gidslijst a:hover::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid #8e8e93;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.postlist li{border-color:var(--line)}
+/* afwerking */
+.card.result .big{font-weight:600;font-size:clamp(2.3rem,5.4vw,3.2rem);letter-spacing:-.05em;line-height:1.04;color:var(--ink);margin:2px 0 6px}
+#r-jaren.big{font-size:clamp(1.9rem,4vw,2.5rem);letter-spacing:-.04em}
+@media(pointer:coarse){.wrap>p>a:only-child,.sub>a{display:inline}}
+table.stack th a{min-width:0}
+.crumbs a{min-width:0;padding:13px 4px;margin:-13px -4px}
+.article .stamp,.prose .stamp,.article .src,.prose .src,.article .post-meta,.prose .post-meta{font-size:.94rem}.article .pnoot,.prose .pnoot{font-size:.88rem}
+.btn{text-align:center}
+.filters .count:empty{display:none}.filters>*:last-child{margin-bottom:0}
+.mgrid+p,.mgrid+.sub{margin-top:28px}
+.mgrid~.method{margin-top:28px}
+@media(max-width:699px){table.stack td:last-child:nth-child(even){grid-column:1/-1}}
+/* merklogo's in cellen komen pas na de build erin, daarom zonder klassenaam */
+td>span>img[src^="/logos/"],th>span>img[src^="/logos/"]{display:block;margin:0 0 6px}
+main:not(.full) article>.table-wrap{overflow-x:auto}
+/* uitslag keuzehulp: offerteknop vóór de toelichting */
+.mpanel{display:flex;flex-direction:column;align-items:stretch}.mpanel>*{flex:none}
+.mpanel>.why:has(+.leadlink){order:1}.mpanel>.leadlink~*{order:2}
+.mpanel>.leadlink{margin:6px 0 18px}.mpanel>h3{margin-top:22px}.mpanel .why{padding-left:20px}
+@media(max-width:899px){.stickycta{font-size:.9rem;letter-spacing:-.02em;min-height:48px;padding:8px 14px}.stickycta svg{display:none}}
