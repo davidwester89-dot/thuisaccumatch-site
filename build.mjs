@@ -77,7 +77,7 @@ const ZOEK21_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new 
 const homeDatumBody = (p, d) => (p.path === '/' && typeof p.body === 'string' ? { ...p, body: p.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmtDate(d)}</time>`) } : p);
 // Taalronde 22-12: 'Je zet hem zelf neer' (Marstek), 'Enphase-micro-omvormers' (Enphase). L7.
 export const DUBBEL28_UPD = '2026-12-28';
-export const DUBBEL28_PADEN = new Set(['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/']); // verbetervraag 28-12: dubbele energiebelasting, besluit Rijksoverheid 7-12
+export const DUBBEL28_PADEN = new Set(['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/']); // verbetervraag 28-12: dubbele energiebelasting, besluit Rijksoverheid 7-12
 const DUBBEL28_IN_BUILD = (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= DUBBEL28_UPD;
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/vergelijken/', '/over/', '/merken/', '/merken/homewizard/', '/merken/byd/', '/merken/anker-solix/', '/merken/solaredge/', '/merken/huawei/', '/merken/sessy/', '/merken/zonneplan/']); // taalronde 27-12: 'de datasheet'

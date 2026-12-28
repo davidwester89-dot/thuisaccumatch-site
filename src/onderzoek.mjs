@@ -2,7 +2,7 @@ import { SITE, ORG } from './layout.mjs';
 export const ONDERZOEK_DATUM = '2026-11-17';
 export const ONDERZOEK_PAD = '/onderzoek/thuisbatterij-dynamisch-contract-2026/';
 export const ONDERZOEK_URL = SITE.domain + ONDERZOEK_PAD;
-const bron = 'https://api.energyzero.nl/v1/energyprices?fromDate=2025-12-31T23:00:00.000Z&amp;tillDate=2026-10-18T21:59:59.999Z&amp;interval=4&amp;usageType=1&amp;inclBtw=false';
+const bron = 'https://api.energyzero.nl/v1/energyprices?fromDate=2025-12-31T23:00:00.000Z&amp;tillDate=2026-01-31T22:59:59.999Z&amp;interval=4&amp;usageType=1&amp;inclBtw=false';
 export const onderzoek = {
   path: ONDERZOEK_PAD, title: 'Thuisbatterij en dynamisch contract: 291 dagen data (2026)', h1: 'Thuisbatterij en dynamisch contract: 291 dagen uit 2026', crumb: 'Onderzoek uurprijzen', og: 'thuisaccu-dynamisch-energiecontract',
   description: 'Controleer onze analyse van 291 dagen uurprijzen uit 2026. Download prijsdata, scenario’s en rekencode. Met methode, afrondingsmarges en beperkingen.',

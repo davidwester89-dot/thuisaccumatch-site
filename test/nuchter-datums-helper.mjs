@@ -117,7 +117,7 @@ export const taal24 = (pad) => ['/salderingsregeling-stopt-2027/', '/blog/thuisb
 export const TAAL23_DATUM = '2026-12-23';
 export const taal23 = (pad) => ['/blog/anker-solix-solarbank-3-pro/'].includes(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL23_DATUM;
 export const DUBBEL28_DATUM = '2026-12-28';
-export const dubbel28 = (pad) => ['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/'].includes(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= DUBBEL28_DATUM;
+export const dubbel28 = (pad) => ['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/'].includes(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= DUBBEL28_DATUM;
 export const TAAL27_DATUM = '2026-12-27';
 export const taal27 = (pad) => ['/blog/thuisbatterij-terugleverkosten-2027/', '/blog/thuisbatterij-rendabel-2027/', '/blog/thuisbatterij-dynamisch-contract/', '/vergelijken/', '/over/', '/merken/', '/merken/homewizard/', '/merken/byd/', '/merken/anker-solix/', '/merken/solaredge/', '/merken/huawei/', '/merken/sessy/', '/merken/zonneplan/'].includes(pad) && (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL27_DATUM;
 export const TAAL26_DATUM = '2026-12-26';
