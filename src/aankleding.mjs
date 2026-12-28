@@ -8,6 +8,7 @@ import { REGELS, MIDDEN, SLOT, KAART_OVERSLAAN, EIGEN } from './aankleding.confi
 
 const MAP = 'src/assets/img/kop';
 const A = '<!--a-->', Z = '<!--/a-->';
+// Klassen die pas in de laatste stap ontstaan; de css-snoei per pagina leest ze hier: 'duo', 'n2', 'n3', 'n4', 'twee', 'groot', 'foto', 'scene', 'los', 'pc-foto', 'rijfoto'.
 const LEEG = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'path', 'rect', 'circle', 'line', 'polyline', 'polygon', 'ellipse', 'col', 'wbr', 'use']);
 
 // Breedte en hoogte uit de webp zelf, zodat de pagina niet verspringt tijdens het laden.
@@ -20,12 +21,21 @@ function maat(bestand) {
   }
   return maten.get(bestand);
 }
+// Fabrikantfoto's: foto-<merk> = product op wit (het wit valt weg tegen de achtergrond) of al vrijstaand, scene-<merk> = sfeerfoto met ronde hoeken.
+const doorzichtig = (bestand) => { const d = readFileSync(join(MAP, bestand)); return d.toString('latin1', 12, 16) === 'VP8X' && (d[20] & 0x10) > 0; };
+// Met een plus staan er meer foto's naast elkaar: 'foto-quatt+foto-remeha'.
 const beeld = (base, naam, { klas = '', eerst = false, klein = false } = {}) => {
+  if (naam.includes('+')) return `<span class="duo n${naam.split('+').length}">${naam.split('+').map((n) => beeld(base, n, { klas, eerst, klein })).join('')}</span>`;
+  const soort = /^(foto|scene)-/.exec(naam);
+  if (soort) klas = `${klas} ${soort[1]}${soort[1] === 'foto' && doorzichtig(`${naam}.webp`) ? ' los' : ''}`.trim();
   const f = `${naam}${klein ? '-k' : ''}.webp`, [w, h] = maat(f);
   return `<img${klas ? ` class="${klas}"` : ''} src="${base}/img/kop/${f}" width="${w}" height="${h}" alt="" ${eerst ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
 
-export const beeldVoor = (pad) => { const r = REGELS.find(([re]) => re.test(pad)); return r && r[1]; };
+export const bestaat = (naam) => naam.split('+').every((n) => existsSync(join(MAP, `${n}.webp`)) && existsSync(join(MAP, `${n}-k.webp`)));
+// Een regel mag ook een functie zijn (pad => naam). Bestaat de foto nog niet (nieuw merk), dan telt de volgende regel.
+const zoek = (regels, pad) => { for (const [re, n] of regels) if (re.test(pad)) { const naam = typeof n === 'function' ? n(pad) : n; if (naam === null || bestaat(naam)) return naam; } return null; };
+export const beeldVoor = (pad) => zoek(REGELS, pad);
 const klas = (attr) => (attr.match(/class="([^"]*)"/) || [, ''])[1].split(/\s+/);
 
 /** Elementen van het bovenste niveau in een stuk html: { tag, attr, van, tot }. */
@@ -65,21 +75,22 @@ export function kleedAan(html, pad, base = '') {
   if (!titel) return html.replace(/[\u0001\u0002]/g, '');
   html = `${html.slice(0, i)}${A}<div class="kopb${eigenBeeld ? ' eigen' : ''}"><div class="kopb-in"><div class="kopb-t">${Z}${html.slice(i + 1, j)}${rest.slice(0, tot)}${A}</div>${eigenBeeld ? '' : `<div class="kopb-b">${beeld(base, naam, { eerst: true })}</div>`}</div></div>${Z}${rest.slice(tot)}`;
   // Kaarten: het beeld van de pagina waar de kaart heen gaat.
-  if (!KAART_OVERSLAAN.test(pad)) html = html.replace(/<a class="card[^"]*" href="([^"#?]+)"[^>]*>(?!\s*<(?:img|span class="vsl))/g, (t, h) => {
+  if (!KAART_OVERSLAAN.test(pad)) html = html.replace(/<a class="card[^"]*" href="([^"#?]+)"[^>]*>(?!\s*<img)(\s*<span class="vsl)?/g, (t, h, vs) => {
     const n = beeldVoor(h.startsWith(base) ? h.slice(base.length) : h);
+    if (vs) return n && n.includes('+') ? t.replace(vs, `${A}<span class="kaartb">${beeld(base, n, { klein: true })}</span>${Z}${vs}`) : t;
     return n && h.startsWith('/') ? `${t}${A}<span class="kaartb">${beeld(base, n, { klein: true })}</span>${Z}` : t;
   });
   // Halverwege een artikel: een groot beeld bij het onderwerp, vóór het derde kopje.
-  const m = MIDDEN.find(([re]) => re.test(pad));
-  if (m && m[1] && m[1] !== naam) {
+  const m = zoek(MIDDEN, pad);
+  if (m && m !== naam) {
     let n = 0; const kopjes = [...html.matchAll(/<h2\b/g)].map((x) => x.index), art = html.indexOf('<article'), einde = html.indexOf('</article>');
     const eigen = kopjes.filter((x) => art >= 0 && x > art && x < einde);
-    if (eigen.length >= 5) { n = eigen.slice(2, -1).find((x) => opTopniveau(html, art, x)); if (n) html = `${html.slice(0, n)}${A}<div class="middenb">${beeld(base, m[1])}</div>${Z}${html.slice(n)}`; }
+    if (eigen.length >= 5) { n = eigen.slice(2, -1).find((x) => opTopniveau(html, art, x)); if (n) html = `${html.slice(0, n)}${A}<div class="middenb${/\+/.test(m) ? ' twee' : /^scene-/.test(m) ? ' groot' : ''}">${beeld(base, m)}</div>${Z}${html.slice(n)}`; }
   }
   // Slotblok: staat er onderaan al een blok met een knop, dan krijgt dat een beeld. Anders komt er een blok bij.
   const s = SLOT.beeld && !(SLOT.overslaan && SLOT.overslaan.test(pad)) && SLOT.beeld(pad);
   if (s) {
-    const l = [...html.matchAll(new RegExp(`<(div|aside|section) class="(?:${SLOT.klassen || 'cta'})(?: [^"]*)?"[^>]*>`, 'g'))].filter((m) => { const b = stukken(html.slice(m.index))[0]; return b && /class="btn/.test(html.slice(m.index, m.index + b.tot)); }).at(-1), plaatje = `<span class="slotb-b">${beeld(base, s)}</span>`;
+    const l = [...html.matchAll(/<(div|aside|section) class="cta(?: [^"]*)?"[^>]*>/g)].filter((m) => { const b = stukken(html.slice(m.index))[0]; return b && /class="btn/.test(html.slice(m.index, m.index + b.tot)); }).at(-1), plaatje = `<span class="slotb-b">${beeld(base, s)}</span>`;
     const blok = SLOT.blok(pad, base), voet = html.search(SLOT.voor || /<p class="report">/), eind = html.indexOf('</main>');
     if (l && l.index > eind - (eind - html.indexOf('<main')) * 0.45) html = `${html.slice(0, l.index)}${l[0]}${A}${plaatje}${Z}${html.slice(l.index + l[0].length)}`;
     else if (voet > 0) html = `${html.slice(0, voet)}${A}<div class="slotb slotb-los">${plaatje}<p class="slotb-kop">${blok.kop}</p><p>${blok.zin}</p>${blok.knop}</div>${Z}${html.slice(voet)}`;
@@ -96,4 +107,3 @@ function opTopniveau(html, art, p) {
   }
   return d === 1;
 }
-export const bestaat = (naam) => existsSync(join(MAP, `${naam}.webp`)) && existsSync(join(MAP, `${naam}-k.webp`));
