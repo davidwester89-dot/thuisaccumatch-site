@@ -1,6 +1,6 @@
 // Checkrapport 30-11: onderzoek (291 dagen) en rekentools aanhalen vanaf kosten, 5 kWh, 10 kWh en vergelijken.
 // Geen nieuwe cijfers. Keuzehulp blijft op 24-11 (geen bodywijziging; hercrawl via IndexNow, niet via een datumlift).
-import { apple27, APPLE_DATUM } from './nuchter-datums-helper.mjs';
+import { dubbel28, DUBBEL28_DATUM } from './nuchter-datums-helper.mjs'; import { apple27, APPLE_DATUM } from './nuchter-datums-helper.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ const DATUM = '2026-11-30';
 const G3 = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/blog/thuisbatterij-5-kwh/']); // + 5 kWh-blog: Amazon-links 2-12 // Golf 3 (2-12): eigen bodywijziging, datum 2026-12-02
 const NOOT = new Set(['/blog/thuisbatterij-5-kwh/', '/blog/thuisbatterij-dynamisch-contract/', '/merken/anker-solix/', '/merken/homewizard/', '/thuisaccu-dynamisch-energiecontract/', '/merken/']); // partnerzin kort, live 3-12
 const HW = new Set(['/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/', '/vergelijken/', '/thuisaccu-keuzehulp/', '/gidsen/']); // HomeWizard € 1.095 (webshop), 3-12
-const datumVan = (pad) => taal27(pad) ? TAAL27_DATUM /* taalronde 27-12 */ : taal26(pad) ? TAAL26_DATUM /* taalronde 26-12 */ : taal24(pad) ? TAAL24_DATUM /* taalronde 24-12 */ : taal23(pad) ? TAAL23_DATUM /* taalronde 23-12 */ : taal22(pad) ? TAAL22_DATUM /* taalronde 22-12 */ : zoek21(pad) ? ZOEK21_DATUM : taal21(pad) ? TAAL21_DATUM /* taalronde 21-12 */ : taal20(pad) ? TAAL20_DATUM /* taalronde 20-12 */ : taal19(pad) ? TAAL19_DATUM /* taalronde 19-12 */ : amz11(pad) ? AMZ11_DATUM : taal14(pad) ? TAAL14_DATUM : hw11(pad) ? HW11_DATUM : anker10(pad) ? ANKER10_DATUM : zendure7(pad) ? ZENDURE_DATUM : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
+const datumVan = (pad) => dubbel28(pad) ? DUBBEL28_DATUM : taal27(pad) ? TAAL27_DATUM /* taalronde 27-12 */ : taal26(pad) ? TAAL26_DATUM /* taalronde 26-12 */ : taal24(pad) ? TAAL24_DATUM /* taalronde 24-12 */ : taal23(pad) ? TAAL23_DATUM /* taalronde 23-12 */ : taal22(pad) ? TAAL22_DATUM /* taalronde 22-12 */ : zoek21(pad) ? ZOEK21_DATUM : taal21(pad) ? TAAL21_DATUM /* taalronde 21-12 */ : taal20(pad) ? TAAL20_DATUM /* taalronde 20-12 */ : taal19(pad) ? TAAL19_DATUM /* taalronde 19-12 */ : amz11(pad) ? AMZ11_DATUM : taal14(pad) ? TAAL14_DATUM : hw11(pad) ? HW11_DATUM : anker10(pad) ? ANKER10_DATUM : zendure7(pad) ? ZENDURE_DATUM : tb(pad) ? TB_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : NOOT.has(pad) || HW.has(pad) ? '2026-12-03' : (G3.has(pad) || pad === '/vergelijken/' ? '2026-12-02' : DATUM); // /vergelijken/: partners eerst 2-12
 
 test('traffic 30-11: onderzoek en rekentools in de lopende tekst, datums op de pushdag', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', LEADS_PREVIEW: '' }, stdio: 'ignore' });

@@ -9,6 +9,7 @@ image: thuisbatterij-rendabel-2027
 image_alt: Schuin dak van een woning vol zonnepanelen zonder merkopdruk, onder een blauwe lucht
 tools: /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/, /capaciteit-thuisaccu-berekenen/, /einde-salderen-berekenen/
 sources:
+- Rijksoverheid: dubbele belasting thuisbatterijen te voorkomen vanaf 2027 | https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027
 - Rijksoverheid: salderingsregeling stopt in 2027 | https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
 - Milieu Centraal: zonnestroom als de saldering stopt | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/zonnestroom-als-de-saldering-stopt-dit-moet-je-weten/
@@ -123,7 +124,7 @@ Panelen leveren per euro meer op dan een batterij. Milieu Centraal noemt isolere
 ## Wat er in 2027 nog verandert
 
 - **Lagere energiebelasting.** Vanaf 1 januari 2027 is de energiebelasting op stroom 8,80 cent per kWh zonder btw, tegen 9,161 cent in 2026. De Eerste Kamer nam het Belastingplan op 15 december 2026 aan. Elke kWh uit de batterij wordt daardoor iets minder waard.
-- **Dubbele energiebelasting.** Laad je van het net en lever je later terug, dan krijg je de energiebelasting van het laden niet terug. In de Kamerbrief over de 500-regelaanpak van 8 oktober 2026 schrijft het kabinet dat het dubbele heffing wil voorkomen: "Dat zou namelijk de opkomst van thuisbatterijen en bi-directioneel laden bij auto’s kunnen afremmen." Maar er is nog geen oplossing. Bij eigen gebruik speelt dit niet.
+- **Dubbele energiebelasting.** Laad je van het net en lever je later terug, dan krijg je de energiebelasting van het laden niet terug. In de Kamerbrief over de 500-regelaanpak van 8 oktober 2026 schrijft het kabinet dat het dubbele heffing wil voorkomen: "Dat zou namelijk de opkomst van thuisbatterijen en bi-directioneel laden bij auto’s kunnen afremmen." Sinds 7 december 2026 is er een regeling: vanaf 1 januari 2027 mogen leveranciers die dubbele belasting voorkomen. Ze moeten dan met de slimme meter aantonen welke stroom alleen in de batterij is opgeslagen en weer is teruggeleverd. Verplicht is het niet, en een leverancier mag er ook later mee beginnen. Vraag dus aan je eigen leverancier of hij het doet. Bij eigen gebruik speelt dit niet.
 
 ## Zo maak je je eigen berekening
 
