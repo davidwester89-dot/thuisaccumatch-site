@@ -3,7 +3,7 @@ title: Thuisbatterij dynamisch contract: welke combinatie werkt?
 seo_title: Welke thuisbatterij past bij een dynamisch contract?
 description: Welke thuisbatterij werkt met jouw dynamische contract? Merkonafhankelijk overzicht van sturing, EMS en btw-teruggave. Vergelijk thuisbatterijen.
 date: 2026-10-19
-updated: 2026-12-02
+updated: 2026-12-28
 checked: 2026-10-19
 image: thuisbatterij-dynamisch-contract
 image_alt: Hoogspanningsmast met stroomkabels tussen herfstbomen
@@ -16,7 +16,7 @@ sources:
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
 - Belastingdienst: tarieven energiebelasting | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/energiebelasting
 - Kamerbrief 500-regelaanpak | https://www.regeldrukmonitor.nl/site/binaries/site-content/collections/documents/2026/10/kamerbrief-500-regelaanpak/kamerbrief-500-regelaanpak.pdf
-- EnergyZero: day-ahead-stroomprijzen per uur | https://api.energyzero.nl/v1/energyprices?fromDate=2025-12-31T23:00:00.000Z&tillDate=2026-10-18T21:59:59.999Z&interval=4&usageType=1&inclBtw=false
+- EnergyZero: day-ahead-stroomprijzen per uur | https://api.energyzero.nl/v1/energyprices?fromDate=2025-12-31T23:00:00.000Z&tillDate=2026-01-31T22:59:59.999Z&interval=4&usageType=1&inclBtw=false
 - HomeWizard: Plug-In Battery | https://www.homewizard.com/nl/plug-in-battery/
 - Sessy | https://www.sessy.nl/
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie

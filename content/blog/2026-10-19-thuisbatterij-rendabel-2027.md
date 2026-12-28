@@ -3,7 +3,7 @@ title: Thuisbatterij rendabel in 2027? Zo reken je het uit
 seo_title: Thuisbatterij rendabel in 2027? Zo reken je het uit
 description: Salderen stopt op 1-1-2027. Is een thuisbatterij dan rendabel met of zonder zonnepanelen, warmtepomp of EV? Check per situatie wat past en vergelijk.
 date: 2026-10-19
-updated: 2026-11-24
+updated: 2026-12-28
 checked: 2026-10-19
 image: thuisbatterij-rendabel-2027
 image_alt: Schuin dak van een woning vol zonnepanelen zonder merkopdruk, onder een blauwe lucht
@@ -17,7 +17,7 @@ sources:
 - Belastingdienst: thuisbatterij en btw | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw
 - Rijksfinanciën: fiscale sleuteltabel 2027 | https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf
 - Kamerbrief 500-regelaanpak | https://www.regeldrukmonitor.nl/site/binaries/site-content/collections/documents/2026/10/kamerbrief-500-regelaanpak/kamerbrief-500-regelaanpak.pdf
-- EnergyZero: day-ahead-stroomprijzen per uur | https://api.energyzero.nl/v1/energyprices?fromDate=2026-01-01T00:00:00.000Z&tillDate=2026-10-18T21:59:59.999Z&interval=4&usageType=1&inclBtw=false
+- EnergyZero: day-ahead-stroomprijzen per uur | https://api.energyzero.nl/v1/energyprices?fromDate=2025-12-31T23:00:00.000Z&tillDate=2026-01-31T22:59:59.999Z&interval=4&usageType=1&inclBtw=false
 - HomeWizard: Plug-In Battery | https://www.homewizard.com/nl/plug-in-battery/
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie
 ---
