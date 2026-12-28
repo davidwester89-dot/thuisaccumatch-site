@@ -52,7 +52,7 @@ Zo lees je de tabel:
 - **Eneco** noemt op de pagina over het modelcontract de tarieven voor bepaalde tijd (1 jaar), inclusief de energiebelasting van 2027. De vergoeding staat daar als negatief bedrag, omdat je die terugkrijgt.
 - **Energiedirect** publiceert per wervingsperiode een tarievenblad. Wij gebruikten dat van de periode vanaf 1 december 2026 (AltijdVoordeel Modelcontract 1 jaar). Op dat blad staat het leveringstarief van € 0,2308 zonder energiebelasting; wij telden de energiebelasting van 2027 (€ 0,1065 met btw) erbij op. De vergoeding staat er als "geen btw".
 
-Vergeleken met oktober zijn de vergoedingen bij Coolblue Energie en Eneco lager geworden en bij Energiedirect hoger. Bij Eneco houd je daardoor ongeveer 1 cent per kWh minder over. Bij de andere twee bleef het netto bedrag gelijk.
+Vergeleken met oktober zijn de vergoedingen bij Coolblue Energie en Eneco lager geworden en bij Energiedirect hoger. Bij Eneco houd je daardoor ongeveer 1 cent per kWh minder over. Bij de andere twee bleef het nettobedrag gelijk.
 
 Twee leveranciers werken anders:
 
@@ -63,17 +63,17 @@ Vattenfall noemt op de pagina over terugleverkosten geen bedrag voor 2027. Heb j
 
 ## Van tarief naar besparing: zo reken je het uit
 
-Een kWh zonnestroom die je in de batterij stopt, lever je niet terug. Je mist dus de netto vergoeding. Maar 's avonds hoef je die stroom niet te kopen. Omdat je bij laden en ontladen ongeveer 10 procent verliest, krijg je van elke kWh zo'n 0,9 kWh terug.
+Een kWh zonnestroom die je in de batterij stopt, lever je niet terug. Je mist dus de nettovergoeding. Maar 's avonds hoef je die stroom niet te kopen. Omdat je bij laden en ontladen ongeveer 10 procent verliest, krijg je van elke kWh zo'n 0,9 kWh terug.
 
-**besparing per kWh in de batterij = 0,9 × stroomprijs − netto vergoeding voor terugleveren**
+**besparing per kWh in de batterij = 0,9 × stroomprijs − nettovergoeding voor terugleveren**
 
-| Leverancier | 0,9 × stroomprijs | Min netto vergoeding | Besparing per kWh |
+| Leverancier | 0,9 × stroomprijs | Min nettovergoeding | Besparing per kWh |
 |---|---|---|---|
 | Coolblue Energie | € 0,2886 | € 0,0050 | € 0,284 |
 | Eneco | € 0,2782 | € 0,0364 | € 0,242 |
 | Energiedirect | € 0,3036 | € 0,0100 | € 0,294 |
 
-Het verschil zit in de stroomprijs en de netto vergoeding. Bij Eneco is stroom goedkoper en houd je voor terugleveren meer over, dus levert een batterij daar per kWh minder op.
+Het verschil zit in de stroomprijs en de nettovergoeding. Bij Eneco is stroom goedkoper en houd je voor terugleveren meer over, dus levert een batterij daar per kWh minder op.
 
 ## Wat dat per jaar betekent
 
@@ -91,10 +91,10 @@ Onze rekentool komt voor de batterij van 5 kWh uit op € 230 per jaar en 15,4 j
 ## Zo reken je het uit voor jouw contract
 
 1. **Zoek je eigen tarieven op.** Je hebt de stroomprijs per kWh nodig (inclusief energiebelasting), de terugleververgoeding en de terugleverkosten vanaf 2027. Ze staan op je tarievenblad, in je bevestiging of in de app van je leverancier.
-2. **Reken je netto vergoeding uit:** terugleververgoeding min terugleverkosten.
-3. **Reken je besparing per kWh uit:** 0,9 × stroomprijs min je netto vergoeding.
+2. **Reken je nettovergoeding uit:** terugleververgoeding min terugleverkosten.
+3. **Reken je besparing per kWh uit:** 0,9 × stroomprijs min je nettovergoeding.
 4. **Schat hoeveel kWh je in de batterij kunt bewaren.** Niet meer dan je teruglevert en niet meer dan je 's avonds en 's nachts verbruikt. De [rekentool voor de capaciteit](/capaciteit-thuisaccu-berekenen/) helpt je daarbij.
-5. **Vermenigvuldig** en deel de prijs van de batterij door de besparing per jaar. Of vul alles in de [rekentool voor de terugverdientijd](/terugverdientijd-thuisaccu-berekenen/) in: daar kun je de stroomprijs en de netto vergoeding zelf aanpassen.
+5. **Vermenigvuldig** en deel de prijs van de batterij door de besparing per jaar. Of vul alles in de [rekentool voor de terugverdientijd](/terugverdientijd-thuisaccu-berekenen/) in: daar kun je de stroomprijs en de nettovergoeding zelf aanpassen.
 
 Weet je nog niet welke batterij past? [Doe de match](/thuisaccu-keuzehulp/): zes vragen over je huis, je panelen en je contract. Meer achtergrond over het onderwerp lees je in onze gids over [terugleverkosten](/terugleverkosten/) en in [salderen stopt 1 januari 2027](/salderingsregeling-stopt-2027/). Wat het einde van de saldering je zonder batterij kost, rekent de [rekentool einde salderen](/einde-salderen-berekenen/) uit. Lees ook [wanneer een thuisbatterij rendabel is in 2027](/blog/thuisbatterij-rendabel-2027/) en [of een batterij met een dynamisch contract extra oplevert](/blog/thuisbatterij-dynamisch-contract/).
 
@@ -110,7 +110,7 @@ Bij de modelcontracten met 1 jaar vaste prijs die wij bekeken: € 0,005 per kWh
 
 ### Wat bespaart een thuisbatterij per kWh na 2027?
 
-Bij die drie modelcontracten € 0,24 tot € 0,29 per kWh zonnestroom die je in de batterij bewaart en zelf gebruikt. Dat is 90 procent van de stroomprijs min de netto vergoeding die je anders voor terugleveren had gekregen.
+Bij die drie modelcontracten € 0,24 tot € 0,29 per kWh zonnestroom die je in de batterij bewaart en zelf gebruikt. Dat is 90 procent van de stroomprijs min de nettovergoeding die je anders voor terugleveren had gekregen.
 
 ### Waarom verschilt de besparing per leverancier?
 
