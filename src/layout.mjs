@@ -63,7 +63,7 @@ const navLinks = (navPath) => NAV.filter(([, , , k]) => !k || NAV_OPT[k]).map(([
 const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 // Per pagina alleen de CSS-regels die de pagina (of een script dat klassen toevoegt) gebruikt. Scheelt ~70% inline CSS.
-const JS_TOKENS = new Set([...['assets/js', 'lib'].flatMap((d) => readdirSync(new URL(`./${d}/`, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(`./${d}/${f}`, import.meta.url), 'utf8')))].join(' ').match(/[A-Za-z][\w-]*/g));
+const JS_TOKENS = new Set([...['assets/js', 'lib'].flatMap((d) => readdirSync(new URL(`./${d}/`, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(`./${d}/${f}`, import.meta.url), 'utf8'))), readFileSync(new URL('./aankleding.mjs', import.meta.url), 'utf8') /* kop, kaarten en slotblok komen er na de opmaak bij */].join(' ').match(/[A-Za-z][\w-]*/g));
 function splitRules(css) {
   const out = []; let i = 0;
   while (i < css.length) {

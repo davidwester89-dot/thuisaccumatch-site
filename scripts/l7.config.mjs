@@ -2,6 +2,9 @@
 import { execSync, execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 export const CFG = {
+  stripCta: [
+    /<!--a-->[\s\S]*?<!--\/a-->/g, // Aankleding 28-12 (src/aankleding.mjs): beeld in de kop, op kaarten en in het slotblok. Alleen vormgeving, de tekst van de pagina blijft gelijk.
+  ],
   // Geen datumlift door alleen een gewijzigd kind; bij eigen body geldt de gewone L7-plicht.
   bodyOnlyHubs: ["/blog/", "/gidsen/"],
   build: (dir, env) => { execSync('node build.mjs', { cwd: dir, env, stdio: 'ignore' }); return join(dir, 'dist'); },
