@@ -95,7 +95,7 @@ const opbouw = ({ faq, bijgewerkt, tools, gidsen }) => {
 <section class="hs hs-lees"><div class="wrap">
 <div class="leesrij"><h2>Wat verandert er in 2027?</h2><div>
 <p>Tot en met 2026 streep je teruggeleverde zonnestroom weg tegen de stroom die je op andere momenten van het net haalt. Vanaf 1 januari 2027 kan dat niet meer (Rijksoverheid). Voor teruggeleverde stroom krijg je dan een vergoeding van je leverancier, maar na aftrek van terugleverkosten is dat bij een vast of variabel contract netto rond de halve cent per kWh (Milieu Centraal).</p>
-<p>Stroom die je inkoopt kost gemiddeld zo'n € ${komma(STROOMPRIJS, 2)} per kWh (CBS, september 2026). Elke kWh zonnestroom die je zelf gebruikt in plaats van teruglevert, is dus veel meer waard. Een thuisbatterij, ook wel thuisaccu, is één manier om dat te doen, maar niet de enige en niet altijd de goedkoopste.</p>
+<p>Stroom die je inkoopt, kost gemiddeld zo'n € ${komma(STROOMPRIJS, 2)} per kWh (CBS, september 2026). Elke kWh zonnestroom die je zelf gebruikt in plaats van teruglevert, is dus veel meer waard. Een thuisbatterij, ook wel thuisaccu, is één manier om dat te doen, maar niet de enige en niet altijd de goedkoopste.</p>
 <p>Alles over de nieuwe regels lees je in <a href="/salderingsregeling-stopt-2027/">Salderingsregeling stopt in 2027</a>. Wat het jou kost, reken je uit met <a href="/einde-salderen-berekenen/">einde salderen berekenen</a>.</p></div></div>
 <div class="leesrij"><h2>Zo vergelijken we.</h2><div>
 <p><strong>Bron bij alles.</strong> Merkgegevens komen van de site van het merk, stroomprijzen van het CBS, regels van de Rijksoverheid, de ACM en de Belastingdienst.</p>
