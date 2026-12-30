@@ -34,7 +34,7 @@ Een batterij slaat zonnestroom op die je overdag overhoudt. In de winter houd je
 ## Wanneer de combinatie wel loont
 
 - **Warm water in de zomer.** Een warmtepomp met boilervat verwarmt ook in de zomer water. Dat kan overdag direct op zonnestroom, of 's avonds uit de batterij.
-- **Dynamisch contract.** Met slimme sturing laadt de batterij op uren met lage stroomprijs, ook in de winter, en ontlaadt hij als de prijs hoog is en je warmtepomp draait. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
+- **Dynamisch contract.** Met slimme sturing laadt de batterij als de stroomprijs laag is, ook in de winter, en ontlaadt hij als de prijs hoog is en je warmtepomp draait. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
 - **Veel panelen.** Heb je zoveel panelen dat je ook in het voor- en najaar overschot hebt, dan raakt de batterij vaker vol.
 
 ## Eerst warmtepomp of eerst batterij?
