@@ -8,7 +8,6 @@ checked: 2026-12-31
 tools: /thuisaccu-keuzehulp/, /terugverdientijd-thuisaccu-berekenen/, /capaciteit-thuisaccu-berekenen/
 sources:
 - Milieu Centraal: thuisbatterij | https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/
-- Nadere regels Subsidie Thuisbatterij Provincie Flevoland | https://lokaleregelgeving.overheid.nl/CVDR750157/3
 - Belastingdienst: thuisbatterij en btw | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw
 - Zonneplan: thuisbatterij subsidie | https://www.zonneplan.nl/thuisbatterij/subsidie/
 - Consumentenbond: Warmtefonds en Energiebespaarlening | https://www.consumentenbond.nl/energiebesparende-maatregelen/warmtefonds
