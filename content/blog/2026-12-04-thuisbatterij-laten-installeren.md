@@ -36,7 +36,7 @@ Op alles betaal je 21% btw. Bij sommige aanbieders zit de installatie al in de p
 
 Laat een vaste batterij plaatsen door een erkend installateur. De Brandweer verwijst naar echteinstallateur.nl om een gecertificeerde installateur te vinden die ook thuisbatterijen plaatst, en raadt een onderhoudscontract aan. Een vakman sluit de batterij aan op een **eigen groep** volgens de NEN 1010-norm.
 
-Een **stekkerbatterij** steek je zelf in een geaard stopcontact. Gebruik geen verlengsnoer of stekkerblok, zet hem liefst op een aparte groep en maximaal één batterij per groep. Wil je er meer, schakel dan toch een installateur in. Het verschil lees je in [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/).
+Een **stekkerbatterij** steek je zelf in een geaard stopcontact. Gebruik geen verlengsnoer of stekkerblok, zet hem liefst op een aparte groep en sluit maximaal één batterij per groep aan. Wil je er meer, schakel dan toch een installateur in. Het verschil lees je in [stekkerbatterij of vaste thuisaccu](/stekkerbatterij-of-vaste-thuisaccu/).
 
 ## Waar komt de batterij te hangen?
 
@@ -56,7 +56,7 @@ Meer tips in [thuisaccu veilig plaatsen](/thuisaccu-veiligheid/).
 2. **Offerte.** Daarin staan de batterij, de installatie, eventuele meterkastaanpassingen en noodstroom.
 3. **Plaatsing.** Batterij ophangen, eigen groep aanleggen, aansluiten op omvormer en net.
 4. **Instellen.** De app of het energiemanagementsysteem koppelen, zodat de batterij slim laadt.
-5. **Oplevering.** Vraag om de gegevens van de batterij en een uitleg wat je bij storing doet.
+5. **Oplevering.** Vraag om de gegevens van de batterij en uitleg over wat je bij storing doet.
 
 ## Welke maat laat je installeren?
 

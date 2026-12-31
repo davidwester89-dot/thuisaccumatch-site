@@ -60,13 +60,13 @@ Gebruik je de batterij alleen voor je eigen zonnestroom, dan krijg je de btw nie
 
 ## Wat kost een thuisbatterij zonder subsidie?
 
-Bij de merken die prijzen tonen kost een thuisaccu € 1.095 voor een stekkerbatterij tot € 9.400 voor 15 kWh. De installatie van een vaste batterij kost € 850 tot € 1.450. Een overzicht per merk en per kWh staat bij [wat kost een thuisaccu](/thuisaccu-kosten/).
+Bij de merken die prijzen tonen, kost een thuisaccu € 1.095 voor een stekkerbatterij tot € 9.400 voor 15 kWh. De installatie van een vaste batterij kost € 850 tot € 1.450. Een overzicht per merk en per kWh staat bij [wat kost een thuisaccu](/thuisaccu-kosten/).
 
 Omdat er geen subsidie is, telt de maat extra mee. Een te grote batterij raakt niet vol en verdient zich minder snel terug. Reken je maat uit met [capaciteit berekenen](/capaciteit-thuisaccu-berekenen/) of lees welke maat bij je past: [5 kWh](/blog/thuisbatterij-5-kwh/), [10 kWh](/blog/thuisbatterij-10-kwh/), [15 kWh](/blog/thuisbatterij-15-kwh/) of [20 kWh](/blog/thuisbatterij-20-kwh/).
 
 ## Moet je wachten op subsidie?
 
-Nee. Er is geen landelijke subsidie aangekondigd. Milieu Centraal verwacht wel dat batterijen de komende jaren goedkoper worden. Vanaf 1 januari 2027 stopt de salderingsregeling, en dan wordt zelf je zonnestroom gebruiken belangrijker. Wanneer kopen slim is, lees je in [thuisbatterij kopen voor of na 2027](/blog/thuisbatterij-kopen-voor-of-na-2027/).
+Nee. Er is geen landelijke subsidie aangekondigd. Milieu Centraal verwacht wel dat batterijen de komende jaren goedkoper worden. Vanaf 1 januari 2027 stopt de salderingsregeling, en dan wordt het belangrijker om je zonnestroom zelf te gebruiken. Wanneer kopen slim is, lees je in [thuisbatterij kopen voor of na 2027](/blog/thuisbatterij-kopen-voor-of-na-2027/).
 
 ## Veelgestelde vragen
 
