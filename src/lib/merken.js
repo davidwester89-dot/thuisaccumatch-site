@@ -29,7 +29,7 @@ export const MERKEN = {
     lijnen: [['Solarbank 3 Pro (Solarbank 3 E2700 Pro)', '2,688 kWh, tot 3.600 W bidirectioneel opladen en ontladen, 4 MPPT’s voor zonnepanelen'], ['BP2700-accupakket', 'Tot vijf extra accupakketten: 16 kWh per groep; tot drie groepen parallel, 48 kWh'], ['Off-grid-stopcontact', '1200 W, als noodstroomoplossing']],
     plus: ['Plug-in: aan te sluiten op een stopcontact', 'LiFePO4-cellen en 10 jaar kwaliteitsgarantie', 'Anker Intelligence gebruikt dynamische tarieven'],
     min: ['Boven 800 W totaal uitgangsvermogen raadt Anker installatie door vakmensen aan', 'Eén accu is 2,688 kWh; voor 10 kWh of meer heb je extra accupakketten nodig'],
-    prijzen: [['Solarbank 3 E2700 Pro (2,688 kWh)', '€ 1.599', 'Prijs in de webshop van Anker SOLIX'], ['Solarbank 3 E2700 Pro + 4 bifaciale zonnepanelen', '€ 2.999', 'Pakket in de webshop van Anker SOLIX']],
+    prijzen: [['Solarbank 3 E2700 Pro (2,688 kWh)', '€ 1.299', 'Prijs in de webshop van Anker SOLIX'], ['Solarbank 3 E2700 Pro + 4 bifaciale zonnepanelen', '€ 2.999', 'Pakket in de webshop van Anker SOLIX']],
     voor: 'Wie een stekkerbatterij zoekt die later uit te breiden is, met zonnepanelen direct op de batterij.',
     // Nieuw merk op 6-11-2026: publicatie- en controledatum van deze pagina.
     datum: '2026-11-06', extraChecked: '2026-11-06',
@@ -121,7 +121,7 @@ export const FEATURES = {
     app: { v: 'ja', t: 'Anker-app', s: S.ankSb3 },
     dynamisch: { v: 'ja', t: 'Anker Intelligence gebruikt dynamische tarieven', s: S.ankSb3 },
     garantie: { v: 'ja', t: 'Kwaliteitsgarantie van 10 jaar', s: S.ankSb3 },
-    prijs: { v: 'ja', t: '€ 1.599 (Solarbank 3 E2700 Pro) in de eigen webshop', s: S.ankSerie },
+    prijs: { v: 'ja', t: '€ 1.299 (Solarbank 3 E2700 Pro) in de eigen webshop', s: S.ankSerie },
   },
   homewizard: {
     stekker: { v: 'ja', t: 'Stekker in een bestaand stopcontact', s: S.hwBat },

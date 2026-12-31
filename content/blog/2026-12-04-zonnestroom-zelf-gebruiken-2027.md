@@ -19,7 +19,7 @@ Na 1 januari 2027 bespaart elke kWh zonnestroom die je zelf gebruikt ongeveer 26
 
 ## Waarom zelf gebruiken na 2027 meer oplevert
 
-Tot en met 2026 streept je leverancier teruggeleverde en afgenomen stroom tegen elkaar weg. Vanaf 2027 niet meer. Voor terugleveren krijg je een vergoeding, maar daar staan vaak terugleverkosten tegenover.
+Tot en met 2026 streepte je leverancier teruggeleverde en afgenomen stroom tegen elkaar weg. Vanaf 2027 niet meer. Voor terugleveren krijg je een vergoeding, maar daar staan vaak terugleverkosten tegenover.
 
 In het rekenvoorbeeld van Milieu Centraal (10 panelen, ongeveer 3.500 kWh per jaar, 30% direct zelf gebruikt) is de zonnestroom tot en met 2026 ongeveer € 910 per jaar waard en vanaf 2027 ongeveer € 285. Het verschil is zo'n **€ 625 per jaar**. Wat het voor jou is, rekent de [rekentool einde salderen](/einde-salderen-berekenen/) uit.
 

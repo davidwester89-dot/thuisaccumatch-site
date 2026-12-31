@@ -48,7 +48,7 @@ Ook met een stekker geldt: zet hem niet op een groep waar al veel op draait. Een
 
 ## Met een dynamisch contract
 
-De app van Zendure kan laden als stroom goedkoop is en ontladen als hij duur is. Met een dynamisch energiecontract verdien je zo meer dan alleen met je eigen zonnestroom. Vanaf 2027 stopt de salderingsregeling, en dan telt elke kWh die je zelf gebruikt in plaats van terug te leveren. Hoe dat werkt, lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
+De app van Zendure kan laden als stroom goedkoop is en ontladen als hij duur is. Met een dynamisch energiecontract verdien je zo meer dan alleen met je eigen zonnestroom. Sinds 2027 is de salderingsregeling gestopt, en telt elke kWh die je zelf gebruikt in plaats van terug te leveren. Hoe dat werkt, lees je in [thuisbatterij met dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
 
 ## Voor wie past hij?
 
@@ -56,7 +56,7 @@ De app van Zendure kan laden als stroom goedkoop is en ontladen als hij duur is.
 - Je wilt zelf installeren, zonder installateur.
 - Je wilt klein beginnen en later uitbreiden.
 
-Heb je geen zonnepanelen? Dan kan het nog steeds, met een dynamisch contract. Reken eerst uit hoeveel opslag je nodig hebt met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/). Verbruik je veel, kijk dan naar [thuisbatterij 10 kWh](/blog/thuisbatterij-10-kwh/). Wil je eerst weten wat zonnepanelen zelf kosten, lees dan [zonnepanelen kosten in 2026](https://verduurzaammatch.nl/blog/zonnepanelen-kosten-2026/) op VerduurzaamMatch.
+Heb je geen zonnepanelen? Dan kan het nog steeds, met een dynamisch contract. Reken eerst uit hoeveel opslag je nodig hebt met de [rekentool capaciteit](/capaciteit-thuisaccu-berekenen/). Verbruik je veel, kijk dan naar [thuisbatterij 10 kWh](/blog/thuisbatterij-10-kwh/). Wil je eerst weten wat zonnepanelen zelf kosten, lees dan [zonnepanelen kosten in 2027](https://verduurzaammatch.nl/blog/zonnepanelen-kosten-2026/) op VerduurzaamMatch.
 
 {{knop:zendure}}
 

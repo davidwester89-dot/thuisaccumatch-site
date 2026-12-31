@@ -92,8 +92,8 @@ test('datums: ISO, d-m-jjjj, maandnaam en afkorting; 31 november is niet parseer
 });
 
 test('BEKEND_L4 Anker Black Friday: hercheck 13-11 en 01-12, daarna weer rood, en alleen die tekst', () => {
-  const bf = '/merken/anker-solix/ (A): actie en prijs zonder einddatum: Black Friday nu € 1.599';
-  const andere = '/merken/anker-solix/ (A): actie en prijs zonder einddatum: korting € 1.599';
+  const bf = '/merken/anker-solix/ (A): actie en prijs zonder einddatum: Black Friday nu € 1.299';
+  const andere = '/merken/anker-solix/ (A): actie en prijs zonder einddatum: korting € 1.299';
   assert.deepEqual(BEKEND_L4.map((b) => b.tot).sort(), ['2026-11-13', '2026-12-01']);
   assert.ok(BEKEND_L4.every((b) => b.pad === '/merken/anker-solix/' && b.alleen.test(bf)));
   assert.ok(isBekend(bf, BEKEND_L4, '2026-11-06') && isBekend(bf, BEKEND_L4, '2026-11-13'));

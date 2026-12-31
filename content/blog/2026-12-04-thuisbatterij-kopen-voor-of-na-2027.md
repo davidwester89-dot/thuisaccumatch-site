@@ -1,7 +1,7 @@
 ---
-title: Thuisbatterij kopen: nu of na 1 januari 2027?
-seo_title: Thuisbatterij kopen: nu of na 1 januari 2027?
-description: Salderen stopt op 1 januari 2027. Kun je nu een thuisbatterij kopen of beter wachten? Wat de batterij in 2026 en 2027 doet en waar je op let.
+title: Thuisbatterij kopen in 2027: nu of later?
+seo_title: Thuisbatterij kopen in 2027: nu of wachten?
+description: Salderen is op 1 januari 2027 gestopt. Kun je nu een thuisbatterij kopen of beter wachten? Wat de batterij in 2027 oplevert en waar je op let.
 date: 2026-12-04
 updated: 2026-12-06
 checked: 2026-12-04
@@ -14,31 +14,31 @@ sources:
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie
 - Belastingdienst: thuisbatterij en btw | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw
 ---
-Tot en met 31 december 2026 levert een thuisbatterij met zonnepanelen bijna niets op, omdat je nog mag salderen. Vanaf 1 januari 2027 wel. Kopen kan dus prima nu, maar laat hem rond de jaarwisseling plaatsen. Wacht je tot het voorjaar, dan mis je weinig, maar de vraag naar installateurs groeit snel.
+Tot en met 31 december 2026 leverde een thuisbatterij met zonnepanelen bijna niets op, omdat je nog mocht salderen. Sinds 1 januari 2027 wel. Vraag dus nu offertes aan, dan staat de batterij er voordat je panelen in het voorjaar weer veel opwekken. De vraag naar installateurs groeit snel.
 
-> **Kort gezegd:** in 2026 is het net je gratis batterij. Vanaf 2027 bespaart elke kWh uit de batterij ongeveer een kwartje. Vraag nu offertes aan, vergelijk rustig en laat plaatsen in januari of voor de zomer. Er is geen subsidie, dus wachten op subsidie heeft geen zin.
+> **Kort gezegd:** in 2026 was het net je gratis batterij. Sinds 2027 bespaart elke kWh uit de batterij ongeveer een kwartje. Vraag nu offertes aan, vergelijk rustig en laat plaatsen voor het voorjaar of in elk geval voor de zomer. Er is geen subsidie, dus wachten op subsidie heeft geen zin.
 
 {{offerte}}
 
-## Wat verandert er op 1 januari 2027?
+## Wat is er op 1 januari 2027 veranderd?
 
-Tot en met 2026 streep je teruggeleverde stroom weg tegen stroom die je afneemt. Vanaf 2027 krijg je voor terugleveren alleen een terugleververgoeding, en daar staan vaak terugleverkosten tegenover. Netto houd je per teruggeleverde kWh nog maar een halve tot vijf cent over. Zelf gebruiken wordt dus veel meer waard dan terugleveren. Hoe dat voor jou uitpakt, rekent de [rekentool einde salderen](/einde-salderen-berekenen/) uit.
+Tot en met 2026 streepte je teruggeleverde stroom weg tegen stroom die je afnam. Nu krijg je voor terugleveren alleen een terugleververgoeding, en daar staan vaak terugleverkosten tegenover. Netto houd je per teruggeleverde kWh nog maar een halve tot vijf cent over. Zelf gebruiken is dus veel meer waard dan terugleveren. Hoe dat voor jou uitpakt, rekent de [rekentool einde salderen](/einde-salderen-berekenen/) uit.
 
-## Wat doet een batterij in 2026 nog?
+## Wat doet een batterij in 2027?
 
-Met zonnepanelen weinig. Wat je teruglevert, krijg je via salderen al volledig terug. Alleen met een **dynamisch contract** kan een batterij nu al iets opleveren, door te laden op goedkope uren en te ontladen op dure. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
+Met zonnepanelen bewaart hij de stroom die je overdag over hebt voor de avond. Die kWh hoef je dan niet te kopen. Met een **dynamisch contract** kan een batterij daarnaast iets opleveren, door te laden op goedkope uren en te ontladen op dure. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
 
 ## Waarom niet te lang wachten?
 
-- **De vraag stijgt hard.** In 2026 worden in Nederland ongeveer 225.000 thuisbatterijen geplaatst, en de vraag verdubbelt in 2027 opnieuw. Installateurs raken voller.
-- **Elke maand zonder batterij kost na 2027 geld**, vooral van april tot september, als je panelen het meest opleveren.
+- **De vraag stijgt hard.** In 2026 werden in Nederland naar schatting 225.000 thuisbatterijen geplaatst, en de verwachting is dat de vraag in 2027 opnieuw verdubbelt. Installateurs raken voller.
+- **Elke maand zonder batterij kost nu geld**, vooral van april tot september, als je panelen het meest opleveren.
 - **Rustig vergelijken kost tijd.** Twee tot vier offertes en een opname duren al snel een paar weken.
 
 ## Waarom niet te vroeg kopen?
 
 - **Prijzen dalen naar verwachting** de komende jaren. Milieu Centraal verwacht lagere aanschafkosten.
-- **In de winter raakt een batterij minder vaak vol.** Een plaatsing in december levert de eerste maanden weinig op.
-- **Er is geen subsidie** en de btw is 21%. Een actie "voor de deadline" is dus geen reden om te haasten.
+- **In de winter raakt een batterij minder vaak vol.** Een plaatsing in januari levert de eerste weken weinig op.
+- **Er is geen subsidie** en de btw is 21%. Een tijdelijke actie is dus geen reden om te haasten.
 
 ## Zo pak je het aan
 
@@ -49,9 +49,9 @@ Met zonnepanelen weinig. Wat je teruglevert, krijg je via salderen al volledig t
 
 ## Veelgestelde vragen
 
-### Moet ik voor 1 januari 2027 een thuisbatterij kopen?
+### Ben ik te laat als ik in 2027 pas een thuisbatterij koop?
 
-Nee. Tot en met 2026 levert een batterij met zonnepanelen bijna niets op, omdat je dan nog saldeert. Vraag wel nu offertes aan, zodat hij klaar is voor het voorjaar.
+Nee. Tot en met 2026 leverde een batterij met zonnepanelen bijna niets op, omdat je toen nog saldeerde. Vraag wel nu offertes aan, zodat hij klaar is voor het voorjaar.
 
 ### Komt er subsidie op een thuisbatterij?
 

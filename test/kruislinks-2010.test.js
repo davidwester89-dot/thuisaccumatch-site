@@ -12,7 +12,7 @@ const NET = ['verduurzaammatch.nl', 'warmtepompenmatch.nl', 'thuisaccumatch.nl']
 const KRUISLINKS = {
   "/terugleverkosten/": [
     [
-      "zonnepanelen kopen in 2026: aantal en prijs",
+      "zonnepanelen kopen in 2027: aantal en prijs",
       "https://verduurzaammatch.nl/blog/zonnepanelen-kosten-2026/"
     ]
   ],
