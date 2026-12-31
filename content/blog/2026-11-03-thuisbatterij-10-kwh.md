@@ -1,6 +1,6 @@
 ---
 title: Thuisbatterij 10 kWh: prijs, merken en voor wie hij past
-seo_title: Thuisbatterij 10 kWh prijs: kosten per merk in 2026
+seo_title: Thuisbatterij 10 kWh prijs: kosten per merk in 2027
 description: Thuisbatterij 10 kWh prijs: € 4.690 tot € 5.500 per merk. Past die maat bij jou? Plus 1-fase of 3-fase, stekker of vast en de terugverdientijd.
 date: 2026-11-03
 updated: 2026-12-21

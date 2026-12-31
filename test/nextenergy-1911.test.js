@@ -1,3 +1,4 @@
+import { jaar27, JAAR27_DATUM } from './nuchter-datums-helper.mjs';
 // NextEnergy redactionele partnerplaatsing (push 24-11). Alleen gids + blog dynamisch contract; geen merkenvergelijking, geen E-TAM-1.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +7,7 @@ import { execSync } from 'node:child_process';
 import { PARTNERLINKS, PARTNER_NOOT, redactiePartner } from '../src/lib/partnerlinks.js';
 import { IDS } from '../src/lib/merken.js';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+const od = (pad, d) => (jaar27(pad) ? JAAR27_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 
 const PADEN = ['/thuisaccu-dynamisch-energiecontract/', '/blog/thuisbatterij-dynamisch-contract/'];
 const VERBODEN = ['/thuisaccu-terugverdientijd/', '/onderzoek/thuisbatterij-dynamisch-contract-2026/'];

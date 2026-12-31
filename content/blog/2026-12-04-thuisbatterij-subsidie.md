@@ -94,7 +94,7 @@ Omdat er geen subsidie is, telt de maat extra mee. Een te grote batterij raakt n
 
 ## Moet je wachten op subsidie?
 
-Nee. Er is geen landelijke subsidie aangekondigd. Milieu Centraal verwacht wel dat batterijen de komende jaren goedkoper worden. Vanaf 1 januari 2027 stopt de salderingsregeling, en dan wordt het belangrijker om je zonnestroom zelf te gebruiken. Wanneer kopen slim is, lees je in [thuisbatterij kopen voor of na 2027](/blog/thuisbatterij-kopen-voor-of-na-2027/).
+Nee. Er is geen landelijke subsidie aangekondigd. Milieu Centraal verwacht wel dat batterijen de komende jaren goedkoper worden. Sinds 1 januari 2027 is de salderingsregeling gestopt, en daardoor is het belangrijker om je zonnestroom zelf te gebruiken. Wanneer kopen slim is, lees je in [thuisbatterij kopen voor of na 2027](/blog/thuisbatterij-kopen-voor-of-na-2027/).
 
 ## Veelgestelde vragen
 

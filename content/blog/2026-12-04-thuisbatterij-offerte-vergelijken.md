@@ -19,7 +19,7 @@ Vergelijk offertes voor een thuisbatterij op de prijs per bruikbare kWh, inclusi
 
 > **Kort gezegd:** reken elke offerte om naar euro per bruikbare kWh. Bij de merken die prijzen tonen ligt dat tussen € 260 en € 710. Let op een offerte met 0% btw op de batterij: dat klopt niet. En vraag naar noodstroom, garantie en de plek in huis.
 
-Vanaf 1 januari 2027 stopt het salderen. Veel huishoudens vragen nu offertes aan, en die zijn lastig naast elkaar te leggen. Deze 8 punten helpen.
+Sinds 1 januari 2027 is salderen gestopt. Veel huishoudens vragen nu offertes aan, en die zijn lastig naast elkaar te leggen. Deze 8 punten helpen.
 
 {{offerte}}
 

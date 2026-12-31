@@ -20,7 +20,7 @@ export const calcTvt2027 = {
   lastmod:TVT_TAAL, stamp:{updated:TVT_TAAL}, scripts:['/js/terugverdientijd.js'],
   schema:[{'@context':'https://schema.org','@type':'WebPage',name:'Thuisbatterij terugverdientijd 2027 berekenen',url:SITE.domain+'/terugverdientijd-thuisaccu-berekenen/',publisher:ORG,isAccessibleForFree:true,dateModified:TVT_TAAL}],
   body:`<article class="prose"><h1>Thuisbatterij terugverdientijd 2027 berekenen</h1>
-<p class="lead">Vanaf 1 januari 2027 stopt de salderingsregeling. Bereken hier of extra eigen zonnestroomgebruik je investering terugverdient. Gebruik je eigen offerte en contract: de ingevulde rekenwaarden zijn <strong>aannames, geen vastgestelde tarieven voor 2027</strong>.</p>
+<p class="lead">Sinds 1 januari 2027 is de salderingsregeling gestopt. Bereken hier of extra eigen zonnestroomgebruik je investering terugverdient. Gebruik je eigen offerte en contract: de ingevulde rekenwaarden zijn <strong>aannames, geen vastgestelde tarieven voor 2027</strong>.</p>
 <p>Vergelijk direct <a href="#scenarios">geen accu, een kleine stekkeraccu en een vaste accu</a>. Voor de interactieve terugverdientijd staat de aanschafprijs bewust leeg: een actuele totaalprijs inclusief installatie, accessoires en btw is niet door ons vastgesteld.</p>
 <div class="grid calc"><form class="calc-form card" id="form" novalidate>
 ${veld('prijs','Totaalprijs inclusief installatie, accessoires en btw','','€','Eigen offerte. Geen leveranciersprijs vooraf ingevuld; leeg = geen terugverdientijd.')}
@@ -48,7 +48,7 @@ ${veld('onderhoud','Extra jaarlijkse kosten',0,'€ per jaar','Rekenaanname: 0. 
 <li>Inkoop € 0,26 en nettovergoeding € 0,005 per kWh: rekenaannames uit de eerdere tool, niet als 2027-contract bevestigd. Het wettelijke minimum betreft de bruto vergoeding vóór kosten en legt deze netto aanname niet vast.</li>
 <li>200 equivalente cycli, 90% rendement, volledig eigen gebruik van de ontladen stroom en € 0 extra jaarlijkse kosten: modelaannames; geen bron of meting die deze voor jouw accu bevestigt.</li>
 <li>160–240 cycli: gekozen gevoeligheid van ±20%; geen kansverdeling of garantie.</li></ul>
-<h2 id="salderen">Bevestigd: salderen stopt op 1 januari 2027</h2>
+<h2 id="salderen">Salderen is gestopt op 1 januari 2027</h2>
 <p>De Rijksoverheid bevestigt dat je vanaf die datum opgewekte en teruggeleverde stroom niet meer mag wegstrepen tegen je verbruik. Tot 2030 moet de terugleververgoeding minimaal 50% van het kale leveringstarief zijn. Leveranciers mogen daarnaast terugleverkosten rekenen. Dit bepaalt niet je uiteindelijke nettovergoeding. Bron gecontroleerd op 10 november 2026 (CET): <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" rel="noopener">Rijksoverheid: salderingsregeling</a>.</p>
 <h2>Waarom geen vaste opbrengst uit dynamische handel erbij?</h2>
 <p>Hetzelfde accuvermogen en dezelfde laaduren kun je niet onbeperkt twee keer inzetten. Deze tool rekent alleen met verschoven zonnestroom, niet met netladen of saldering. Een dynamisch contract vraagt uur- of kwartiertarieven en je eigen afnameprofiel; één gemiddelde inkoopprijs kan dat niet exact nabootsen. Het <a href="${ONDERZOEK_PAD}">onderzoek met 291 dagen uurprijzen en downloadbare CSV</a> laat de historische arbitrageberekening met zijn eigen beperkingen zien. Tel die uitkomsten niet bij deze jaarbesparing op.</p>

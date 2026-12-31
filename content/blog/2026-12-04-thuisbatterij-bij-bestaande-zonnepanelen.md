@@ -18,7 +18,7 @@ Heb je al zonnepanelen, dan is een AC-gekoppelde thuisbatterij meestal de makkel
 
 > **Kort gezegd:** omvormer nog goed? Kies AC-gekoppeld (bijvoorbeeld Sessy) of een stekkerbatterij (bijvoorbeeld HomeWizard). Omvormer oud of panelen erbij? Dan kan een hybride omvormer met DC-batterij (bijvoorbeeld SolarEdge) in één keer.
 
-Tot en met 2026 is het net je gratis batterij. Vanaf 1 januari 2027 stopt het salderen en levert terugleveren bijna niets meer op. Daarom kijken veel mensen met panelen nu naar een batterij erbij.
+Tot en met 2026 was het net je gratis batterij. Sinds 1 januari 2027 is salderen gestopt en levert terugleveren bijna niets meer op. Daarom kijken veel mensen met panelen nu naar een batterij erbij.
 
 {{offerte}}
 

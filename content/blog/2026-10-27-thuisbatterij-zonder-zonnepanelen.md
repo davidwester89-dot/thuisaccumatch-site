@@ -40,7 +40,7 @@ Ja. Een thuisbatterij hoeft niet alleen zonnestroom op te slaan. Hij kan ook str
 
 Zonder dynamisch contract werkt dit niet. Bij een vast of variabel contract beweegt je prijs niet per uur mee met de markt. Hooguit heb je een dal- en normaaltarief, dus valt er met laden en ontladen nauwelijks iets te verdienen. Sessy zegt het zelf: zonder zonnepanelen en met een vast tarief heeft een Sessy geen directe financiële impact.
 
-De Rijksoverheid beëindigt de salderingsregeling op 1 januari 2027. Zonder panelen lever je geen zonnestroom terug, maar het stoppen raakt je wel als je stroom uit de batterij teruglevert: vanaf 2027 mag je teruglevering niet meer verrekenen met je verbruik. Voor jou draait het dus om de prijsverschillen op je dynamische contract en om zoveel mogelijk zelf gebruiken.
+De Rijksoverheid beëindigde de salderingsregeling op 1 januari 2027. Zonder panelen lever je geen zonnestroom terug, maar het stoppen raakt je wel als je stroom uit de batterij teruglevert: vanaf 2027 mag je teruglevering niet meer verrekenen met je verbruik. Voor jou draait het dus om de prijsverschillen op je dynamische contract en om zoveel mogelijk zelf gebruiken.
 
 ## Zo verdient hij iets: laden bij lage prijs, gebruiken bij hoge prijs
 

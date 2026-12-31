@@ -50,7 +50,8 @@ test('2027: browserberekening volgt echte module, Nederlands decimaal en foutinv
   } finally {if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 // 3-12-2026: enige toegestane wijziging in de matchbasis is de HomeWizard-webshopprijs € 1.195 -> € 1.095.
-const hw0312=(s)=>s.replace(/€ 1\.195/g,'€ 1.095').replace('* 1195','* 1095').replace('stekker: 443','stekker: 406').replace('HomeWizard € 1.095 / 2,7 kWh;','HomeWizard € 1.095 / 2,7 kWh (webshop 3-12-2026);');
+// 1-1-2027: ook de prijs van de Anker Solarbank 3 Pro (webshop), € 1.599 -> € 1.299.
+const hw0312=(s)=>s.replace(/€ 1\.599/g,'€ 1.299').replace(/€ 1\.195/g,'€ 1.095').replace('* 1195','* 1095').replace('stekker: 443','stekker: 406').replace('HomeWizard € 1.095 / 2,7 kWh;','HomeWizard € 1.095 / 2,7 kWh (webshop 3-12-2026);');
 test('2027: zichtbaar bron/aannames, lege aanschafprijs, exacte L7 en geen datumlift op onderzoek/blog', () => {
   buildLive();const h=read('dist/terugverdientijd-thuisaccu-berekenen/index.html');
   for(const text of ['<h1>Thuisbatterij terugverdientijd 2027 berekenen</h1>','id="prijs" name="prijs" value=""','rekenaannames, geen actuele aanbiedingen','geen vastgesteld','10 november 2026','CET (Europe/Amsterdam)','gemiste teruglevering','geen statistisch betrouwbaarheidsinterval','geen vaste','1 januari 2027']) assert.ok(h.toLowerCase().includes(text.toLowerCase()),text);

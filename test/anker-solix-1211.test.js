@@ -24,9 +24,9 @@ test('Anker SOLIX 12-11: title, meta, Solarbank Max AC met prijs en bron, checkl
   const h = read('dist/merken/anker-solix/index.html');
   const t = h.match(/<title>([^<]+)<\/title>/)[1];
   const d = h.match(/<meta name="description" content="([^"]+)"/)[1];
-  assert.ok(t.startsWith('Anker SOLIX thuisbatterij 2026: Solarbank-modellen en prijs'), t);
+  assert.ok(t.startsWith('Anker SOLIX thuisbatterij 2027: Solarbank-modellen en prijs'), t);
   assert.ok(d.length >= 120 && d.length <= 155, String(d.length));
-  assert.match(h, /<th scope="row">Solarbank Max AC \(7 kWh\)<\/th><td data-l="Prijs"><strong>€ 2\.499<\/strong>/);
+  assert.match(h, /<th scope="row">Solarbank Max AC \(7 kWh\)<\/th><td data-l="Prijs"><strong>€ 2\.199<\/strong>/);
   assert.match(h, /<th scope="row">BP7000-uitbreidingsbatterij<\/th>/);
   assert.match(h, /href="https:\/\/www\.ankersolix\.com\/nl\/plug-and-play-thuisbatterij\/thuisbatterij-a17e2"/);
   for (const l of ['/stekkerbatterij-of-vaste-thuisaccu/', '/thuisaccu-kosten/', '/blog/thuisbatterij-10-kwh/']) assert.ok(h.includes(`href="${l}"`), l);
@@ -35,5 +35,5 @@ test('Anker SOLIX 12-11: title, meta, Solarbank Max AC met prijs en bron, checkl
   assert.match(h, /Checklist: wat biedt Anker SOLIX\?<\/h2><p>De checklist en de telling gaan over de Solarbank 3 Pro\. De Solarbank Max AC staat hierboven bij Modellen en Prijzen\.<\/p>/);
   assert.match(h, /<li><span>Noodstroom \(Solarbank 3 Pro\)<\/span>/);
   assert.doesNotMatch(read('dist/merken/sessy/index.html'), /Solarbank 3 Pro\)<\/span>|gaan over de Solarbank/);
-  assert.equal(FEATURES.anker.prijs.t, '€ 1.599 (Solarbank 3 E2700 Pro) in de eigen webshop');
+  assert.equal(FEATURES.anker.prijs.t, '€ 1.299 (Solarbank 3 E2700 Pro) in de eigen webshop');
 });

@@ -21,7 +21,7 @@ sources:
 - HomeWizard: Plug-In Battery | https://www.homewizard.com/nl/plug-in-battery/
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie
 ---
-Op 1 januari 2027 stopt de salderingsregeling: teruggeleverde zonnestroom mag je niet meer wegstrepen tegen je afname. Elke kWh die je zelf gebruikt, wordt dus meer waard. Een thuisbatterij bewaart zonnestroom voor de avond; of dat loont, hangt af van je situatie.
+Op 1 januari 2027 stopte de salderingsregeling: teruggeleverde zonnestroom mag je niet meer wegstrepen tegen je afname. Elke kWh die je zelf gebruikt, wordt dus meer waard. Een thuisbatterij bewaart zonnestroom voor de avond; of dat loont, hangt af van je situatie.
 
 > **Kort gezegd:** een thuisbatterij levert na 2027 vooral iets op als je in de zomer veel zonnestroom overhoudt en die 's avonds zelf gebruikt. Zonder zonnepanelen en met een vast contract levert hij niets op. Slim laden met een dynamisch contract levert minder op dan vaak gedacht. Een kleine batterij verdien je sneller terug dan een grote.
 

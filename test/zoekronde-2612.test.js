@@ -10,7 +10,7 @@ const antwoord = (h, vraag) => [...h.matchAll(/<script type="application\/ld\+js
 
 test('zoekronde 26-12: Sessy-pagina op "Sessy thuisaccu", met alle drie de prijzen in de vraag', () => {
   const h = html('/merken/sessy/');
-  assert.match(titel(h), /^Sessy thuisaccu 2026/);
+  assert.match(titel(h), /^Sessy thuisaccu 2027/);
   assert.match(h, /<h1[^>]*>Sessy thuisaccu/);
   const a = antwoord(h, 'Wat kost een Sessy-thuisaccu?');
   for (const p of ['€ 3.550', '€ 5.500', '€ 9.400']) assert.ok(a.includes(p), p);
