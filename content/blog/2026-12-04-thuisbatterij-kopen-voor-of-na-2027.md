@@ -14,7 +14,7 @@ sources:
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie
 - Belastingdienst: thuisbatterij en btw | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw
 ---
-Tot en met 31 december 2026 leverde een thuisbatterij met zonnepanelen bijna niets op, omdat je nog mocht salderen. Sinds 1 januari 2027 wel. Vraag dus nu offertes aan, dan staat de batterij er voordat je panelen in het voorjaar weer veel opwekken. De vraag naar installateurs groeit snel.
+Tot en met 31 december 2026 leverde een thuisbatterij met zonnepanelen bijna niets op, omdat je nog mocht salderen. Dat is sinds 1 januari 2027 anders. Vraag dus nu offertes aan, dan staat de batterij er voordat je panelen in het voorjaar weer veel opwekken. De vraag naar installateurs groeit snel.
 
 > **Kort gezegd:** in 2026 was het net je gratis batterij. Sinds 2027 bespaart elke kWh uit de batterij ongeveer een kwartje. Vraag nu offertes aan, vergelijk rustig en laat plaatsen voor het voorjaar of in elk geval voor de zomer. Er is geen subsidie, dus wachten op subsidie heeft geen zin.
 
@@ -26,7 +26,7 @@ Tot en met 2026 streepte je teruggeleverde stroom weg tegen stroom die je afnam.
 
 ## Wat doet een batterij in 2027?
 
-Met zonnepanelen bewaart hij de stroom die je overdag over hebt voor de avond. Die kWh hoef je dan niet te kopen. Met een **dynamisch contract** kan een batterij daarnaast iets opleveren, door te laden op goedkope uren en te ontladen op dure. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
+Met zonnepanelen bewaart hij de stroom die je overdag overhebt voor de avond. Die kWh hoef je dan niet te kopen. Met een **dynamisch contract** kan een batterij daarnaast iets opleveren, door te laden op goedkope uren en te ontladen op dure. Zie [thuisaccu en dynamisch contract](/thuisaccu-dynamisch-energiecontract/).
 
 ## Waarom niet te lang wachten?
 

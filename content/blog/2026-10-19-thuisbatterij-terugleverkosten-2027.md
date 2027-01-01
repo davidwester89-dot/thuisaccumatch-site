@@ -1,7 +1,7 @@
 ---
 title: Thuisbatterij en terugleverkosten 2027: wat bespaar je?
 seo_title: Thuisbatterij en terugleverkosten 2027: wat bespaar je?
-description: Salderen stopt op 1-1-2027 en terugleverkosten verschillen per leverancier. Zo reken je uit wat een thuisbatterij jou bespaart. Doe de match.
+description: Salderen is op 1-1-2027 gestopt en terugleverkosten verschillen per leverancier. Zo reken je uit wat een thuisbatterij jou bespaart. Doe de match.
 date: 2026-10-19
 updated: 2026-12-28
 checked: 2026-12-28
@@ -23,18 +23,18 @@ sources:
 - HomeWizard: Plug-In Battery | https://www.homewizard.com/nl/plug-in-battery/
 - Sessy: prijsinformatie | https://www.sessy.nl/prijsinformatie
 ---
-Sinds 1 januari 2027 mag je teruggeleverde zonnestroom niet meer salderen. Voor elke kWh die je teruglevert, krijg je dan een terugleververgoeding, en de meeste leveranciers rekenen daar terugleverkosten tegenover. Wat je netto overhoudt, verschilt per leverancier. En precies dat verschil bepaalt hoeveel een thuisbatterij je bespaart. Wij zochten de tarieven op bij de leveranciers zelf en rekenden uit wat een batterij per kWh en per jaar oplevert.
+Sinds 1 januari 2027 mag je teruggeleverde zonnestroom niet meer salderen. Voor elke kWh die je teruglevert, krijg je een terugleververgoeding, en de meeste leveranciers rekenen daar terugleverkosten tegenover. Wat je netto overhoudt, verschilt per leverancier. En precies dat verschil bepaalt hoeveel een thuisbatterij je bespaart. Wij zochten de tarieven op bij de leveranciers zelf en rekenden uit wat een batterij per kWh en per jaar oplevert.
 
 > **Kort gezegd:** hoe minder je netto overhoudt voor terugleveren, hoe meer een thuisbatterij je bespaart. Bij de drie modelcontracten die wij bekeken, houd je in 2027 netto € 0,005 tot € 0,036 per teruggeleverde kWh over. Elke kWh zonnestroom die je in een batterij bewaart en 's avonds zelf gebruikt, bespaart daardoor € 0,24 tot € 0,29. Met een batterij van 5 kWh is dat € 242 tot € 294 per jaar.
 
 
 {{offerte}}
 
-## Wat er verandert op 1 januari 2027
+## Wat er op 1 januari 2027 is veranderd
 
-Tot en met 2026 streepte je teruggeleverde stroom weg tegen de stroom die je afnam. Over die gesaldeerde stroom betaal je geen energiebelasting en btw. Vanaf 2027 stopt dat, schrijft de Rijksoverheid. Je betaalt dan voor alle stroom die je van het net haalt de volle prijs, en voor teruggeleverde stroom krijg je alleen de terugleververgoeding van je leverancier. Tot 2030 moet die vergoeding minstens de helft van de kale leveringsprijs zijn.
+Tot en met 2026 streepte je teruggeleverde stroom weg tegen de stroom die je afnam. Over die gesaldeerde stroom betaalde je geen energiebelasting en btw. Dat is sinds 1 januari 2027 gestopt, schrijft de Rijksoverheid. Je betaalt nu voor alle stroom die je van het net haalt de volle prijs, en voor teruggeleverde stroom krijg je alleen de terugleververgoeding van je leverancier. Tot 2030 moet die vergoeding minstens de helft van de kale leveringsprijs zijn.
 
-Daar staan terugleverkosten tegenover. Tot 2027 rekenen veel leveranciers vaste bedragen in staffels. Vanaf 2027 stappen de meeste over op een bedrag per teruggeleverde kWh. Vattenfall schrijft bijvoorbeeld dat het vanaf 1 januari 2027 variabele terugleverkosten rekent: "een bedrag per kWh voor alle stroom die je teruglevert".
+Daar staan terugleverkosten tegenover. Tot 2027 rekenden veel leveranciers vaste bedragen in staffels. Sinds 2027 rekenen de meeste een bedrag per teruggeleverde kWh. Vattenfall schrijft bijvoorbeeld dat het vanaf 1 januari 2027 variabele terugleverkosten rekent: "een bedrag per kWh voor alle stroom die je teruglevert".
 
 ## De tarieven voor 2027 van de leveranciers zelf
 
