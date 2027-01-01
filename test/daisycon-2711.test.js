@@ -10,7 +10,7 @@ import { IDS } from '../src/lib/merken.js';
 import { PARTNERLINKS, PARTNER_NOOT, knop, redactiePartner } from '../src/lib/partnerlinks.js';
 import { netwerkenVan } from '../src/privacy-avg.mjs';
 import { OFFERTE_PADEN_TEST, OFFERTE_DATUM, AEO6_PADEN_TEST, AEO6_DATUM } from './nuchter-datums-helper.mjs';
-const od = (pad, d) => (jaar27(pad) ? JAAR27_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
+const od = (pad, d) => (jaar27(pad) && !PADEN.includes(pad) /* deze test bouwt met 3-12-2026 */ ? JAAR27_DATUM : AEO6_PADEN_TEST.has(pad) ? AEO6_DATUM : OFFERTE_PADEN_TEST.has(pad) ? OFFERTE_DATUM : d); // 4-12: offerteformulier Slimster
 
 const HW = 'https://partner.homewizard.com/c/?si=18407&li=1795784&wi=439450&ws=&dl=nl%2Fplug-in-battery%2F';
 const FRANK = 'https://jf79.net/c/?si=16978&li=1731992&wi=439450&ws=&dl=nl%2Fdynamisch-energiecontract';
