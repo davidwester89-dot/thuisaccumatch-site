@@ -40,7 +40,7 @@ Ja. Een thuisbatterij hoeft niet alleen zonnestroom op te slaan. Hij kan ook str
 
 Zonder dynamisch contract werkt dit niet. Bij een vast of variabel contract beweegt je prijs niet per uur mee met de markt. Hooguit heb je een dal- en normaaltarief, dus valt er met laden en ontladen nauwelijks iets te verdienen. Sessy zegt het zelf: zonder zonnepanelen en met een vast tarief heeft een Sessy geen directe financiële impact.
 
-De Rijksoverheid beëindigde de salderingsregeling op 1 januari 2027. Zonder panelen lever je geen zonnestroom terug, maar het stoppen raakt je wel als je stroom uit de batterij teruglevert: sinds 2027 mag je teruglevering niet meer verrekenen met je verbruik. Voor jou draait het dus om de prijsverschillen op je dynamische contract en om zoveel mogelijk zelf gebruiken.
+De Rijksoverheid beëindigde de salderingsregeling op 1 januari 2027. Zonder panelen lever je geen zonnestroom terug, maar het stoppen raakt je wel als je stroom uit de batterij teruglevert: sinds 2027 mag je teruglevering niet meer verrekenen met je verbruik. Voor jou draait het dus om de prijsverschillen op je dynamische contract en om zoveel mogelijk eigen gebruik.
 
 ## Zo verdient hij iets: laden bij lage prijs, gebruiken bij hoge prijs
 
@@ -48,7 +48,7 @@ Bij een dynamisch contract verandert de stroomprijs door de dag heen. De ACM bes
 
 Twee dingen bepalen wat dat oplevert:
 
-- **Zelf gebruiken of terugleveren.** Gebruik je de stroom uit de batterij zelf, dan bespaar je de volle prijs. Lever je hem terug, dan betaal je bij het laden energiebelasting die je vanaf 2027 bij het terugleveren niet terugkrijgt.
+- **Zelf gebruiken of terugleveren.** Gebruik je de stroom uit de batterij zelf, dan bespaar je de volle prijs. Lever je hem terug, dan betaal je bij het laden energiebelasting die je sinds 2027 bij het terugleveren niet terugkrijgt.
 - **De sturing.** Er is een energiemanagementsysteem (EMS) nodig dat de prijzen ophaalt en de batterij daarop laat laden en ontladen.
 
 Hoe dat precies werkt, en welke combinaties van contract en sturing iets opleveren, lees je bij [thuisaccu met een dynamisch energiecontract](/thuisaccu-dynamisch-energiecontract/) en in [thuisbatterij en dynamisch contract](/blog/thuisbatterij-dynamisch-contract/).
