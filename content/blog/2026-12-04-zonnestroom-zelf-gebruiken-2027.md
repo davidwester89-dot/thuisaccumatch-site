@@ -13,13 +13,13 @@ sources:
 - CBS: gemiddelde energietarieven voor consumenten | https://www.cbs.nl/nl-nl/cijfers/detail/85592NED
 - HomeWizard: Plug-In Battery | https://www.homewizard.com/nl/plug-in-battery/
 ---
-Na 1 januari 2027 bespaart elke kWh zonnestroom die je zelf gebruikt ongeveer 26 cent, terwijl terugleveren netto vaak minder dan 5 cent oplevert. Begin met gratis stappen: apparaten overdag laten draaien en slim laden. Haal je daarna nog veel terug van het net in de avond, dan kan een thuisbatterij helpen.
+Sinds 1 januari 2027 bespaart elke kWh zonnestroom die je zelf gebruikt ongeveer 26 cent, terwijl terugleveren netto vaak minder dan 5 cent oplevert. Begin met gratis stappen: apparaten overdag laten draaien en slim laden. Haal je daarna nog veel terug van het net in de avond, dan kan een thuisbatterij helpen.
 
 > **Kort gezegd:** een gemiddeld huishouden gebruikt zo'n 30% van zijn zonnestroom direct zelf. Elke procent erbij scheelt geld. Eerst gedrag (gratis), dan slimme sturing, dan pas een batterij.
 
 ## Waarom zelf gebruiken na 2027 meer oplevert
 
-Tot en met 2026 streepte je leverancier teruggeleverde en afgenomen stroom tegen elkaar weg. Vanaf 2027 niet meer. Voor terugleveren krijg je een vergoeding, maar daar staan vaak terugleverkosten tegenover.
+Tot en met 2026 streepte je leverancier teruggeleverde en afgenomen stroom tegen elkaar weg. Sinds 2027 niet meer. Voor terugleveren krijg je een vergoeding, maar daar staan vaak terugleverkosten tegenover.
 
 In het rekenvoorbeeld van Milieu Centraal (10 panelen, ongeveer 3.500 kWh per jaar, 30% direct zelf gebruikt) is de zonnestroom tot en met 2026 ongeveer € 910 per jaar waard en vanaf 2027 ongeveer € 285. Het verschil is zo'n **€ 625 per jaar**. Wat het voor jou is, rekent de [rekentool einde salderen](/einde-salderen-berekenen/) uit.
 
@@ -37,7 +37,7 @@ Heb je een elektrische boiler of een warmtepomp met een boilervat? Laat die over
 
 ## Stap 4: kijk naar je contract
 
-Leveranciers rekenen heel verschillende terugleverkosten. Een ander contract kan meer schelen dan een batterij. Vergelijk de terugleververgoeding en de terugleverkosten in [terugleverkosten](/terugleverkosten/).
+Leveranciers rekenen heel verschillende terugleverkosten. Een ander contract kan meer schelen dan een batterij. Vergelijk de terugleververgoeding en de kosten per leverancier bij [terugleverkosten](/terugleverkosten/).
 
 ## Stap 5: een thuisbatterij, als het overschot groot blijft
 
